@@ -1,0 +1,13 @@
+# Evidencia de las fases: se conserva en disco y no se versiona.
+scratchpad/
+# Permisos y datos propios de cada máquina.
+.claude/settings.local.json
+# Secretos.
+.env
+.env.*
+*.pem
+*.key
+# Residuos de herramientas.
+__pycache__/
+*.pyc
+node_modules/

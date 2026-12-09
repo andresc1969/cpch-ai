@@ -1,0 +1,66 @@
+# Repositorio de inicio
+
+Un repositorio vacío de código y listo para desarrollar un proyecto de software con agentes de Claude Code, bajo un
+método de roles separados, fases pequeñas, compuertas y evidencia en disco. No está orientado a ningún tipo de proyecto:
+la pila, las pruebas y las reglas propias las pones tú.
+
+- La ley: `CLAUDE.md`. El manual: `docs/METODO.md`. Lo propio de tu proyecto: `docs/PERFIL-PROYECTO.md`.
+- La orquestación (un plan que corre solo, fase por fase): `orquestacion/README.md`.
+
+## Qué trae
+
+| Ruta | Qué es |
+|---|---|
+| `CLAUDE.md` | Las reglas que rigen en toda sesión. Solo las escribes tú. |
+| `docs/METODO.md` | El flujo y los formatos: análisis, plan, ficha de fase, novedad. |
+| `docs/PERFIL-PROYECTO.md` | Plantilla en blanco: qué es el proyecto, su pila, sus requisitos, sus recetas. |
+| `.claude/settings.json` | Permisos: qué puede y qué no puede hacer un agente. |
+| `.claude/hooks/` | Tres verificadores: protege los archivos de control, verifica tras cada edición y corre la suite al cerrar cada turno. |
+| `.claude/agents/` | Los dos revisores: `revisor-diff` y `revisor-plan`. |
+| `orquestacion/` | Los guiones, la orden del generador, la plantilla del ejecutor, permisos y precedentes. |
+| `analisis/`, `implementaciones/`, `novedades/`, `prompts/` | Donde quedan los artefactos de cada plan. |
+
+## El primer día
+
+1. **Dale nombre.** Copia o clona este repositorio con el nombre de tu proyecto. Si otro repositorio de la máquina usa
+   los mismos nombres de agente, cámbialos en `orquestacion/config.sh` (`AGENTE_GENERADOR`, `AGENTE_EJECUTOR`).
+2. **Completa el perfil** (`docs/PERFIL-PROYECTO.md`): qué es, la pila, la estructura y los requisitos.
+3. **Instala los requisitos** tú mismo y comprueba cada uno con la orden de su fila. Si el proyecto tiene pantallas,
+   aquí entran el navegador de pruebas y su biblioteca. Ningún agente instala nada.
+4. **Declara las pruebas** en `orquestacion/proyecto.sh`: `RUTAS_DE_CODIGO` y `COMANDO_SUITE`. Mientras no haya código,
+   el hook de cierre no verifica nada. En cuanto haya código, exige la suite en verde al cerrar cada turno; con código y
+   sin `COMANDO_SUITE`, sale en rojo.
+5. **Ajusta la ley** si tu proyecto lo pide: los invariantes propios van a `CLAUDE.md`, con una línea de enmienda arriba.
+6. **Commitea la fundación** y, si quieres, agrega el remoto. El push siempre es tuyo.
+7. **Primer análisis.** En una conversación aparte (el chat de decisiones) redacta el prompt de análisis. Córrelo en
+   Claude Code con el mejor modelo. Lee el análisis y responde sus decisiones abiertas.
+8. **Primer plan.** Igual: prompt del plan, con tus decisiones copiadas. El planificador invoca a `revisor-plan` antes
+   de commitear.
+9. **P-F1.** Corre el bloque de §2.6 del plan: apunta `orquestacion/config.sh` al plan y deja
+   `orquestacion/precondiciones/F1.md`.
+10. **Corre el plan:** `bash orquestacion/correr-plan.sh F1 <última>` (antes, lee `orquestacion/README.md`).
+11. **Acepta.** Recorre §9 del plan con la evidencia en la mano. Mira tú las capturas. Escribe la aceptación y haz push.
+
+Consejo para el primer plan: que su primera fase deje el esqueleto que arranca, una prueba que pasa y la orden de la
+suite. Todo lo demás se apoya en eso.
+
+## Lo que todavía no trae
+
+Dilo en voz alta antes de empezar, para no descubrirlo a mitad de un plan:
+
+- **No instala ni comprueba requisitos.** La tabla del perfil la llenas y la verificas tú.
+- **No trae un corredor de pruebas ni un comprobador de evidencia.** `COMANDO_SUITE` y `COMANDO_EVIDENCIA` son los de tu
+  proyecto. Sin `COMANDO_EVIDENCIA`, al cerrar la última fase el lanzador te recuerda que compruebes a mano la tabla
+  «criterio → orden → archivo».
+- **No arma los paneles.** Los dos agentes de Herdr los creas tú (`orquestacion/README.md`, «Antes de correr»).
+- **Corre un plan a la vez**, y solo si ninguna otra orquestación corre en la máquina.
+- **No se actualiza solo.** Es una copia: las mejoras posteriores del método hay que traerlas a mano.
+- **La orquestación es para Linux o WSL** con bash, y necesita Herdr.
+
+## Reglas que conviene saber de memoria
+
+- El único texto que cruza una compuerta es «Aprobado, procede».
+- Si algo no coincide con lo escrito, el agente se detiene. No es un fallo: es el método funcionando.
+- Lo que no dejó archivo en `scratchpad/<fase>/`, no se hizo.
+- Los archivos de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/METODO.md`, `.claude/`, `orquestacion/`) solo
+  los escribes tú.

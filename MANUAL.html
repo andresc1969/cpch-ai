@@ -573,12 +573,24 @@ Si dudas de una versión o de una orden, dilo y dime cómo confirmarla.</code></
 <tr><th>Documento</th><th>Qué fija</th><th>Archivo sugerido</th></tr>
 <tr><td>Arquitectura</td><td>Los componentes, qué hace cada uno, los límites entre ellos, por dónde pasan los datos y qué no se hace.</td><td>docs/ARQUITECTURA.md</td></tr>
 <tr><td>Guía de estilo</td><td>Colores, tipografía, componentes y el tono de los textos de la interfaz. Si hay pantallas.</td><td>docs/GUIA-DE-ESTILO.md</td></tr>
-<tr><td>Modelo de datos</td><td>Las entidades, sus relaciones y las reglas que los datos cumplen siempre.</td><td>docs/DATOS.md</td></tr>
+<tr><td>Modelo de datos</td><td>Las entidades, sus relaciones y las reglas que los datos cumplen siempre.</td><td>docs/DATOS.md; al crecer, docs/datos/</td></tr>
 <tr><td>Convenciones de código</td><td>Cómo se nombran las cosas, cómo se manejan los errores, en qué idioma se escribe.</td><td>docs/CONVENCIONES.md</td></tr>
 <tr><td>Registro de decisiones</td><td>Cada decisión importante, con su fecha y su porqué.</td><td>docs/decisiones/</td></tr>
 </table></div>
 <p>El vocabulario de las pantallas ya tiene su sitio: la sección «Mapa de pantallas» del perfil.</p>
 <div class="aviso"><p>Lo que un analizador puede hacer cumplir no va en un documento. «No importes este módulo desde aquel» es una regla del analizador, en <code>COMANDO_EDICION</code>. El documento queda para lo que exige juicio.</p></div>
+
+<h2>Cuando el modelo de datos crece</h2>
+<p><code>docs/DATOS.md</code> es solo un punto de partida: sirve mientras el modelo cabe en un archivo que un agente puede leer entero. Cuando el modelo de datos está completo, lo aconsejable es pasarlo a una carpeta <code>docs/datos/</code> organizada como el «cerebro» de Andrej Karpathy (su patrón <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">LLM Wiki</a>): una wiki en Markdown, de páginas pequeñas y enlazadas, que el agente recorre a partir de un índice.</p>
+<p>La razón es el contexto. Un archivo grande se carga entero en cada sesión o se lee a medias. Con un índice, el agente lee una página corta y abre solo las que su tarea necesita.</p>
+<div class="tabla"><table>
+<tr><th>Pieza</th><th>Qué contiene</th><th>Ruta sugerida</th></tr>
+<tr><td>Índice</td><td>El catálogo: cada página, con una línea que dice qué responde. Es lo primero que se lee.</td><td>docs/datos/indice.md</td></tr>
+<tr><td>Páginas</td><td>Una por entidad o por tema: sus campos, sus relaciones, sus reglas y sus trampas. Cada una enlaza a las que toca.</td><td>docs/datos/&lt;tema&gt;.md</td></tr>
+<tr><td>Fuentes</td><td>Lo crudo de donde sale todo lo demás: el esquema exportado, las salidas de los sondeos. No se editan.</td><td>docs/datos/fuentes/</td></tr>
+<tr><td>Bitácora</td><td>Qué cambió y cuándo, en orden. Solo se añade al final.</td><td>docs/datos/bitacora.md</td></tr>
+</table></div>
+<p>Las convenciones (cómo se nombra una página y qué secciones lleva) se escriben una vez, al principio del índice. Y vale la regla de siempre: la fase que cambia los datos actualiza su página, el índice y la bitácora en el mismo commit que el código.</p>
 
 <h2>Cómo generarlos</h2>
 <p>Con el mismo flujo que el código, para que pasen por tus decisiones y por una revisión:</p>

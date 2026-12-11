@@ -178,11 +178,17 @@ El riesgo por defecto es ALTO. Se baja a conciencia, nunca al revés, y lo asign
 | Registro del generador | `prompts/ejecuciones/Plan-<Tema>-V<n>-<fase>-generador.md` |
 | Evidencia de una fase | `scratchpad/<fase>/` (git la ignora) |
 | Plantillas de prompt | `orquestacion/PLANTILLA-ANALISTA.md`, `PLANTILLA-PLANIFICADOR.md` y `PLANTILLA-EJECUTOR.md` |
+| Ejemplar: un prompt elegido como referencia | `prompts/ejemplares/` |
 
 Antes de crear un `V1`, se comprueba que no existe; si existe, se usa el número siguiente.
 
 Las plantillas son las fuentes que se copian para armar un prompt; no son registros. Cambiar una plantilla es cambiar la
 forma de trabajar: lo hace el humano.
+
+Las plantillas se revisan cada vez que Anthropic publica una guía nueva sobre cómo escribir prompts para sus modelos.
+Una plantilla escrita para un modelo anterior arrastra instrucciones que el actual ya no necesita, o que entiende de
+otra forma. Lo mismo vale para la orden del generador y para los dos revisores. Cada cambio va en su propio commit,
+que dice en qué guía se basa.
 
 ### 6.2 Entrega obligatoria
 
@@ -209,6 +215,29 @@ Unas quince líneas, con esto y nada más:
 
 Sin esa última línea, quien lee no puede distinguir lo ausente de lo no copiado. Las salidas crudas y las tablas se
 recortan del resumen, nunca del archivo.
+
+### 6.4 Los prompts se guardan y se curan
+
+Todo prompt que se usa queda guardado entero, y se commitea junto a lo que produjo:
+
+| Prompt | Dónde queda | Con qué se commitea |
+|---|---|---|
+| De análisis o de diagnóstico | `prompts/analisis/` | Con el análisis |
+| De plan | `prompts/planes/` | Con el plan |
+| De ejecución | `prompts/ejecuciones/` | Con el commit de su fase |
+
+Se guardan por dos razones. La primera es de evidencia: es la única prueba de lo que cada agente recibió. La segunda es
+de mejora: un prompt guardado junto a su resultado se puede juzgar.
+
+- **Cada prompt de ejecución lleva la opinión de quien lo usó.** En el encabezado de su registro, el ejecutor anota qué
+  del prompt le sirvió y qué le faltó o le sobró.
+- **Al aceptar un plan, el humano cura sus prompts.** Mira cuáles cerraron su fase sin rechazos ni frenos y cuáles
+  costaron varias rondas: lo dicen la novedad y el registro del generador.
+- **Los mejores se copian a `prompts/ejemplares/`,** como referencia para redactar los siguientes. Se eligen por
+  calidad y por concisión. El campo `autor:` de un artefacto nuevo dice el modelo que lo produjo de verdad: no se
+  copia del ejemplar.
+- **La lección vuelve a la plantilla.** Lo que un prompt bueno tenía y la plantilla no, se agrega a la plantilla. Lo
+  que sobraba, se quita de ella.
 
 ## 7. Checklist de sesión
 

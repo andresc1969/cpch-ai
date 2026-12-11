@@ -174,7 +174,7 @@ suspende esta lista cerrada:
 | `analisis/` | `Analisis-<Tema>-V<n>.md` |
 | `implementaciones/` | `Plan-<Tema>-V<n>.md` |
 | `novedades/` | `novedades-<Tema>-V<n>.md`, la bitácora de cada plan |
-| `prompts/` | El prompt que produjo cada artefacto: `analisis/`, `planes/` y `ejecuciones/` |
+| `prompts/` | El prompt que produjo cada artefacto: `analisis/`, `planes/` y `ejecuciones/`. En `ejemplares/`, los que el humano elige como referencia |
 | `orquestacion/` | Guiones, orden del generador, plantilla, permisos, precedentes y precondiciones. Del humano. |
 | `.claude/` | Permisos, hooks y los dos revisores. Del humano. |
 | `scratchpad/` | Evidencia de cada fase. Git la ignora. |

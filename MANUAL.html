@@ -147,6 +147,7 @@ aside.toc a.aqui{border-left-color:var(--tinta);color:var(--tinta)}
   <a href="#correr">Correr un plan</a>
   <a href="#frenos">Cuando el proceso frena</a>
   <a href="#aceptacion">Aceptar y publicar</a>
+  <a href="#prompts">Plantillas y prompts</a>
   <h2>Referencia</h2>
   <a href="#archivos">Mapa de archivos</a>
   <a href="#ordenes">Órdenes</a>
@@ -725,6 +726,55 @@ Si dudas de una versión o de una orden, dilo y dime cómo confirmarla.</code></
 </ol>
 </section>
 
+<section class="pagina" id="prompts">
+<h1>Plantillas y prompts</h1>
+<p class="entrada">Cada prompt sale de una plantilla, se guarda entero junto a lo que produjo y sirve después para mejorar la plantilla.</p>
+
+<h2>Las tres plantillas</h2>
+<p>Un prompt no se redacta desde cero. Se copia su plantilla entera y se llenan los huecos, que van entre corchetes.</p>
+<div class="tabla"><table>
+<tr><th>Para</th><th>Plantilla</th><th>Quién arma el prompt</th></tr>
+<tr><td>El análisis</td><td><code>orquestacion/PLANTILLA-ANALISTA.md</code></td><td>Tú, con el chat de decisiones</td></tr>
+<tr><td>El plan</td><td><code>orquestacion/PLANTILLA-PLANIFICADOR.md</code></td><td>Tú, con el chat de decisiones</td></tr>
+<tr><td>La ejecución de una fase</td><td><code>orquestacion/PLANTILLA-EJECUTOR.md</code></td><td>El generador-controlador, con la ficha de la fase</td></tr>
+</table></div>
+<p>Las tres son archivos de control: las cambias tú. Cambiar una plantilla es cambiar la forma de trabajar de todos los prompts que salgan de ella.</p>
+
+<h2>Dónde queda cada prompt usado</h2>
+<p>Todo prompt que se usa se guarda entero, y se commitea junto a lo que produjo.</p>
+<div class="tabla"><table>
+<tr><th>Prompt</th><th>Dónde queda</th><th>Con qué se commitea</th></tr>
+<tr><td>De análisis o de diagnóstico</td><td><code>prompts/analisis/</code></td><td>Con el análisis</td></tr>
+<tr><td>De plan</td><td><code>prompts/planes/</code></td><td>Con el plan</td></tr>
+<tr><td>De ejecución</td><td><code>prompts/ejecuciones/</code></td><td>Con el commit de su fase</td></tr>
+</table></div>
+<p>Se guardan por dos razones. La primera es de evidencia: es la única prueba de lo que cada agente recibió. La segunda es de mejora: un prompt guardado junto a su resultado se puede juzgar.</p>
+<p>En el encabezado del registro de cada prompt de ejecución, el ejecutor anota qué del prompt le sirvió y qué le faltó o le sobró.</p>
+
+<h2>Curar los prompts</h2>
+<p>Al aceptar un plan, revisa sus prompts. No hace falta opinar de memoria: los datos están escritos.</p>
+<ol class="pasos">
+<li><strong>Mira cómo le fue a cada uno</strong>
+<p>La novedad y el registro del generador dicen qué fases cerraron sin rechazos ni frenos y cuáles costaron varias rondas. Un prompt que frenó suele tener un hueco; uno que pasó a la primera suele estar bien escrito.</p></li>
+<li><strong>Lee las notas del ejecutor</strong>
+<p>Qué le sirvió y qué le faltó o le sobró, en el encabezado de cada registro.</p></li>
+<li><strong>Guarda los mejores como ejemplares</strong>
+<p>Cópialos a <code>prompts/ejemplares/</code>. Se eligen por calidad y por concisión, y sirven de referencia para redactar los siguientes.</p></li>
+<li><strong>Lleva la lección a la plantilla</strong>
+<p>Lo que un prompt bueno tenía y la plantilla no, se agrega a la plantilla. Lo que sobraba, se quita de ella. Así la mejora llega a todos los prompts futuros, no solo al siguiente.</p></li>
+</ol>
+
+<h2>Mantenerlas al día con los modelos</h2>
+<p>Las plantillas se revisan cada vez que Anthropic publica una guía nueva sobre cómo escribir prompts para sus modelos. Una plantilla escrita para un modelo anterior arrastra instrucciones que el actual ya no necesita, o que entiende de otra forma.</p>
+<ul>
+  <li>Las guías están en la <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview">documentación de Anthropic sobre prompts</a>.</li>
+  <li>Revisa con ellas las tres plantillas y también los otros textos que leen los agentes: <code>orquestacion/ORDEN-GENERADOR.md</code> y los dos revisores, en <code>.claude/agents/</code>.</li>
+  <li>En Claude Code, <code>/doctor prompt-audit</code> audita la Constitución, el perfil y los revisores, y propone los cambios sin aplicarlos.</li>
+  <li>Cada cambio va en su propio commit, que dice en qué guía se basa.</li>
+</ul>
+<div class="aviso"><p>Después de cambiar una plantilla, corre un plan corto antes de confiar en ella. Un cambio de texto no está probado hasta que un agente trabaja con él.</p></div>
+</section>
+
 <section class="pagina" id="archivos">
 <h1>Mapa de archivos</h1>
 <p class="entrada">Dónde vive cada cosa y quién la escribe.</p>
@@ -746,7 +796,7 @@ Si dudas de una versión o de una orden, dilo y dime cómo confirmarla.</code></
 <tr><td><code>analisis/</code></td><td>Los análisis: <code>Analisis-&lt;Tema&gt;-V&lt;n&gt;.md</code></td></tr>
 <tr><td><code>implementaciones/</code></td><td>Los planes: <code>Plan-&lt;Tema&gt;-V&lt;n&gt;.md</code></td></tr>
 <tr><td><code>novedades/</code></td><td>La bitácora de cada plan: <code>novedades-&lt;Tema&gt;-V&lt;n&gt;.md</code></td></tr>
-<tr><td><code>prompts/</code></td><td>El prompt que produjo cada documento y los registros del generador.</td></tr>
+<tr><td><code>prompts/</code></td><td>El prompt que produjo cada documento, los registros del generador y, en <code>ejemplares/</code>, los que eliges como referencia.</td></tr>
 <tr><td><code>scratchpad/</code></td><td>La evidencia de cada fase. Git la ignora.</td></tr>
 </table></div>
 <h2>Guías</h2>
@@ -807,6 +857,7 @@ Si dudas de una versión o de una orden, dilo y dime cómo confirmarla.</code></
 <tr><td>Delta</td><td>Lo que cambió entre una revisión y la corrección que pidió. El revisor lo revisa en una segunda ronda.</td></tr>
 <tr><td>Diff</td><td>La diferencia exacta entre el código antes y después de un cambio. Es lo que se revisa y lo que se aprueba.</td></tr>
 <tr><td>Ejecutor</td><td>El agente que implementa una fase por sesión, desde el prompt que recibe.</td></tr>
+<tr><td>Ejemplar</td><td>Un prompt que funcionó bien y que guardas en <code>prompts/ejemplares/</code> como referencia.</td></tr>
 <tr><td>Evidencia física</td><td>Lo que queda en disco después de correr algo: una salida guardada, una captura, un diff.</td></tr>
 <tr><td>Fase</td><td>Una porción de un plan, de diez minutos de edición como máximo, que se prueba de punta a punta.</td></tr>
 <tr><td>Ficha</td><td>La descripción completa de una fase dentro del plan. Viaja copiada en el prompt del ejecutor.</td></tr>
@@ -820,6 +871,7 @@ Si dudas de una versión o de una orden, dilo y dime cómo confirmarla.</code></
 <tr><td>Orquestador</td><td>El shell desde el que lanzas los planes, con <code>correr-plan.sh</code>. Todo plan de más de una fase se ejecuta orquestado.</td></tr>
 <tr><td>Perfil</td><td><code>docs/PERFIL-PROYECTO.md</code>: los datos de tu proyecto.</td></tr>
 <tr><td>Plan</td><td>El contrato entre tú y los agentes: lo que se construye, dividido en fases con sus criterios. Vive en <code>implementaciones/</code>.</td></tr>
+<tr><td>Plantilla</td><td>El texto fijo del que sale cada prompt. Hay tres, en <code>orquestacion/</code>: análisis, plan y ejecución.</td></tr>
 <tr><td>Precedente</td><td>Un caso que ya frenó una vez, con su resolución, para que no frene de nuevo.</td></tr>
 <tr><td>Precondición</td><td>Lo que dejas escrito antes de una fase, en <code>orquestacion/precondiciones/</code>. La de la primera fase se llama P-F1.</td></tr>
 <tr><td>Resolutor</td><td>El chat de decisiones: la conversación que te ayuda a resolver cada freno. Más adelante será un agente.</td></tr>

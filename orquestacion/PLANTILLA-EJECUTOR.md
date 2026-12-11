@@ -104,7 +104,9 @@ En este orden:
      `Revisor: <modelo real>`.]
   3. Registra el prompt recibido completo en
      `prompts/ejecuciones/Plan-[Tema]-V[n]-[N]-prompt.md`
-     (autor: <modelo real que ejecuta>).
+     (autor: <modelo real que ejecuta>). En su encabezado anota, en una línea cada
+     cosa, qué de este prompt te sirvió y qué te faltó o te sobró: con eso se
+     mejora la plantilla.
   4. Diff completo → `revisor-diff` (según el riesgo) → «COMPUERTA DE COMMIT».
   5. Commit atómico, por rutas explícitas, solo de los artefactos de la fase,
      incluidos la novedad y el prompt registrado:

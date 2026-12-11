@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual del repositorio de inicio</title>
+<style>
+:root{
+  --papel:#ffffff; --tinta:#1f2328; --suave:#5b6670; --linea:#e2e5e9; --fondo:#f5f6f7;
+  --sello:#1c6b4f; --sello-suave:#e6f2ec; --freno:#8a5200; --freno-suave:#fbf0d9; --codigo:#f2f4f5;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+  --barra:56px; --ancho-indice:268px; --ancho-toc:232px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --papel:#15181b; --tinta:#e7e9ea; --suave:#9ba5ae; --linea:#2b3137; --fondo:#1b1f23;
+    --sello:#66c7a2; --sello-suave:#1d3229; --freno:#e6b45c; --freno-suave:#33290f; --codigo:#1f2428; }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--barra) + 16px)}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--sello);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sello);outline-offset:2px;border-radius:4px}
+
+.barra{position:sticky;top:0;z-index:5;height:var(--barra);display:flex;align-items:center;gap:16px;padding:0 20px;
+  background:var(--papel);border-bottom:1px solid var(--linea)}
+.barra .titulo{font:600 1.2rem/1 var(--serif);color:var(--tinta);text-decoration:none;margin-right:auto}
+.barra .titulo small{font:400 .85rem var(--sans);color:var(--suave);margin-left:10px}
+.barra a.archivo{font-size:.9rem;color:var(--suave);text-decoration:none}
+.barra a.archivo:hover{color:var(--tinta)}
+.abrir-indice{display:none;font:inherit;font-size:.9rem;padding:6px 12px;border:1px solid var(--linea);border-radius:8px;
+  background:var(--papel);color:var(--tinta);cursor:pointer}
+
+.marco{display:grid;grid-template-columns:var(--ancho-indice) minmax(0,1fr) var(--ancho-toc);align-items:start}
+nav.indice{position:sticky;top:var(--barra);height:calc(100vh - var(--barra));overflow:auto;padding:20px 12px 40px;
+  border-right:1px solid var(--linea)}
+nav.indice h2{font:600 .95rem var(--sans);margin:22px 8px 6px}
+nav.indice h2:first-child{margin-top:0}
+nav.indice a{display:block;padding:6px 10px;border-radius:8px;color:var(--suave);text-decoration:none;font-size:.95rem}
+nav.indice a:hover{color:var(--tinta)}
+nav.indice a.activo{background:var(--fondo);color:var(--tinta);font-weight:600}
+
+main{padding:36px 48px 80px;min-width:0}
+.hoja{max-width:740px;margin:0 auto}
+.migas{font-size:.9rem;color:var(--suave);margin:0 0 10px;min-height:1.4em}
+.migas span+span::before{content:"›";margin:0 8px}
+h1{font:600 2rem/1.2 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
+.entrada{font-size:1.1rem;color:var(--suave);margin:0 0 28px}
+section.pagina h2{font:600 1.45rem/1.25 var(--serif);margin:44px 0 12px}
+section.pagina h3{font:600 1.05rem/1.3 var(--sans);margin:28px 0 8px}
+section.pagina p{margin:0 0 14px}
+section.pagina ul,section.pagina ol{padding-left:22px;margin:0 0 16px}
+section.pagina li{margin:4px 0}
+.js section.pagina{display:none}
+.js section.pagina.activa{display:block}
+section.pagina + section.pagina{margin-top:72px;padding-top:40px;border-top:1px solid var(--linea)}
+.js section.pagina + section.pagina{margin-top:0;padding-top:0;border-top:0}
+
+code{font:.875em var(--mono);background:var(--codigo);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre{position:relative;margin:0 0 18px;padding:14px 16px;background:var(--codigo);border:1px solid var(--linea);border-radius:10px;
+  overflow:auto;font:.85rem/1.55 var(--mono)}
+pre code{background:none;padding:0;font:inherit;overflow-wrap:normal}
+pre.prompt{white-space:pre-wrap}
+.copiar{position:absolute;top:8px;right:8px;font:.78rem var(--sans);padding:4px 10px;border:1px solid var(--linea);border-radius:6px;
+  background:var(--papel);color:var(--suave);cursor:pointer}
+.copiar:hover{color:var(--tinta)}
+
+table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--linea)}
+th{font-weight:600;color:var(--suave);border-bottom-color:var(--suave)}
+.tabla{overflow-x:auto}
+
+ol.pasos{list-style:none;padding:0;counter-reset:paso}
+ol.pasos > li{counter-increment:paso;position:relative;padding:0 0 22px 46px;margin:0}
+ol.pasos > li::before{content:counter(paso);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+  background:var(--fondo);border:1px solid var(--linea);display:grid;place-items:center;font:600 .85rem var(--sans);color:var(--suave)}
+ol.pasos > li > strong:first-child{display:block;font:600 1.1rem/1.5 var(--serif);margin-bottom:4px}
+ol.pasos > li > :last-child{margin-bottom:0}
+
+.nota,.aviso{margin:0 0 18px;padding:12px 16px;border-radius:10px;border-left:4px solid var(--sello);background:var(--sello-suave)}
+.aviso{border-left-color:var(--freno);background:var(--freno-suave)}
+.nota > :last-child,.aviso > :last-child{margin-bottom:0}
+
+/* El flujo: cada caja es un paso; las de fondo lleno son del humano */
+ol.flujo{list-style:none;padding:0;margin:8px 0 10px;display:flex;flex-wrap:wrap;gap:10px 26px}
+ol.flujo li{position:relative;margin:0;padding:10px 14px;min-width:128px;border:1.5px solid var(--linea);border-radius:10px;background:var(--papel)}
+ol.flujo li b{display:block;font:600 1rem/1.3 var(--serif)}
+ol.flujo li span{font-size:.82rem;color:var(--suave)}
+ol.flujo li.humano{border-color:var(--sello);background:var(--sello-suave)}
+ol.flujo li:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;width:8px;height:8px;
+  border-top:2px solid var(--suave);border-right:2px solid var(--suave);transform:translateY(-50%) rotate(45deg)}
+.leyenda{font-size:.85rem;color:var(--suave);margin:0 0 22px}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--linea);vertical-align:-1px;margin:0 6px 0 0}
+.leyenda i.h{border-color:var(--sello);background:var(--sello-suave);margin-left:14px}
+
+.pie{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:20px;border-top:1px solid var(--linea)}
+.pie a{text-decoration:none;font-weight:600}
+.pie small{display:block;font-weight:400;color:var(--suave)}
+.pie .sig{text-align:right;margin-left:auto}
+
+aside.toc{position:sticky;top:var(--barra);max-height:calc(100vh - var(--barra));overflow:auto;padding:36px 20px 40px 0;font-size:.9rem}
+aside.toc p{font-weight:600;margin:0 0 8px;padding-left:12px}
+aside.toc a{display:block;padding:5px 12px;border-left:2px solid var(--linea);color:var(--suave);text-decoration:none}
+aside.toc a:hover{color:var(--tinta)}
+aside.toc a.aqui{border-left-color:var(--tinta);color:var(--tinta)}
+
+@media (max-width:1180px){ .marco{grid-template-columns:var(--ancho-indice) minmax(0,1fr)} aside.toc{display:none} }
+@media (max-width:820px){
+  .marco{grid-template-columns:minmax(0,1fr)} main{padding:24px 18px 60px}
+  .abrir-indice{display:inline-block} .barra a.archivo{display:none}
+  nav.indice{display:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--linea)}
+  nav.indice.abierto{display:block}
+  h1{font-size:1.65rem}
+}
+@media print{
+  .barra,nav.indice,aside.toc,.pie,.copiar,.migas{display:none!important} .marco{display:block}
+  .js section.pagina{display:block!important;page-break-before:always} main{padding:0}
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="titulo" href="#que-es">Repositorio de inicio<small>Manual</small></a>
+  <a class="archivo" href="INSTALACION.md">INSTALACION.md</a>
+  <a class="archivo" href="README.md">README.md</a>
+  <button class="abrir-indice" type="button" aria-expanded="false" aria-controls="indice">Índice</button>
+</header>
+<div class="marco">
+<nav class="indice" id="indice" aria-label="Índice del manual">
+  <h2>Primeros pasos</h2>
+  <a href="#que-es">Qué es</a>
+  <a href="#instalacion">Instalación</a>
+  <a href="#inicio-rapido">Inicio rápido</a>
+  <h2>Conceptos</h2>
+  <a href="#constitucion-y-ley">Constitución y Ley</a>
+  <a href="#roles">Roles</a>
+  <a href="#contexto-limpio">Contexto limpio</a>
+  <a href="#flujo">El flujo</a>
+  <a href="#compuertas">Compuertas y riesgo</a>
+  <a href="#evidencia">Evidencia y verificación</a>
+  <h2>Preparar el proyecto</h2>
+  <a href="#stack">El stack y sus requisitos</a>
+  <a href="#documentos">Documentos de base</a>
+  <a href="#configuracion">Configuración</a>
+  <h2>Operación</h2>
+  <a href="#correr">Correr un plan</a>
+  <a href="#frenos">Cuando el proceso frena</a>
+  <a href="#aceptacion">Aceptar y publicar</a>
+  <h2>Referencia</h2>
+  <a href="#archivos">Mapa de archivos</a>
+  <a href="#ordenes">Órdenes</a>
+  <a href="#limites">Lo que no trae</a>
+  <a href="#glosario">Glosario</a>
+</nav>
+<main>
+<div class="hoja">
+<p class="migas" id="migas"></p>
+
+<section class="pagina" id="que-es">
+<h1>Qué es este repositorio</h1>
+<p class="entrada">Un punto de partida para construir software con agentes de Claude Code sin tener que revisar cada línea que escriben.</p>
+<p>El repositorio no trae código ni está pensado para ningún tipo de proyecto: el stack, las pruebas y las reglas propias las pones tú. Lo que trae es un método de trabajo ya montado: quién hace qué, en qué orden, qué se comprueba y qué queda escrito.</p>
+
+<h2>La idea</h2>
+<p>Un modelo que escribe código se equivoca de formas previsibles: afirma lo que no comprobó, agranda el encargo y da por bueno lo que él mismo hizo. El método no le pide que sea mejor. Reparte el trabajo de modo que cada error tenga a alguien, o algo, que lo vea.</p>
+<ul>
+  <li><strong>Quien planifica no ejecuta, y quien ejecuta no se revisa.</strong> Cada rol trabaja en su propia sesión, con contexto limpio.</li>
+  <li><strong>Fases pequeñas.</strong> Un plan se divide en fases de diez minutos de edición como máximo, cada una probada de punta a punta.</li>
+  <li><strong>Compuertas.</strong> Nada se edita ni se commitea por un «dale»: cada paso delicado se cruza con una frase exacta.</li>
+  <li><strong>Evidencia en disco.</strong> Lo que no se corrió y no dejó un archivo, no se hizo.</li>
+  <li><strong>Verificadores que el agente no puede tocar.</strong> Tres hooks corren solos y frenan lo que no pasa.</li>
+  <li><strong>Cada freno deja una regla,</strong> para que el mismo caso no frene dos veces.</li>
+</ul>
+
+<h2>Qué trae</h2>
+<div class="tabla"><table>
+<tr><th>Pieza</th><th>Qué es</th></tr>
+<tr><td>La Constitución</td><td><code>CLAUDE.md</code>: las reglas que rigen en toda sesión. Solo las escribes tú.</td></tr>
+<tr><td>La Ley</td><td><code>docs/INSTRUCCIONES.md</code>: cómo se trabaja. Es la ley básica, y crece con tu proyecto.</td></tr>
+<tr><td>El perfil</td><td><code>docs/PERFIL-PROYECTO.md</code>: una plantilla en blanco para describir tu proyecto.</td></tr>
+<tr><td>Los verificadores</td><td>Tres hooks y dos revisores, en <code>.claude/</code>.</td></tr>
+<tr><td>La orquestación</td><td>Los guiones de <code>orquestacion/</code>, con los que un plan corre solo, fase por fase.</td></tr>
+</table></div>
+
+<h2>Para quién es</h2>
+<p>Para quien va a empezar un proyecto desde cero y quiere que los agentes hagan el trabajo de escribir, probar y revisar, mientras él decide. Necesitas Linux, o Windows con WSL, y una cuenta de Claude con acceso a Claude Code.</p>
+<div class="nota"><p>Si es tu primera vez, sigue este orden: <a href="#instalacion">Instalación</a>, <a href="#inicio-rapido">Inicio rápido</a> y <a href="#constitucion-y-ley">Constitución y Ley</a>.</p></div>
+</section>
+
+<section class="pagina" id="instalacion">
+<h1>Instalación</h1>
+<p class="entrada">Lo que hay que instalar en la máquina, una sola vez, antes de empezar.</p>
+<p>La instalación la hace una persona. Ningún agente instala nada: si a uno le falta una herramienta, se detiene y te dice cuál. Las órdenes son para Ubuntu o Debian, y se corren en la terminal de Linux (en Windows, la de WSL).</p>
+<div class="nota"><p>Esta página es un resumen. La guía completa, con el bloque que lo verifica todo, es <a href="INSTALACION.md"><code>INSTALACION.md</code></a>, en la raíz del repositorio.</p></div>
+
+<h2>Qué se instala</h2>
+<div class="tabla"><table>
+<tr><th>Qué</th><th>Para qué</th><th>Obligatorio</th></tr>
+<tr><td>WSL 2</td><td>Tener Linux en Windows</td><td>Solo en Windows</td></tr>
+<tr><td>git, bash, python3 y utilidades</td><td>Los hooks y los guiones de <code>orquestacion/</code></td><td>Sí</td></tr>
+<tr><td>Claude Code</td><td>Las sesiones de los agentes</td><td>Sí</td></tr>
+<tr><td>Herdr</td><td>Los paneles donde corren los agentes de la orquestación</td><td>Sí, para correr planes</td></tr>
+<tr><td>Playwright y Chromium</td><td>Las pruebas de pantalla</td><td>Solo si hay pantallas</td></tr>
+</table></div>
+
+<h2>Paso a paso</h2>
+<ol class="pasos">
+<li><strong>WSL 2 (solo en Windows)</strong>
+<p>En PowerShell, como administrador. Después reinicia, abre «Ubuntu» y crea tu usuario.</p>
+<pre><code>wsl --install</code></pre></li>
+<li><strong>Herramientas base</strong>
+<pre><code>sudo apt update
+sudo apt install -y git bash python3 python3-pip gawk grep sed findutils util-linux coreutils procps curl</code></pre>
+<p>Python tiene que ser 3.10 o superior. Dile a git quién eres con <code>git config --global user.name</code> y <code>user.email</code>.</p></li>
+<li><strong>Claude Code</strong>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p>Abre una terminal nueva y comprueba con <code>claude --version</code>. La primera vez te pedirá iniciar sesión.</p></li>
+<li><strong>Herdr</strong>
+<pre><code>curl -fsSL https://herdr.dev/install.sh | sh
+herdr integration install claude</code></pre>
+<p>La segunda orden conecta Herdr con Claude Code, para que sepa cuándo un agente trabaja, espera o terminó.</p></li>
+<li><strong>Playwright y Chromium (solo si el proyecto tiene pantallas)</strong>
+<pre><code>pip3 install --user --break-system-packages 'playwright==1.62.0'
+PLAYWRIGHT_SKIP_BROWSER_GC=1 python3 -m playwright install --only-shell chromium</code></pre>
+<p>La versión es exacta a propósito: una prueba que pasa con un navegador y falla con otro no sirve de evidencia.</p></li>
+<li><strong>Lo propio de tu stack</strong>
+<p>El lenguaje, el gestor de paquetes, la base de datos. Cómo prepararlo con ayuda de Claude está en <a href="#stack">El stack y sus requisitos</a>.</p></li>
+<li><strong>Verifica todo de una vez</strong>
+<p>Corre el bloque del paso 7 de <code>INSTALACION.md</code> desde la raíz del repositorio. Solo mira, no cambia nada, y termina con <code>TODO LISTO</code> o <code>FALTAN &lt;n&gt;</code>.</p></li>
+</ol>
+</section>
+
+<section class="pagina" id="inicio-rapido">
+<h1>Inicio rápido</h1>
+<p class="entrada">Del repositorio recién copiado a tu primer plan corriendo, en once pasos.</p>
+<ol class="pasos">
+<li><strong>Dale nombre</strong>
+<p>Copia o clona el repositorio con el nombre de tu proyecto. En <code>orquestacion/config.sh</code>, cambia <code>PREFIJO</code>: de él salen los nombres de los agentes, y dos repositorios de la misma máquina no pueden compartirlo.</p></li>
+<li><strong>Completa el perfil</strong>
+<p>En <code>docs/PERFIL-PROYECTO.md</code>: qué construyes, el stack, la estructura y los requisitos. Donde diga «(por completar)», ningún agente inventa el dato: te lo pregunta.</p></li>
+<li><strong>Instala los requisitos</strong>
+<p>Los del método, con <a href="#instalacion">Instalación</a>. Los de tu stack, con <a href="#stack">El stack y sus requisitos</a>.</p></li>
+<li><strong>Declara las pruebas</strong>
+<p>En <code>orquestacion/proyecto.sh</code>: dónde vive el código (<code>RUTAS_DE_CODIGO</code>), la orden que corre todas las pruebas (<code>COMANDO_SUITE</code>) y, si tu stack tiene compilador o analizador, la comprobación rápida tras cada edición (<code>COMANDO_EDICION</code>).</p></li>
+<li><strong>Ajusta la Constitución, si hace falta</strong>
+<p>Las reglas propias de tu proyecto que protegen de un error costoso van a <code>CLAUDE.md</code>, en un commit aparte que diga qué cambió y por qué.</p></li>
+<li><strong>Commitea la fundación</strong>
+<p>Si quieres, agrega el remoto. El push siempre es tuyo.</p></li>
+<li><strong>Primer análisis</strong>
+<p>En una conversación aparte, redacta el prompt de análisis a partir de <code>orquestacion/PLANTILLA-ANALISTA.md</code>. Abre la sesión del analista y pégalo ahí. Lee el análisis y responde sus decisiones abiertas.</p>
+<pre><code>bash orquestacion/abrir-sesion.sh analista</code></pre></li>
+<li><strong>Primer plan</strong>
+<p>Igual, con <code>orquestacion/PLANTILLA-PLANIFICADOR.md</code> y tus decisiones copiadas. El planificador llama al revisor de planes antes de commitear.</p>
+<pre><code>bash orquestacion/abrir-sesion.sh planificador</code></pre></li>
+<li><strong>Prepara la primera fase</strong>
+<p>Corre el bloque que el plan trae en su sección §2.6: apunta <code>orquestacion/config.sh</code> al plan y deja escrito <code>orquestacion/precondiciones/F1.md</code>.</p></li>
+<li><strong>Arma los paneles y corre el plan</strong>
+<p>Desde el shell de un espacio de Herdr, dentro del repositorio:</p>
+<pre><code>bash orquestacion/armar-paneles.sh
+bash orquestacion/correr-plan.sh F1 &lt;última fase&gt;</code></pre></li>
+<li><strong>Acepta</strong>
+<p>Recorre la sección §9 del plan con la evidencia en la mano. Las capturas las miras tú. Escribe la aceptación y haz el push.</p></li>
+</ol>
+<div class="nota"><p><strong>Consejo para el primer plan:</strong> que su primera fase deje el esqueleto que arranca, una prueba que pasa, la orden de la suite y, si el stack lo tiene, el analizador configurado. Todo lo demás se apoya en eso.</p></div>
+</section>
+
+<section class="pagina" id="constitucion-y-ley">
+<h1>Constitución y Ley</h1>
+<p class="entrada">Los dos documentos que gobiernan a los agentes: uno dice qué no se puede romper y el otro, cómo se trabaja.</p>
+
+<h2>La Constitución</h2>
+<p>La Constitución es <code>CLAUDE.md</code>, en la raíz. Claude Code la carga al empezar cada sesión, así que todo agente la lee antes de hacer nada. Trae solo las reglas que previenen daño, sea cual sea la tarea.</p>
+<div class="tabla"><table>
+<tr><th>Sección</th><th>Qué establece</th></tr>
+<tr><td>Archivos de control</td><td>Qué archivos solo escribe el humano.</td></tr>
+<tr><td>Roles</td><td>Qué puede hacer cada rol y dónde puede escribir.</td></tr>
+<tr><td>Cómo se afirma algo</td><td>Toda afirmación lleva su fuente; lo probado se distingue de la hipótesis.</td></tr>
+<tr><td>Compuertas y tokens</td><td>La frase exacta que autoriza cada paso.</td></tr>
+<tr><td>Planificación y Ejecución</td><td>Fases pequeñas y verticales; ante una diferencia, detenerse.</td></tr>
+<tr><td>Evidencia y entrega</td><td>Un criterio se cierra con algo que corrió y dejó un archivo.</td></tr>
+<tr><td>Requisitos del entorno y Secretos</td><td>Ningún modelo instala nada ni lee credenciales.</td></tr>
+<tr><td>Régimen de orquestación</td><td>Qué cambia cuando un plan corre solo.</td></tr>
+</table></div>
+<p><strong>Solo la escribes tú.</strong> Un agente que crea ver un error en ella lo reporta y se detiene, aunque tenga la corrección a mano. La razón está escrita en el propio documento: los verificadores existen para comprobar el trabajo de los agentes, y la autoridad sobre el control no pertenece a quien es controlado. Un hook lo hace cumplir: bloquea cualquier edición de un agente sobre estos archivos.</p>
+<p><strong>Cómo se enmienda.</strong> Cada cambio va en su propio commit, cuyo mensaje dice qué sección cambió y en qué se basa. El texto dice solo la regla vigente; la historia la guarda git.</p>
+
+<h2>La Ley</h2>
+<p>La Ley es <code>docs/INSTRUCCIONES.md</code>. Describe el procedimiento: cómo se trabaja en este repositorio, paso a paso.</p>
+<ul>
+  <li>Los roles, el contexto limpio y la regla del revisor distinto y superior.</li>
+  <li>Qué cuenta como evidencia y qué no.</li>
+  <li>Los niveles de riesgo y sus compuertas.</li>
+  <li>Cómo se nombra y se entrega cada documento, y qué va en pantalla.</li>
+  <li>El formato del análisis y el del plan. Los números de sección del plan son fijos, porque los guiones los leen.</li>
+  <li>El protocolo de toda fase, el contrato de los revisores y el formato de la bitácora.</li>
+  <li>La lista de comprobación de cada sesión.</li>
+</ul>
+<p>Es la ley básica: trae lo que vale para cualquier proyecto y la vas ampliando con lo que el tuyo necesite. También es un archivo de control: la escribes tú, y cada cambio va en su propio commit.</p>
+
+<h2>En qué se diferencian</h2>
+<div class="tabla"><table>
+<tr><th></th><th>Constitución</th><th>Ley</th></tr>
+<tr><td>Archivo</td><td><code>CLAUDE.md</code></td><td><code>docs/INSTRUCCIONES.md</code></td></tr>
+<tr><td>Responde a</td><td>¿Qué no se puede romper nunca?</td><td>¿Cómo se hace el trabajo?</td></tr>
+<tr><td>Contiene</td><td>Reglas que previenen daño</td><td>Roles, formatos, protocolo y listas de comprobación</td></tr>
+<tr><td>Quién la lee</td><td>Todo agente, en cada sesión</td><td>El rol al que su prompt se lo manda</td></tr>
+<tr><td>Cuándo cambia</td><td>Rara vez</td><td>A medida que el proyecto crece</td></tr>
+</table></div>
+<div class="aviso"><p><strong>Si las dos chocan, manda la Constitución.</strong> La Ley lo dice en su encabezado.</p></div>
+
+<h2>Lo que las rodea</h2>
+<div class="tabla"><table>
+<tr><th>Documento</th><th>Qué guarda</th><th>Quién lo escribe</th></tr>
+<tr><td>Perfil<br><code>docs/PERFIL-PROYECTO.md</code></td><td>Los datos de tu proyecto: qué es, su stack, sus requisitos, sus recetas. La Constitución lo importa, así que también se lee en cada sesión.</td><td>Tú</td></tr>
+<tr><td>Precedentes<br><code>orquestacion/PRECEDENTES.md</code></td><td>Casos que ya frenaron una vez y cómo se resolvieron. Es la jurisprudencia: trae quince de partida y crece con tu proyecto.</td><td>Tú, a propuesta del generador</td></tr>
+<tr><td>Permisos y hooks<br><code>.claude/</code></td><td>Lo que se hace cumplir a la fuerza: qué órdenes están prohibidas y qué se verifica solo.</td><td>Tú</td></tr>
+</table></div>
+
+<h2>Antes de añadir una regla</h2>
+<p>La Constitución pide que toda corrección deje algo que la vigile. Cuando corrijas a un agente, busca primero la comprobación que lo habría impedido: una prueba, o una regla del compilador o del analizador. Una comprobación falla cada vez; un texto depende de que alguien lo lea.</p>
+<p>Solo lo que exige juicio se escribe:</p>
+<ul>
+  <li>en la Constitución, si protege de un error costoso;</li>
+  <li>en el perfil, si es un dato o una receta;</li>
+  <li>como precedente, si es una decisión de procedimiento.</li>
+</ul>
+</section>
+
+<section class="pagina" id="roles">
+<h1>Roles</h1>
+<p class="entrada">Ocho papeles, cada uno con un límite claro sobre lo que puede tocar.</p>
+<div class="tabla"><table>
+<tr><th>Rol</th><th>Qué hace</th><th>Dónde escribe</th></tr>
+<tr><td><strong>Tú</strong></td><td>Decides, escribes los archivos de control, aceptas cada plan y haces el push.</td><td>En todo</td></tr>
+<tr><td><strong>Chat de decisiones</strong></td><td>Una conversación aparte, fuera del repositorio. Redacta los prompts de análisis y de plan y te ayuda a revisar lo que vuelve.</td><td>En nada</td></tr>
+<tr><td><strong>Analista</strong></td><td>Responde «qué hay y qué conviene». Deja decisiones abiertas para que tú las cierres.</td><td rowspan="2"><code>analisis/</code>, <code>implementaciones/</code>, <code>novedades/</code> y <code>prompts/</code></td></tr>
+<tr><td><strong>Planificador</strong></td><td>Convierte tus decisiones en un plan de fases. No toca el código.</td></tr>
+<tr><td><strong>Ejecutor</strong></td><td>Implementa una fase por sesión, desde el prompt que recibe. No lee el plan.</td><td>Solo lo que su ficha permite</td></tr>
+<tr><td><strong>Revisor de código</strong></td><td>Revisa el diff de toda fase de riesgo MEDIO o ALTO, con contexto limpio y un modelo distinto y superior al del ejecutor.</td><td>En nada: solo lee</td></tr>
+<tr><td><strong>Revisor de planes</strong></td><td>Lo llama el planificador antes de commitear, con contexto limpio y un modelo distinto y superior al suyo. Corre en un clon desechable lo que el plan promete. No aprueba: informa.</td><td>Solo en su clon</td></tr>
+<tr><td><strong>Generador-controlador</strong></td><td>Solo existe cuando un plan corre orquestado. Escribe el prompt de cada fase y atiende sus compuertas por tu cuenta. No decide nada nuevo: cita una fuente o frena.</td><td>Solo su registro</td></tr>
+</table></div>
+<p>Ningún rol usa <code>git add -A</code>, <code>git add .</code>, <code>git commit --amend</code> ni <code>git push</code>. Los permisos del repositorio lo impiden.</p>
+
+<h2>Qué modelo usa cada uno</h2>
+<p>El modelo y el esfuerzo de cada rol se configuran en <code>orquestacion/config.sh</code>. Cómo llega cada valor a su destino está en <a href="#configuracion">Configuración</a>.</p>
+<h2>Quien revisa es un modelo distinto y superior</h2>
+<p>Vale en todos los casos.</p>
+<ul>
+  <li><strong>Distinto,</strong> porque un modelo comparte sus propios sesgos: tiende a dar por bueno lo que él mismo habría escrito.</li>
+  <li><strong>Superior,</strong> porque un revisor menos capaz que el autor no ve los errores que el autor no vio.</li>
+</ul>
+<div class="tabla"><table>
+<tr><th>Quien revisa</th><th>A quién revisa</th></tr>
+<tr><td>Revisor de código</td><td>Ejecutor</td></tr>
+<tr><td>Revisor de planes</td><td>Planificador</td></tr>
+<tr><td>Generador-controlador, en las compuertas</td><td>Ejecutor</td></tr>
+</table></div>
+<div class="aviso"><p>El orden de los modelos está en <code>JERARQUIA_MODELOS</code>, en <code>orquestacion/config.sh</code>. Los guiones se niegan a seguir si una pareja lo incumple.</p></div>
+</section>
+
+<section class="pagina" id="contexto-limpio">
+<h1>Contexto limpio</h1>
+<p class="entrada">Cada rol empieza en una sesión nueva, sin la conversación de nadie más. Es lo que más reduce las alucinaciones.</p>
+<p>Una alucinación es una afirmación que el modelo hace sin respaldo: un archivo que no existe, una prueba que «pasa» sin haber corrido. El contexto limpio no las elimina, pero quita las tres causas más comunes.</p>
+
+<h2>Por qué funciona</h2>
+<ul>
+  <li><strong>Una sesión larga arrastra suposiciones.</strong> Lo que el modelo creyó hace una hora lo sigue creyendo, aunque el código ya diga otra cosa. Cuanto más se llena el contexto, más afirma de memoria y menos comprueba.</li>
+  <li><strong>Quien hizo el trabajo lee lo que quiso escribir, no lo que escribió.</strong> Un revisor que no vio la conversación revisa lo que el cambio es, no lo que su autor cree que es.</li>
+  <li><strong>Obliga a escribir.</strong> Lo que una fase necesita tiene que estar en su prompt, en la bitácora o en un documento. Lo que solo vivía en una conversación se pierde, y así se descubre que nunca estuvo escrito.</li>
+</ul>
+
+<h2>Cómo se aplica</h2>
+<div class="tabla"><table>
+<tr><th>Rol</th><th>Cómo consigue su contexto limpio</th></tr>
+<tr><td>Analista y planificador</td><td>Cada uno trabaja en una sesión propia, que abres con <code>abrir-sesion.sh</code>.</td></tr>
+<tr><td>Ejecutor</td><td>Hace una fase por sesión. El generador limpia su panel antes de entregarle el prompt.</td></tr>
+<tr><td>Generador</td><td>El lanzador limpia su panel antes de cada fase.</td></tr>
+<tr><td>Revisores</td><td>Son subagentes: reciben el cambio o el plan, su especificación y la Constitución, y nada más.</td></tr>
+</table></div>
+
+<h2>Qué te pide a ti</h2>
+<ul>
+  <li><strong>No reutilices una sesión para otro rol.</strong> Un análisis y su plan no se hacen en la misma conversación.</li>
+  <li><strong>Escribe lo que decidas.</strong> Una decisión que solo dijiste en un chat no existe para la fase siguiente.</li>
+  <li><strong>Si una sesión se alarga y empieza a contradecirse, ciérrala.</strong> No se corrige discutiendo con ella: el trabajo se retoma en una nueva, desde lo que quedó escrito.</li>
+</ul>
+<div class="nota"><p>El contexto limpio es también la razón de que el <a href="#roles">revisor</a> use otro modelo: una sesión nueva del mismo modelo conserva sus sesgos.</p></div>
+</section>
+
+<section class="pagina" id="flujo">
+<h1>El flujo</h1>
+<p class="entrada">El camino de una necesidad hasta el código aceptado, y qué deja escrito cada paso.</p>
+<ol class="flujo" aria-label="Pasos del flujo, en orden">
+  <li class="humano"><b>Necesidad</b><span>Tú</span></li>
+  <li><b>Análisis</b><span>Analista</span></li>
+  <li class="humano"><b>Decisiones</b><span>Tú</span></li>
+  <li><b>Plan</b><span>Planificador</span></li>
+  <li><b>Revisión del plan</b><span>Revisor de planes</span></li>
+  <li class="humano"><b>Preparar la fase 1</b><span>Tú</span></li>
+  <li><b>Fases</b><span>Ejecutor y generador</span></li>
+  <li class="humano"><b>Aceptación</b><span>Tú</span></li>
+  <li class="humano"><b>Push</b><span>Tú</span></li>
+</ol>
+<p class="leyenda"><i></i>Paso de un agente<i class="h"></i>Paso tuyo</p>
+
+<h2>Paso a paso</h2>
+<div class="tabla"><table>
+<tr><th>Paso</th><th>Quién</th><th>Qué deja</th></tr>
+<tr><td>Análisis</td><td>El analista, desde un prompt que redactas con el chat de decisiones</td><td><code>analisis/Analisis-&lt;Tema&gt;-V&lt;n&gt;.md</code> y su prompt</td></tr>
+<tr><td>Decisiones</td><td>Tú</td><td>Tus respuestas a las decisiones abiertas del análisis</td></tr>
+<tr><td>Plan</td><td>El planificador</td><td><code>implementaciones/Plan-&lt;Tema&gt;-V&lt;n&gt;.md</code> y su prompt</td></tr>
+<tr><td>Revisión del plan</td><td>El revisor de planes</td><td>Su veredicto, íntegro, dentro del plan</td></tr>
+<tr><td>Preparar la fase 1</td><td>Tú</td><td><code>orquestacion/precondiciones/F1.md</code></td></tr>
+<tr><td>Fases</td><td>El ejecutor, una por sesión; el generador en las compuertas</td><td>Código, pruebas, bitácora y un commit por fase</td></tr>
+<tr><td>Revisión de cada fase</td><td>El revisor de código, en riesgo MEDIO y ALTO</td><td>Su veredicto, íntegro, en la bitácora</td></tr>
+<tr><td>Aceptación</td><td>Tú</td><td>La aceptación escrita en la bitácora</td></tr>
+</table></div>
+
+<h2>El análisis</h2>
+<p>Responde «qué hay y qué conviene», no «cómo se hace». Separa lo probado de la hipótesis, propone opciones con su costo y termina con decisiones abiertas numeradas, cada una con su recomendación. Las cierras tú.</p>
+
+<h2>El plan</h2>
+<p>Es un contrato entre tú y los agentes. El ejecutor no lo lee: recibe cada fase copiada en su prompt. Por eso todo lo que una fase necesita está escrito en su ficha.</p>
+<p>Cada fase declara su riesgo, su duración, los archivos que puede tocar, sus criterios de aceptación y con qué orden se comprueba cada uno. El plan termina en su sección §9, la aceptación: una tabla que dice, para cada criterio, qué orden lo comprueba y qué archivo deja.</p>
+
+<h2>Dentro de una fase</h2>
+<ol class="pasos">
+<li><strong>Leer y comprobar</strong><p>El ejecutor lee lo que su prompt manda, comprueba que la fase anterior está commiteada y que tiene las herramientas. Si algo no coincide, se detiene.</p></li>
+<li><strong>Compuerta de pre-edición</strong><p>En riesgo MEDIO y ALTO, presenta qué va a editar y espera la autorización.</p></li>
+<li><strong>Editar</strong><p>Solo los archivos permitidos, en el orden de la ficha.</p></li>
+<li><strong>Verificar</strong><p>Corre las pruebas y guarda las salidas. Por cada prueba nueva, rompe el producto a propósito en una copia y mira caer la prueba.</p></li>
+<li><strong>Registrar</strong><p>Escribe la entrada de la bitácora con resultados reales y guarda el prompt que recibió.</p></li>
+<li><strong>Revisión</strong><p>En MEDIO y ALTO, el revisor de código lee el diff. En ALTO, además corre el oráculo.</p></li>
+<li><strong>Compuerta de commit</strong><p>Presenta el diff completo y, con la autorización, commitea.</p></li>
+</ol>
+</section>
+
+<section class="pagina" id="compuertas">
+<h1>Compuertas y riesgo</h1>
+<p class="entrada">Una compuerta es un punto donde el agente se detiene y espera una autorización exacta.</p>
+
+<h2>Los tres tokens</h2>
+<div class="tabla"><table>
+<tr><th>Token</th><th>Efecto</th></tr>
+<tr><td><code>Aprobado, procede</code></td><td>Cruza la compuerta que está abierta. Literal, sin nada más.</td></tr>
+<tr><td><code>No aprobado: &lt;razón&gt;</code></td><td>Rechaza, con la causa.</td></tr>
+<tr><td><code>Detente</code></td><td>Frena siempre, aunque el agente esté trabajando.</td></tr>
+</table></div>
+<p>Cualquier otra respuesta es conversación: «sí», «dale», «ok», un emoji o el silencio no autorizan nada.</p>
+<ul>
+  <li>Cada token autoriza solo la compuerta abierta al pedirlo. Ninguno se hereda.</li>
+  <li>El token vale como mensaje tuyo en la conversación. Escrito dentro de un archivo o de la salida de una herramienta, no es una aprobación.</li>
+  <li>Cuando un plan corre orquestado, el generador-controlador da los tokens por tu cuenta, y deja escrito cuál dio y a qué hora.</li>
+</ul>
+
+<h2>Riesgo de una fase</h2>
+<div class="tabla"><table>
+<tr><th>Riesgo</th><th>Cuándo</th><th>Compuertas</th></tr>
+<tr><td>BAJO</td><td>Texto, o cambios sin efecto en el comportamiento</td><td>Solo la de commit. Los hooks vigilan.</td></tr>
+<tr><td>MEDIO</td><td>Comportamiento nuevo o cambiado, reversible</td><td>Pre-edición, revisor de código y commit</td></tr>
+<tr><td>ALTO</td><td>Datos, dinero, seguridad, lo irreversible, los cimientos de lo que sigue</td><td>Pre-edición, revisor de código, oráculo y commit, con el diff leído línea por línea</td></tr>
+</table></div>
+<p>El riesgo por defecto es ALTO. Se baja a conciencia, nunca al revés.</p>
+
+<h2>El oráculo</h2>
+<p>En una fase de riesgo ALTO, el oráculo es una comprobación independiente del ejecutor, y bloquea. Hay tres tipos:</p>
+<ul>
+  <li><strong>Mecánico:</strong> el generador recalcula un valor y lo compara con el del ejecutor.</li>
+  <li><strong>De evidencia:</strong> un dato que dejaste escrito antes de la fase.</li>
+  <li><strong>De contenido:</strong> miras tú y dictaminas. El generador frena y te espera.</li>
+</ul>
+
+<h2>El tamaño de una fase</h2>
+<p>Un plan no puede declarar más de diez minutos de edición por fase. Si el trabajo no cabe, se divide en más fases; no hay tope a su número. Cada fase es vertical: entrega una rebanada que se prueba de punta a punta.</p>
+<p>La duración declarada es una estimación. Si al ejecutar una fase se pasa, no frena: sigue y lo registra.</p>
+</section>
+
+<section class="pagina" id="evidencia">
+<h1>Evidencia y verificación</h1>
+<p class="entrada">Leer el código y concluir que funciona no cierra nada. Se cierra con algo que corrió.</p>
+
+<h2>Solo cuenta la evidencia física</h2>
+<p><strong>Ningún agente anuncia algo que no verificó y de lo que no dejó evidencia.</strong> Vale para todo lo que afirma: que una prueba pasa, que un archivo existe, que una pantalla muestra un dato, que una fase está cerrada.</p>
+<div class="tabla"><table>
+<tr><th>Cuenta</th><th>No cuenta</th></tr>
+<tr><td>La salida de una orden, guardada en un archivo</td><td>«Debería funcionar», deducido leyendo el código</td></tr>
+<tr><td>El resultado de una prueba que corrió</td><td>Lo que se recuerda de una corrida anterior</td></tr>
+<tr><td>Una captura que tomó un guion de navegador</td><td>Lo que otro agente dijo sin mostrarlo</td></tr>
+<tr><td>Un diff o un hash</td><td>Un supuesto, o el resumen de una salida que no se guardó</td></tr>
+</table></div>
+<p>Un supuesto se declara como supuesto, con esa palabra, y dice qué orden lo confirmaría. Lo que no se pudo verificar se dice: «no verificado», y por qué. Callarlo es la falta más grave del método, porque quien lee ya no puede distinguir lo comprobado de lo supuesto.</p>
+<ul>
+  <li>La evidencia de cada fase queda en <code>scratchpad/&lt;fase&gt;/</code>. Git la ignora y no se borra al cerrar.</li>
+  <li>Lo que la bitácora declara y no está en disco, no se hizo.</li>
+  <li>Un chequeo que no arrancó no cuenta como pasado. Si a un verificador le falta su herramienta, falla en rojo.</li>
+</ul>
+
+<h2>Las pantallas</h2>
+<p>Las pantallas se prueban en un navegador real, con guiones escritos que dejan su resultado y sus capturas. Ningún modelo navega por su cuenta ni mira una captura para opinar: las capturas las miras tú al aceptar.</p>
+
+<h2>Las mutaciones</h2>
+<p>Toda prueba nueva se acompaña de una rotura deliberada del producto que la hace caer, hecha en una copia. Una prueba que nunca se vio fallar no demuestra que vigile algo.</p>
+
+<h2>Los tres hooks</h2>
+<p>Corren solos y ningún agente puede editarlos ni desactivarlos.</p>
+<div class="tabla"><table>
+<tr><th>Hook</th><th>Cuándo corre</th><th>Qué hace</th></tr>
+<tr><td><code>proteger-control.sh</code></td><td>Antes de cada edición</td><td>Bloquea la edición de un archivo de control.</td></tr>
+<tr><td><code>verificar-edicion.sh</code></td><td>Después de cada edición</td><td>Corre <code>COMANDO_EDICION</code> sobre el archivo tocado: compilar, tipos, analizador.</td></tr>
+<tr><td><code>verificar-cierre.sh</code></td><td>Al cerrar cada turno</td><td>Corre la suite entera. Si falla, bloquea el cierre y le devuelve el fallo al agente.</td></tr>
+</table></div>
+<p>Mientras el proyecto no tenga código, el hook de cierre no verifica nada. En cuanto lo tenga, exige la suite en verde; con código y sin <code>COMANDO_SUITE</code>, sale en rojo.</p>
+<div class="nota"><p>El hook de cierre recuerda el último estado en verde: si el código no cambió, no repite la suite. Para la evidencia de una fase, la suite se corre con <code>bash .claude/hooks/verificar-cierre.sh --guardar &lt;archivo&gt;</code>, que guarda su salida.</p></div>
+
+<h2>La bitácora</h2>
+<p>Cada plan tiene la suya en <code>novedades/</code>. Cada fase escribe su entrada antes del commit, con resultados reales, no esperados: qué se hizo, qué órdenes corrieron, qué mutaciones cayeron, el veredicto íntegro del revisor y quién dio cada token.</p>
+</section>
+
+<section class="pagina" id="stack">
+<h1>El stack y sus requisitos</h1>
+<p class="entrada">Claude no instala nada en tu máquina, pero sí puede decirte exactamente qué instalar y cómo comprobarlo.</p>
+
+<h2>Por qué Claude no instala</h2>
+<p>La Constitución lo prohíbe: ningún modelo instala una herramienta, una dependencia ni un navegador. Los permisos del repositorio lo hacen cumplir y niegan, entre otras, las órdenes <code>sudo</code>, <code>apt</code>, <code>pip</code>, <code>npm install</code> y <code>curl</code>.</p>
+<p>Así, todo lo instalado queda declarado en el perfil, con su versión, y ningún agente adapta su trabajo en silencio a lo que encuentre en la máquina.</p>
+
+<h2>Cómo pedírselo</h2>
+<p>Abre Claude Code en el repositorio y dile qué vas a construir. Este prompt sirve de punto de partida: cambia lo que va entre corchetes.</p>
+<pre class="prompt"><code>Voy a construir [qué es el proyecto] con [lenguaje, marco, base de datos y cómo se empaqueta].
+Trabajo en [Ubuntu sobre WSL 2 / Linux].
+
+No instales nada: los permisos de este repositorio te lo impiden y lo instalo yo.
+No edites archivos. Entrégame en pantalla:
+
+1. La lista de lo que hay que instalar en esta máquina, con la versión exacta de cada cosa.
+2. Las órdenes para instalarlo, en el orden en que debo correrlas, y qué hace cada una.
+3. La orden que comprueba cada instalación y la salida que debo esperar.
+4. Las filas para la tabla «Requisitos» (P4) de docs/PERFIL-PROYECTO.md y las recetas de P5.
+5. Tu propuesta de RUTAS_DE_CODIGO, COMANDO_SUITE y COMANDO_EDICION para orquestacion/proyecto.sh.
+
+Si dudas de una versión o de una orden, dilo y dime cómo confirmarla.</code></pre>
+
+<h2>Qué haces con la respuesta</h2>
+<ol class="pasos">
+<li><strong>Corre las órdenes tú</strong><p>En tu terminal, en el orden que te dio. Si una falla, pégale el error a Claude y pídele la corrección.</p></li>
+<li><strong>Comprueba cada instalación</strong><p>Con la orden del punto 3. La salida tiene que coincidir con la que te anunció.</p></li>
+<li><strong>Copia las filas al perfil</strong><p>En las secciones P4 y P5 de <code>docs/PERFIL-PROYECTO.md</code>. Las pegas tú: el perfil es un archivo de control y los agentes no pueden editarlo.</p></li>
+<li><strong>Declara las pruebas</strong><p>Pon <code>RUTAS_DE_CODIGO</code>, <code>COMANDO_SUITE</code> y <code>COMANDO_EDICION</code> en <code>orquestacion/proyecto.sh</code>.</p></li>
+<li><strong>Commitea</strong><p>El perfil y <code>proyecto.sh</code>, junto con el resto de la fundación.</p></li>
+</ol>
+
+<h2>Si más adelante falta algo</h2>
+<p>Un agente al que le falta una herramienta no adapta su trabajo en silencio a lo que hay: se detiene y te da la orden exacta que la instala. La instalas, agregas su fila al perfil y reanudas. Si lo pide un plan nuevo, la instalación va en la preparación de su primera fase.</p>
+</section>
+
+<section class="pagina" id="documentos">
+<h1>Documentos de base</h1>
+<p class="entrada">Lo que no está escrito, un agente lo inventa o lo copia del código que encuentre.</p>
+
+<h2>Por qué importan</h2>
+<p>Un agente escribe a partir de lo que lee. La Constitución, además, exige que ningún nombre, ruta ni número entre en un análisis o en un plan sin haberse leído, con su cita. Los documentos de base son esa fuente: lo que un plan cita en lugar de suponer.</p>
+<p>Sin ellos, cada fase decide por su cuenta cómo se organiza el código o cómo se ve un botón, y el proyecto acaba con tantos estilos como fases. Y como los agentes copian lo que ven, un atajo en el código de hoy es el patrón de mañana.</p>
+
+<h2>Cuáles conviene tener</h2>
+<p>El repositorio no trae plantillas para estos documentos. Los nombres de archivo son una sugerencia.</p>
+<div class="tabla"><table>
+<tr><th>Documento</th><th>Qué fija</th><th>Archivo sugerido</th></tr>
+<tr><td>Arquitectura</td><td>Los componentes, qué hace cada uno, los límites entre ellos, por dónde pasan los datos y qué no se hace.</td><td>docs/ARQUITECTURA.md</td></tr>
+<tr><td>Guía de estilo</td><td>Colores, tipografía, componentes y el tono de los textos de la interfaz. Si hay pantallas.</td><td>docs/GUIA-DE-ESTILO.md</td></tr>
+<tr><td>Modelo de datos</td><td>Las entidades, sus relaciones y las reglas que los datos cumplen siempre.</td><td>docs/DATOS.md</td></tr>
+<tr><td>Convenciones de código</td><td>Cómo se nombran las cosas, cómo se manejan los errores, en qué idioma se escribe.</td><td>docs/CONVENCIONES.md</td></tr>
+<tr><td>Registro de decisiones</td><td>Cada decisión importante, con su fecha y su porqué.</td><td>docs/decisiones/</td></tr>
+</table></div>
+<p>El vocabulario de las pantallas ya tiene su sitio: la sección «Mapa de pantallas» del perfil.</p>
+<div class="aviso"><p>Lo que un analizador puede hacer cumplir no va en un documento. «No importes este módulo desde aquel» es una regla del analizador, en <code>COMANDO_EDICION</code>. El documento queda para lo que exige juicio.</p></div>
+
+<h2>Cómo generarlos</h2>
+<p>Con el mismo flujo que el código, para que pasen por tus decisiones y por una revisión:</p>
+<ol class="pasos">
+<li><strong>Pídelo en el primer análisis</strong><p>Que el analista proponga opciones de arquitectura, y de estilo si hay pantallas, con su costo y su riesgo, y las deje como decisiones abiertas.</p></li>
+<li><strong>Decide</strong><p>Tus respuestas son el contenido real de los documentos.</p></li>
+<li><strong>Que una fase los escriba</strong><p>El primer plan incluye una fase temprana cuyo entregable es el documento, con tus decisiones dentro. Como no entrega una rebanada del producto, el plan la declara como excepción a la regla de fases verticales.</p></li>
+<li><strong>Decláralos</strong><p>Anótalos en la sección «Estructura del repositorio» del perfil. El perfil se lee en cada sesión, así que todo agente sabrá que existen.</p></li>
+</ol>
+
+<h2>Cómo mantenerlos vivos</h2>
+<p>Un documento que no coincide con el código es peor que no tenerlo, porque los agentes le creen. Cuando una fase cambie la arquitectura o el estilo, su ficha incluye el documento entre los archivos que toca, y el cambio va en el mismo commit que el código.</p>
+</section>
+
+<section class="pagina" id="configuracion">
+<h1>Configuración</h1>
+<p class="entrada">Dos archivos concentran todo lo que cambia de un proyecto a otro.</p>
+
+<h2>orquestacion/config.sh</h2>
+<p>Lo leen los guiones. Trae solo asignaciones de la forma <code>CLAVE="valor"</code>.</p>
+<div class="tabla"><table>
+<tr><th>Clave</th><th>Qué es</th></tr>
+<tr><td><code>PREFIJO</code></td><td>El prefijo de los agentes de este repositorio. De él salen sus nombres. Cámbialo en cada repositorio.</td></tr>
+<tr><td><code>TEMA</code>, <code>VERSION</code>, <code>ANALISIS</code></td><td>El plan en curso. Se cambian al preparar la primera fase de cada plan.</td></tr>
+<tr><td><code>MODELO_…</code> y <code>ESFUERZO_…</code></td><td>El modelo y el esfuerzo de cada rol.</td></tr>
+<tr><td><code>JERARQUIA_MODELOS</code></td><td>Los modelos, de menor a mayor. Con ella los guiones comprueban que quien revisa es superior a quien revisa.</td></tr>
+<tr><td><code>FACTOR_HOLGURA</code></td><td>Cuánto tiempo sin avance tolera una fase antes de frenar: su duración declarada por este factor.</td></tr>
+</table></div>
+
+<h3>Modelo y esfuerzo por rol</h3>
+<div class="tabla"><table>
+<tr><th>Rol</th><th>Claves</th><th>Cómo llega al agente</th></tr>
+<tr><td>Analista</td><td><code>MODELO_ANALISTA</code><br><code>ESFUERZO_ANALISTA</code></td><td rowspan="2"><code>abrir-sesion.sh</code> abre la sesión con esos valores.</td></tr>
+<tr><td>Planificador</td><td><code>MODELO_PLANIFICADOR</code><br><code>ESFUERZO_PLANIFICADOR</code></td></tr>
+<tr><td>Generador</td><td><code>MODELO_GENERADOR</code><br><code>ESFUERZO_GENERADOR</code></td><td rowspan="2"><code>armar-paneles.sh</code> arranca cada agente con esos valores.</td></tr>
+<tr><td>Ejecutor</td><td><code>MODELO_EJECUTOR</code><br><code>ESFUERZO_EJECUTOR</code></td></tr>
+<tr><td>Revisor de código</td><td><code>MODELO_REVISOR_DIFF</code><br><code>ESFUERZO_REVISOR_DIFF</code></td><td rowspan="2"><code>aplicar-config.sh</code> los escribe en el archivo de cada revisor.</td></tr>
+<tr><td>Revisor de planes</td><td><code>MODELO_REVISOR_PLAN</code><br><code>ESFUERZO_REVISOR_PLAN</code></td></tr>
+</table></div>
+<p>Para los cuatro primeros, una variable de entorno con el mismo nombre manda sobre el archivo.</p>
+<div class="aviso"><p>Después de cambiar el modelo o el esfuerzo de un revisor, corre <code>bash orquestacion/aplicar-config.sh</code> y commitea. Mientras los revisores no coincidan con <code>config.sh</code>, los paneles no se arman.</p></div>
+
+<h2>orquestacion/proyecto.sh</h2>
+<p>Lo leen los hooks. Dice lo que necesitan saber de tu proyecto.</p>
+<div class="tabla"><table>
+<tr><th>Clave</th><th>Qué es</th></tr>
+<tr><td><code>RUTAS_DE_CODIGO</code></td><td>Las carpetas donde viven el código y sus pruebas.</td></tr>
+<tr><td><code>COMANDO_SUITE</code></td><td>La orden que corre todas las pruebas. Tiene que salir 0 solo si todo pasó.</td></tr>
+<tr><td><code>COMANDO_EDICION</code></td><td>Una comprobación rápida tras cada edición: compilador, tipos, analizador.</td></tr>
+<tr><td><code>COMANDO_EVIDENCIA</code></td><td>Opcional. Comprueba, al cerrar un plan, que cada criterio tiene su evidencia en disco.</td></tr>
+</table></div>
+
+<h2>.claude/settings.json</h2>
+<p>Los permisos de los agentes: qué órdenes pueden correr sin preguntar y cuáles tienen negadas. También conecta los tres hooks. Es un archivo de control.</p>
+</section>
+
+<section class="pagina" id="correr">
+<h1>Correr un plan</h1>
+<p class="entrada">Con la orquestación, un plan corre solo, fase por fase, y tú entras solo cuando frena.</p>
+<p>Dos agentes trabajan en dos paneles de Herdr. El <strong>generador-controlador</strong> escribe el prompt de cada fase y atiende sus compuertas. El <strong>ejecutor</strong> la implementa. Un plan de dos o más fases corre así; hacerlo a mano es la excepción.</p>
+
+<h2>Antes de correr</h2>
+<ol class="pasos">
+<li><strong>El plan está commiteado y la configuración apunta a él</strong>
+<p><code>TEMA</code>, <code>VERSION</code> y <code>ANALISIS</code>, en <code>orquestacion/config.sh</code>. Esta orden tiene que imprimir las fases en orden:</p>
+<pre><code>bash orquestacion/fases.sh lista</code></pre></li>
+<li><strong>Los dos agentes existen</strong>
+<p>Desde el shell de un espacio de Herdr, dentro del repositorio:</p>
+<pre><code>bash orquestacion/armar-paneles.sh</code></pre>
+<p>Parte el panel en dos más y arranca el ejecutor abajo a la izquierda y el generador abajo a la derecha, cada uno con su modelo y en modo automático. Si Claude Code pregunta si confías en la carpeta, acéptalo en el panel que el guion nombre.</p></li>
+<li><strong>El árbol está limpio</strong>
+<p><code>git status --short</code> no imprime nada, y ninguna otra orquestación corre en la máquina.</p></li>
+</ol>
+
+<h2>Correr</h2>
+<pre><code>bash orquestacion/correr-plan.sh F1 F12</code></pre>
+<p>Los dos argumentos son la primera y la última fase que quieres correr. Para seguirlo desde otra terminal:</p>
+<pre><code>tail -f /tmp/orq-&lt;TEMA&gt;/correr-plan.log</code></pre>
+
+<h2>Qué pasa en cada fase</h2>
+<ol>
+  <li>El lanzador limpia el panel del generador y le entrega la orden de la fase.</li>
+  <li>El generador lee el plan y escribe el prompt de la fase, con la ficha copiada dentro.</li>
+  <li>Se lo entrega al ejecutor, que trabaja y se detiene en cada compuerta.</li>
+  <li>El generador revisa lo que el ejecutor presenta y responde con un token, o con un rechazo y su razón.</li>
+  <li>Al cerrar, el generador commitea su registro: qué revisó, qué token dio y a qué hora.</li>
+  <li>El lanzador pasa a la fase siguiente.</li>
+</ol>
+
+<h2>Reglas mientras corre</h2>
+<ul>
+  <li>Ninguna otra sesión escribe en el repositorio. Un cambio nuevo sin commitear aborta la fase siguiente.</li>
+  <li>No escribas en el panel del ejecutor. Un token tecleado por error cruza una compuerta.</li>
+  <li>Si tienes que dictaminar algo, hazlo en tu terminal, nunca en el panel de un agente.</li>
+  <li>El push es tuyo, al final.</li>
+</ul>
+</section>
+
+<section class="pagina" id="frenos">
+<h1>Cuando el proceso frena</h1>
+<p class="entrada">Un freno no es un fallo: es el método negándose a adivinar.</p>
+<p>El ejecutor se detiene ante cualquier diferencia entre lo que le describieron y lo que encuentra. El generador le responde solo si la respuesta está escrita en alguna fuente. Si no lo está, frena y te espera.</p>
+
+<h2>Por qué frena</h2>
+<div class="tabla"><table>
+<tr><th>Freno</th><th>Qué pasó</th></tr>
+<tr><td>Parada no resoluble</td><td>El ejecutor pide una decisión que nadie tomó: cambiar el alcance, los archivos o un criterio.</td></tr>
+<tr><td>Oráculo de contenido</td><td>La fase necesita que mires algo y dictamines.</td></tr>
+<tr><td>Tiempo</td><td>La fase lleva demasiado sin avanzar.</td></tr>
+<tr><td>Bucles</td><td>Más de seis rechazos en la misma fase.</td></tr>
+<tr><td>Incompleta</td><td>El ejecutor cerró sin terminar.</td></tr>
+<tr><td>Permiso</td><td>El ejecutor quiso correr una orden que la política no permite.</td></tr>
+<tr><td>Árbol</td><td>Tras el commit quedaron cambios sin commitear.</td></tr>
+<tr><td>Cuota o Herdr</td><td>Se alcanzó el límite de uso, o Herdr falló.</td></tr>
+</table></div>
+
+<h2>Qué deja</h2>
+<p>El generador escribe un bloque <code>CASO</code> en su registro, en <code>prompts/ejecuciones/</code>: qué lo detuvo, con el texto literal; qué fuentes revisó y por qué no alcanzan; las opciones con su consecuencia; su recomendación, y el precedente que propone.</p>
+
+<h2>Qué haces tú</h2>
+<ol class="pasos">
+<li><strong>Decide, una sola vez</strong>
+<p>Escribe la decisión en <code>orquestacion/precondiciones/&lt;fase&gt;.md</code> y commitéala.</p></li>
+<li><strong>Reanuda</strong>
+<p>Con <code>retomar</code> si la fase sigue viva en el panel del ejecutor. Sin esa palabra, si hay que empezarla de nuevo con el árbol limpio.</p>
+<pre><code>bash orquestacion/correr-plan.sh &lt;fase&gt; &lt;última fase&gt; retomar</code></pre></li>
+<li><strong>Si sirve para más casos, déjala como precedente</strong>
+<p>Agrégala a <code>orquestacion/PRECEDENTES.md</code>, o a <code>orquestacion/PERMISOS-GENERADOR.md</code> si era un permiso, y commitea. La próxima vez que aparezca el mismo caso, el generador lo cita y sigue.</p></li>
+</ol>
+<div class="aviso"><p>Un precedente no cambia el alcance, los archivos, los criterios ni el código que dicta un plan. Eso es una enmienda del plan.</p></div>
+</section>
+
+<section class="pagina" id="aceptacion">
+<h1>Aceptar y publicar</h1>
+<p class="entrada">Que todas las fases cierren no termina un plan. Lo terminas tú, al aceptarlo.</p>
+<ol class="pasos">
+<li><strong>Recorre la sección §9 del plan</strong>
+<p>Es una tabla: cada criterio, la orden que lo comprueba y el archivo de evidencia que dejó. Abre los archivos.</p></li>
+<li><strong>Mira las capturas</strong>
+<p>Las pantallas las juzgas tú. Ningún modelo lo hizo por ti.</p></li>
+<li><strong>Comprueba que no falta evidencia</strong>
+<p>Si declaraste <code>COMANDO_EVIDENCIA</code>, el lanzador lo corre al cerrar la última fase. Si no, te recuerda que revises la tabla a mano.</p></li>
+<li><strong>Escribe la aceptación</strong>
+<p>En la bitácora del plan, en <code>novedades/</code>.</p></li>
+<li><strong>Haz el push</strong>
+<p>Ningún agente puede darlo: los permisos se lo niegan.</p></li>
+</ol>
+</section>
+
+<section class="pagina" id="archivos">
+<h1>Mapa de archivos</h1>
+<p class="entrada">Dónde vive cada cosa y quién la escribe.</p>
+<h2>Archivos de control</h2>
+<p>Solo los escribes tú. Un hook y los permisos impiden que un agente los edite.</p>
+<div class="tabla"><table>
+<tr><th>Ruta</th><th>Qué es</th></tr>
+<tr><td><code>CLAUDE.md</code></td><td>La Constitución.</td></tr>
+<tr><td><code>docs/INSTRUCCIONES.md</code></td><td>La Ley: cómo se trabaja.</td></tr>
+<tr><td><code>docs/PERFIL-PROYECTO.md</code></td><td>Los datos y las recetas de tu proyecto.</td></tr>
+<tr><td><code>.claude/settings.json</code></td><td>Los permisos de los agentes y la conexión de los hooks.</td></tr>
+<tr><td><code>.claude/hooks/</code></td><td>Los tres verificadores.</td></tr>
+<tr><td><code>.claude/agents/</code></td><td>Los dos revisores.</td></tr>
+<tr><td><code>orquestacion/</code></td><td>Guiones, configuración, plantillas de prompt, precedentes y precondiciones.</td></tr>
+</table></div>
+<h2>Lo que producen los agentes</h2>
+<div class="tabla"><table>
+<tr><th>Ruta</th><th>Qué guarda</th></tr>
+<tr><td><code>analisis/</code></td><td>Los análisis: <code>Analisis-&lt;Tema&gt;-V&lt;n&gt;.md</code></td></tr>
+<tr><td><code>implementaciones/</code></td><td>Los planes: <code>Plan-&lt;Tema&gt;-V&lt;n&gt;.md</code></td></tr>
+<tr><td><code>novedades/</code></td><td>La bitácora de cada plan: <code>novedades-&lt;Tema&gt;-V&lt;n&gt;.md</code></td></tr>
+<tr><td><code>prompts/</code></td><td>El prompt que produjo cada documento y los registros del generador.</td></tr>
+<tr><td><code>scratchpad/</code></td><td>La evidencia de cada fase. Git la ignora.</td></tr>
+</table></div>
+<h2>Guías</h2>
+<div class="tabla"><table>
+<tr><th>Ruta</th><th>Qué es</th></tr>
+<tr><td><code>README.md</code></td><td>La entrada al repositorio y los pasos del primer día.</td></tr>
+<tr><td><code>INSTALACION.md</code></td><td>La instalación completa, con su bloque de verificación.</td></tr>
+<tr><td><code>orquestacion/README.md</code></td><td>Cómo correr un plan y qué hacer cuando frena.</td></tr>
+</table></div>
+</section>
+
+<section class="pagina" id="ordenes">
+<h1>Órdenes</h1>
+<p class="entrada">Todas se corren desde la raíz del repositorio.</p>
+<div class="tabla"><table>
+<tr><th>Para</th><th>Orden</th></tr>
+<tr><td>Abrir la sesión del analista</td><td><code>bash orquestacion/abrir-sesion.sh analista</code></td></tr>
+<tr><td>Abrir la sesión del planificador</td><td><code>bash orquestacion/abrir-sesion.sh planificador</code></td></tr>
+<tr><td>Ver las fases de un plan</td><td><code>bash orquestacion/fases.sh lista</code></td></tr>
+<tr><td>Llevar a los revisores su modelo</td><td><code>bash orquestacion/aplicar-config.sh</code></td></tr>
+<tr><td>Comprobar que los revisores coinciden</td><td><code>bash orquestacion/aplicar-config.sh --comprobar</code></td></tr>
+<tr><td>Armar los paneles</td><td><code>bash orquestacion/armar-paneles.sh</code></td></tr>
+<tr><td>Correr un plan</td><td><code>bash orquestacion/correr-plan.sh F1 &lt;última fase&gt;</code></td></tr>
+<tr><td>Reanudar tras un freno</td><td><code>bash orquestacion/correr-plan.sh &lt;fase&gt; &lt;última fase&gt; retomar</code></td></tr>
+<tr><td>Correr la suite y guardar su salida</td><td><code>bash .claude/hooks/verificar-cierre.sh --guardar &lt;archivo&gt;</code></td></tr>
+</table></div>
+</section>
+
+<section class="pagina" id="limites">
+<h1>Lo que no trae</h1>
+<p class="entrada">Conviene saberlo antes de empezar, para no descubrirlo a mitad de un plan.</p>
+<ul>
+  <li><strong>No instala ni comprueba los requisitos de tu stack.</strong> La tabla del perfil la llenas y la verificas tú.</li>
+  <li><strong>No trae un corredor de pruebas ni un comprobador de evidencia.</strong> <code>COMANDO_SUITE</code> y <code>COMANDO_EVIDENCIA</code> son los de tu proyecto.</li>
+  <li><strong>No trae plantillas de arquitectura ni de estilo.</strong> Esos documentos los genera tu proyecto.</li>
+  <li><strong>No crea el espacio de Herdr.</strong> El guion arma los paneles y sus agentes, pero se corre desde un espacio que abres tú.</li>
+  <li><strong>Corre un plan a la vez,</strong> y solo si ninguna otra orquestación corre en la máquina.</li>
+  <li><strong>No se actualiza solo.</strong> Es una copia: las mejoras posteriores del método hay que traerlas a mano.</li>
+  <li><strong>La orquestación es para Linux o WSL,</strong> con bash, y necesita Herdr.</li>
+</ul>
+</section>
+
+<section class="pagina" id="glosario">
+<h1>Glosario</h1>
+<p class="entrada">Las palabras del método, en una línea cada una.</p>
+<div class="tabla"><table>
+<tr><th>Término</th><th>Qué es</th></tr>
+<tr><td>Análisis</td><td>El documento que responde «qué hay y qué conviene» antes de planificar. Termina en decisiones abiertas que cierras tú. Vive en <code>analisis/</code>.</td></tr>
+<tr><td>Ancla</td><td>Un nombre, una firma, un archivo o un texto del repositorio que una fase da por cierto. El ejecutor comprueba cada ancla contra el código real antes de editar.</td></tr>
+<tr><td>Archivo de control</td><td>Un archivo que solo escribe el humano y que ningún agente puede editar.</td></tr>
+<tr><td>CASO</td><td>El bloque que deja el generador cuando frena: qué lo detuvo, qué fuentes revisó y las opciones para que decidas.</td></tr>
+<tr><td>Clon</td><td>Una copia desechable del repositorio, fuera de él. El revisor de planes corre ahí lo que el plan promete, sin tocar el repositorio real.</td></tr>
+<tr><td>Commit atómico</td><td>Un commit que lleva todo lo de una fase y nada más, para que revertirla no afecte a las demás.</td></tr>
+<tr><td>Compuerta</td><td>Un punto donde el agente se detiene y espera un token.</td></tr>
+<tr><td>Constitución</td><td><code>CLAUDE.md</code>: las reglas que rigen en toda sesión y que no se pueden romper.</td></tr>
+<tr><td>Contexto limpio</td><td>Empezar cada trabajo en una sesión nueva, sin la conversación de otro rol.</td></tr>
+<tr><td>Cupo</td><td>El tiempo estimado de un trabajo. En una fase, los minutos de edición que el plan le declara.</td></tr>
+<tr><td>Delta</td><td>Lo que cambió entre una revisión y la corrección que pidió. El revisor lo revisa en una segunda ronda.</td></tr>
+<tr><td>Diff</td><td>La diferencia exacta entre el código antes y después de un cambio. Es lo que se revisa y lo que se aprueba.</td></tr>
+<tr><td>Ejecutor</td><td>El agente que implementa una fase por sesión, desde el prompt que recibe.</td></tr>
+<tr><td>Evidencia física</td><td>Lo que queda en disco después de correr algo: una salida guardada, una captura, un diff.</td></tr>
+<tr><td>Fase</td><td>Una porción de un plan, de diez minutos de edición como máximo, que se prueba de punta a punta.</td></tr>
+<tr><td>Ficha</td><td>La descripción completa de una fase dentro del plan. Viaja copiada en el prompt del ejecutor.</td></tr>
+<tr><td>Freno</td><td>Una detención del proceso porque la respuesta no está escrita en ninguna fuente. Deja un CASO y te espera.</td></tr>
+<tr><td>Generador-controlador</td><td>El agente que, en una orquestación, escribe el prompt de cada fase y atiende sus compuertas.</td></tr>
+<tr><td>Guarda</td><td>Un guardrail: una barrera que impide a un agente hacer lo que no debe. Aquí son los tres hooks y las órdenes negadas en <code>.claude/settings.json</code>.</td></tr>
+<tr><td>Ley</td><td><code>docs/INSTRUCCIONES.md</code>: cómo se trabaja. Es la ley básica y crece con el proyecto.</td></tr>
+<tr><td>Mutación</td><td>Una rotura deliberada del producto, en una copia, para ver caer una prueba.</td></tr>
+<tr><td>Novedad</td><td>La bitácora de un plan, con una entrada por fase escrita antes del commit. Vive en <code>novedades/</code>.</td></tr>
+<tr><td>Oráculo</td><td>La comprobación independiente que bloquea una fase de riesgo ALTO.</td></tr>
+<tr><td>Orquestador</td><td>El shell desde el que lanzas los planes, con <code>correr-plan.sh</code>. Todo plan de más de una fase se ejecuta orquestado.</td></tr>
+<tr><td>Perfil</td><td><code>docs/PERFIL-PROYECTO.md</code>: los datos de tu proyecto.</td></tr>
+<tr><td>Plan</td><td>El contrato entre tú y los agentes: lo que se construye, dividido en fases con sus criterios. Vive en <code>implementaciones/</code>.</td></tr>
+<tr><td>Precedente</td><td>Un caso que ya frenó una vez, con su resolución, para que no frene de nuevo.</td></tr>
+<tr><td>Precondición</td><td>Lo que dejas escrito antes de una fase, en <code>orquestacion/precondiciones/</code>. La de la primera fase se llama P-F1.</td></tr>
+<tr><td>Resolutor</td><td>El chat de decisiones: la conversación que te ayuda a resolver cada freno. Más adelante será un agente.</td></tr>
+<tr><td>Revisor</td><td>Un agente que solo lee y emite un veredicto, con contexto limpio y un modelo distinto y superior al de quien revisa. Hay dos: el de código y el de planes.</td></tr>
+<tr><td>SHA256</td><td>La huella de un archivo: si cambia un byte, cambia la huella. La novedad lista cada evidencia con la suya, para probar que es la que se generó.</td></tr>
+<tr><td>Suite</td><td>Todas las pruebas del proyecto, corridas juntas con <code>COMANDO_SUITE</code>.</td></tr>
+<tr><td>Token literal</td><td>La frase exacta que cruza una compuerta: <code>Aprobado, procede</code>. Ninguna otra respuesta vale.</td></tr>
+<tr><td>Trampa</td><td>Algo que ya causó un error y que el plan deja escrito, para que ninguna fase lo repita.</td></tr>
+<tr><td>Veredicto</td><td>El resultado escrito de un revisor: aprobado o no aprobado, con sus hallazgos. Va íntegro a la novedad o al plan.</td></tr>
+</table></div>
+</section>
+
+<div class="pie" id="pie"></div>
+</div>
+</main>
+<aside class="toc" id="toc" aria-label="En esta página"></aside>
+</div>
+<script>
+(function () {
+  var paginas = [].slice.call(document.querySelectorAll('section.pagina'));
+  var enlaces = [].slice.call(document.querySelectorAll('nav.indice a'));
+  var indice = document.getElementById('indice');
+  var boton = document.querySelector('.abrir-indice');
+  var toc = document.getElementById('toc');
+  var titulosActuales = [];
+  document.documentElement.classList.add('js');
+
+  function slug(t) {
+    return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  paginas.forEach(function (p) {
+    [].forEach.call(p.querySelectorAll('h2'), function (h) { if (!h.id) { h.id = p.id + '-' + slug(h.textContent); } });
+  });
+
+  function grupoDe(enlace) {
+    var n = enlace.previousElementSibling;
+    while (n && n.tagName !== 'H2') { n = n.previousElementSibling; }
+    return n ? n.textContent : '';
+  }
+  function crear(etiqueta, texto, attrs) {
+    var e = document.createElement(etiqueta);
+    if (texto) { e.textContent = texto; }
+    for (var k in (attrs || {})) { e.setAttribute(k, attrs[k]); }
+    return e;
+  }
+
+  function mostrar() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var destino = id ? document.getElementById(id) : null;
+    var pagina = destino ? destino.closest('section.pagina') : null;
+    if (!pagina) { pagina = paginas[0]; destino = null; }
+    var pos = paginas.indexOf(pagina);
+
+    paginas.forEach(function (p) { p.classList.toggle('activa', p === pagina); });
+    var actual = null;
+    enlaces.forEach(function (a) {
+      var es = a.getAttribute('href') === '#' + pagina.id;
+      a.classList.toggle('activo', es);
+      if (es) { a.setAttribute('aria-current', 'page'); actual = a; } else { a.removeAttribute('aria-current'); }
+    });
+    var titulo = pagina.querySelector('h1').textContent;
+    document.title = titulo + ' — Manual del repositorio de inicio';
+
+    var migas = document.getElementById('migas');
+    migas.textContent = '';
+    if (actual) { migas.appendChild(crear('span', grupoDe(actual))); migas.appendChild(crear('span', actual.textContent)); }
+
+    toc.textContent = '';
+    titulosActuales = [].slice.call(pagina.querySelectorAll('h2'));
+    if (titulosActuales.length) {
+      toc.appendChild(crear('p', 'En esta página'));
+      titulosActuales.forEach(function (h) { toc.appendChild(crear('a', h.textContent, { href: '#' + h.id })); });
+    }
+
+    var pie = document.getElementById('pie');
+    pie.textContent = '';
+    [[pos - 1, 'Anterior', 'ant'], [pos + 1, 'Siguiente', 'sig']].forEach(function (d) {
+      var p = paginas[d[0]];
+      if (!p) { return; }
+      var a = crear('a', '', { href: '#' + p.id, 'class': d[2] });
+      a.appendChild(crear('small', d[1]));
+      a.appendChild(document.createTextNode(p.querySelector('h1').textContent));
+      pie.appendChild(a);
+    });
+
+    indice.classList.remove('abierto');
+    boton.setAttribute('aria-expanded', 'false');
+    if (destino && destino !== pagina) { destino.scrollIntoView(); } else { window.scrollTo(0, 0); }
+    marcar();
+  }
+
+  function marcar() {
+    var aqui = null;
+    titulosActuales.forEach(function (h) { if (h.getBoundingClientRect().top < 140) { aqui = h; } });
+    [].forEach.call(toc.querySelectorAll('a'), function (a) {
+      a.classList.toggle('aqui', !!aqui && a.getAttribute('href') === '#' + aqui.id);
+    });
+  }
+
+  [].forEach.call(document.querySelectorAll('pre'), function (pre) {
+    var b = crear('button', 'Copiar', { type: 'button', 'class': 'copiar' });
+    b.addEventListener('click', function () {
+      var texto = pre.querySelector('code').textContent;
+      var listo = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(listo, function () { b.textContent = 'No se pudo copiar'; });
+      } else {
+        var t = crear('textarea'); t.value = texto; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); listo(); } catch (e) { b.textContent = 'No se pudo copiar'; }
+        document.body.removeChild(t);
+      }
+    });
+    pre.appendChild(b);
+  });
+
+  boton.addEventListener('click', function () {
+    var abierto = indice.classList.toggle('abierto');
+    boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  });
+  window.addEventListener('hashchange', mostrar);
+  window.addEventListener('scroll', marcar, { passive: true });
+  mostrar();
+})();
+</script>
+</body>
+</html>

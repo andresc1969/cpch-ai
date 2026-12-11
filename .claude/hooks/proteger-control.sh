@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Hook PreToolUse (Edit|Write|MultiEdit|NotebookEdit): protege los archivos de control del repositorio.
-# Bloquea: CLAUDE.md en cualquier directorio; docs/PERFIL-PROYECTO.md y docs/METODO.md; .claude/settings.json,
+# Bloquea: CLAUDE.md en cualquier directorio; docs/PERFIL-PROYECTO.md y docs/INSTRUCCIONES.md; .claude/settings.json,
 # .claude/settings.local.json, .claude/hooks/** y .claude/agents/**; y orquestacion/** (del humano).
 # Falla CERRADO: si no puede evaluar el evento, bloquea (exit 2). Compara sin mayúsculas, por los discos que no las distinguen.
 set -uo pipefail
@@ -32,7 +32,7 @@ try:
         rel = os.path.relpath(p, raiz).replace("\\", "/")
         if rel.startswith("../"):
             return False
-        return (rel in (".claude/settings.json", ".claude/settings.local.json", "docs/perfil-proyecto.md", "docs/metodo.md")
+        return (rel in (".claude/settings.json", ".claude/settings.local.json", "docs/perfil-proyecto.md", "docs/instrucciones.md")
                 or rel.startswith(".claude/hooks/") or rel.startswith(".claude/agents/")
                 or rel == "orquestacion" or rel.startswith("orquestacion/"))
     print("BLOQUEAR" if any(protegida(p) for p in candidatas) else "PERMITIR")

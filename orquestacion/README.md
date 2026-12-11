@@ -17,6 +17,8 @@ humano: ninguna fase la edita.**
 | `correr-plan.sh <desde> <hasta> [retomar]` | Encadena fases. Se detiene ante todo lo que no sea `GENERADOR: <id> cerrada.` |
 | `esperar.sh` | Espera a que un agente de Herdr deje de trabajar y devuelve su salida. |
 | `ORDEN-GENERADOR.md` | La orden que recibe el generador al nacer limpio en cada fase. |
+| `PLANTILLA-ANALISTA.md` | La forma del prompt de análisis. Se copia entera y se llenan sus huecos. |
+| `PLANTILLA-PLANIFICADOR.md` | La forma del prompt de plan. |
 | `PLANTILLA-EJECUTOR.md` | La forma del prompt de ejecución. |
 | `PERMISOS-GENERADOR.md` | Con qué política contesta el generador un diálogo de permiso del ejecutor. |
 | `PRECEDENTES.md` | Casos que ya frenaron una vez y su resolución. El generador los cita en lugar de frenar. |
@@ -25,14 +27,14 @@ humano: ninguna fase la edita.**
 ## Antes de correr
 
 1. `config.sh` apunta al plan: `TEMA`, `VERSION` y `ANALISIS`. El plan está commiteado y su tabla §5.0 tiene las columnas
-   de `docs/METODO.md`. Comprobación: `bash orquestacion/fases.sh lista` imprime las fases en orden.
+   de `docs/INSTRUCCIONES.md` (§9.1). Comprobación: `bash orquestacion/fases.sh lista` imprime las fases en orden.
 2. Los dos agentes existen en Herdr, con los nombres de `AGENTE_GENERADOR` y `AGENTE_EJECUTOR` de `config.sh`. Se arman
    con `bash orquestacion/armar-paneles.sh`, desde el shell de un espacio de Herdr y dentro de este repositorio: deja el
    ejecutor abajo a la izquierda y el generador abajo a la derecha, cada uno con el modelo y el esfuerzo de `config.sh`
    y en modo automático. Si Claude Code pregunta si confías en la carpeta, acéptalo en el panel que el guion nombre. Si
    un agente con ese nombre ya existe, el guion se detiene sin crear nada: cierra su panel y repite. También se detiene
    si los revisores no tienen el modelo de `config.sh` (se arregla con `bash orquestacion/aplicar-config.sh` y un
-   commit) o si el revisor de código y el ejecutor comparten modelo. Comprobación:
+   commit) o si un revisor no usa un modelo superior al del rol que revisa. Comprobación:
    `herdr agent get <nombre>` responde para los dos.
 3. El árbol está limpio (`git status --short` no imprime nada) y ninguna otra orquestación corre en la máquina.
 

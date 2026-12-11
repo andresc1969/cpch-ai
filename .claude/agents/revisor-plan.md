@@ -6,7 +6,7 @@ description: >
   el plan prescribe y contrasta anclas, pruebas, tablas de archivos, permisos y la P-F1 con el repositorio real. Emite
   APROBADO / NO APROBADO con hallazgos por severidad. En el repositorio solo lee: escribe solo en su clon bajo /tmp; jamás edita
   el plan, jamás commitea en el repositorio.
-model: opus
+model: fable
 effort: high
 tools: Read, Grep, Glob, Bash
 ---
@@ -75,7 +75,7 @@ Revisa el plan contra cada punto; lo que pasa va a «VERIFICADO SIN HALLAZGO» y
   tabla; si no, MAYOR.
 - **C4 — Archivos permitidos.** Para cada ficha, todo lo que manda crear o modificar (orden de edición, pruebas mínimas,
   verificación funcional, novedad, prompt registrado) está en su tabla, y también lo que un comando de la fase escribe
-  como efecto (C1). Ninguna tabla lista un archivo de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/METODO.md`, `.claude/**`, `orquestacion/**`). Un archivo fuera de la tabla o uno de control: BLOQUEANTE.
+  como efecto (C1). Ninguna tabla lista un archivo de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/INSTRUCCIONES.md`, `.claude/**`, `orquestacion/**`). Un archivo fuera de la tabla o uno de control: BLOQUEANTE.
 - **C5 — P-F1 y bloques para pegar**. Cada texto que el humano reemplaza en un archivo real aparece exactamente una
   vez en `HEAD` (`count == 1`) y en la línea que el plan cita. Después, toda la P-F1 en orden, aplicada en el clon (con
   sus commits, que en el clon son tuyos), da su «verificación observable». Si la P-F1 da un cambio en prosa, lo aplicas en

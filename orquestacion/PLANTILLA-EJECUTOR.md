@@ -43,8 +43,9 @@ CUÁNDO PARAR: las paradas válidas son las compuertas de arriba, la
 ADVERTENCIAS DE LA FASE: [las específicas de la fase y las que manda la orden del generador]
 
 ━━━ LECTURA (dirigida; la fase va copiada abajo) ━━━
-  1. `CLAUDE.md` — completo (la ley; trae importado el perfil del proyecto).
-  2. `docs/METODO.md` — «La novedad» (formato). [MEDIO/ALTO: también «El revisor».]
+  1. `CLAUDE.md` — completo (la Constitución; trae importado el perfil del proyecto).
+  2. `docs/INSTRUCCIONES.md` — §13, «La novedad», y §4.2, qué cuenta como evidencia.
+     [MEDIO/ALTO: también §12, «Los revisores».]
   3. `novedades/[archivo]` — la apertura, las dos últimas fases cerradas y
      [las secciones que esta spec cite].
   4. [archivo o sección — con el MOTIVO de leerlo]

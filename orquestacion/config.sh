@@ -17,7 +17,9 @@ AGENTE_GENERADOR="${PREFIJO}-generador"
 AGENTE_EJECUTOR="${PREFIJO}-ejecutor"
 # Modelo y esfuerzo de cada rol. Analista y planificador: los usa abrir-sesion.sh al abrir su sesión. Generador y ejecutor: los usa
 # armar-paneles.sh al arrancarlos. En los cuatro, una variable de entorno con el mismo nombre manda. Revisores (el de código es revisor-diff; el de planes, revisor-plan): aplicar-config.sh los escribe en
-# .claude/agents/. El modelo del revisor de código tiene que ser distinto del modelo del ejecutor.
+# .claude/agents/. Quien revisa usa un modelo distinto y superior al del rol que revisa: el revisor de código y el generador, sobre
+# el ejecutor; el revisor de planes, sobre el planificador. Los guiones lo comprueban con JERARQUIA_MODELOS.
+JERARQUIA_MODELOS="haiku sonnet opus fable"     # de menor a mayor; un modelo que no esté en la lista no pasa la comprobación
 MODELO_ANALISTA="opus"
 ESFUERZO_ANALISTA="high"
 MODELO_PLANIFICADOR="opus"
@@ -28,7 +30,7 @@ MODELO_EJECUTOR="sonnet"
 ESFUERZO_EJECUTOR="high"
 MODELO_REVISOR_DIFF="opus"
 ESFUERZO_REVISOR_DIFF="high"
-MODELO_REVISOR_PLAN="opus"
+MODELO_REVISOR_PLAN="fable"
 ESFUERZO_REVISOR_PLAN="high"
 RAMA="main"
 PATRON_FASE="F[0-9]+"     # forma de los ids en la tabla §5.0 del plan (fases.sh)

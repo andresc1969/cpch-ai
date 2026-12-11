@@ -131,7 +131,7 @@
   el token de pre-edición: frena con CASO, con las lecturas posibles y lo que cada una rompe, antes de que se edite nada.
 
 ### P-14 — las pruebas de navegador las corren el ejecutor y el revisor; nadie navega
-- Situación: una ficha manda correr una prueba de pantalla, y la ley dice que ningún modelo usa un navegador para opinar.
+- Situación: una ficha manda correr una prueba de pantalla, y la Constitución dice que ningún modelo usa un navegador para opinar.
 - Respuesta: «Según `orquestacion/PRECEDENTES.md` P-14: correr una prueba escrita, que abre el navegador y deja su
   resultado y sus capturas, está permitido al ejecutor y al revisor-diff.» No lo está abrir una página por otro camino,
   escribir un guion suelto fuera de la carpeta de pruebas, ni leer una captura para dar un veredicto.

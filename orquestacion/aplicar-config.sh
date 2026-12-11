@@ -5,7 +5,8 @@
 # ahí las líneas `model:` y `effort:`. Lo corre el humano después de cambiar esas claves, y commitea el resultado.
 #   bash orquestacion/aplicar-config.sh              escribe lo que haga falta y dice qué cambió
 #   bash orquestacion/aplicar-config.sh --comprobar  no escribe; sale 1 si un revisor no coincide con config.sh
-# Sale 1, sin escribir, si el modelo del revisor de código es el mismo que el del ejecutor: esa revisión exige un modelo distinto.
+# Sale 1, sin escribir, si quien revisa no usa un modelo superior al del rol que revisa, según JERARQUIA_MODELOS: el revisor de
+# código y el generador, sobre el ejecutor; el revisor de planes, sobre el planificador.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 # shellcheck disable=SC1091
@@ -15,8 +16,19 @@ case "$MODO" in escribir|--comprobar) ;; *) echo "uso: aplicar-config.sh [--comp
 for k in MODELO_REVISOR_DIFF ESFUERZO_REVISOR_DIFF MODELO_REVISOR_PLAN ESFUERZO_REVISOR_PLAN; do
   [ -n "${!k:-}" ] || { echo "aplicar-config: falta $k en orquestacion/config.sh" >&2; exit 1; }
 done
-[ "$MODELO_REVISOR_DIFF" != "${MODELO_EJECUTOR:-}" ] \
-  || { echo "aplicar-config: MODELO_REVISOR_DIFF y MODELO_EJECUTOR son el mismo ($MODELO_REVISOR_DIFF); la revisión del código exige un modelo distinto del que ejecuta" >&2; exit 1; }
+JER="${JERARQUIA_MODELOS:-}"
+[ -n "$JER" ] || { echo "aplicar-config: falta JERARQUIA_MODELOS en orquestacion/config.sh" >&2; exit 1; }
+rango() { local i=0 m; for m in $JER; do i=$((i+1)); [ "$m" = "$1" ] && { echo "$i"; return; }; done; echo 0; }
+supera() {  # $1 clave del modelo que revisa, $2 clave del modelo revisado
+  local a="${!1:-}" b="${!2:-}"
+  [ "$(rango "$a")" -gt 0 ] || { echo "aplicar-config: el modelo «$a» ($1) no está en JERARQUIA_MODELOS" >&2; exit 1; }
+  [ "$(rango "$b")" -gt 0 ] || { echo "aplicar-config: el modelo «$b» ($2) no está en JERARQUIA_MODELOS" >&2; exit 1; }
+  [ "$(rango "$a")" -gt "$(rango "$b")" ] \
+    || { echo "aplicar-config: $1 ($a) tiene que ser un modelo superior a $2 ($b), según JERARQUIA_MODELOS" >&2; exit 1; }
+}
+supera MODELO_REVISOR_DIFF MODELO_EJECUTOR
+supera MODELO_REVISOR_PLAN MODELO_PLANIFICADOR
+supera MODELO_GENERADOR MODELO_EJECUTOR
 python3 - "$MODO" .claude/agents/revisor-diff.md "$MODELO_REVISOR_DIFF" "$ESFUERZO_REVISOR_DIFF" \
                   .claude/agents/revisor-plan.md "$MODELO_REVISOR_PLAN" "$ESFUERZO_REVISOR_PLAN" <<'PY'
 import re, sys

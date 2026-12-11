@@ -44,7 +44,7 @@ herramienta: no se rodea con otra forma que haga lo mismo. Si la fase no puede s
   fase; borrar `scratchpad/<fase>/`. Las copias desechables no se borran: las vacía el lanzador.
 - Leer, mostrar o buscar en `.env*`, `*.pem`, `*.key`, archivos de conexión con credenciales o
   `.claude/settings.local.json`.
-- Editar un archivo de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/METODO.md`, `.claude/`, `orquestacion/`),
+- Editar un archivo de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/INSTRUCCIONES.md`, `.claude/`, `orquestacion/`),
   tampoco por `Bash` (`sed -i`, `perl -i`, redirecciones, `tee`).
 - Escribir en otro repositorio o fuera de este, salvo la carpeta de temporales de la fase.
 - Cualquier comando de Herdr (`herdr …`): el ejecutor no habla con otros paneles.

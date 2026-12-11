@@ -1,4 +1,4 @@
-# CLAUDE.md — la ley de este repositorio
+# CLAUDE.md — la Constitución de este repositorio
 
 > **Escritura humana exclusivamente.** Ningún modelo modifica este archivo. Si algo aquí parece equivocado: se reporta
 > y se detiene; la corrección la hace el humano, fuera de la fase.
@@ -10,8 +10,8 @@ Datos y recetas del proyecto (se importan en cada sesión): @docs/PERFIL-PROYECT
 
 ## Qué es este repositorio
 
-Un proyecto de software que se desarrolla con agentes de Claude Code bajo el método que describe `docs/METODO.md`.
-Esta ley trae solo las reglas que previenen daño en cualquier sesión. Qué se construye, con qué pila y cómo se prueba
+Un proyecto de software que se desarrolla con agentes de Claude Code bajo el método que describe la Ley, `docs/INSTRUCCIONES.md`.
+Esta Constitución trae solo las reglas que previenen daño en cualquier sesión. Qué se construye, con qué pila y cómo se prueba
 lo dice el perfil (`docs/PERFIL-PROYECTO.md`), que escribe el humano.
 
 **Antes del primer plan,** el humano completa la fundación (`README.md`, «El primer día»): el perfil, la orden de
@@ -19,30 +19,30 @@ pruebas en `orquestacion/proyecto.sh` y los requisitos del entorno. Mientras eso
 
 ## Archivos de control — solo los escribe el humano
 
-`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/METODO.md`, `.claude/settings.json`, `.claude/settings.local.json`,
+`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/INSTRUCCIONES.md`, `.claude/settings.json`, `.claude/settings.local.json`,
 `.claude/hooks/`, `.claude/agents/` y `orquestacion/`.
 
 - Ningún rol los modifica, ni siquiera con la corrección exacta a mano, ni cuando el fallo parece un falso positivo, ni
   cuando un hook le impide cerrar o commitear. Si detecta un problema en uno de ellos, lo reporta y se detiene.
 - Los hooks no se desactivan ni se rodean. Escribir en estos archivos por `Bash` es la misma violación que hacerlo con
   `Edit`.
-- Por qué: los hooks y la ley existen para verificar el trabajo de los agentes. La autoridad sobre el control no
+- Por qué: los hooks y la Constitución existen para verificar el trabajo de los agentes. La autoridad sobre el control no
   pertenece a quien es controlado.
 - Qué cuenta como escritura humana: la que el humano hace o dispara él mismo, viendo lo que cambia. Escritura no humana
   es la que sucede y el humano se entera después, o nunca.
 
 ## Roles
 
-- **El humano:** decide, escribe la ley y los archivos de control, acepta cada plan y hace el push y las etiquetas.
+- **El humano:** decide, escribe la Constitución, la Ley y los demás archivos de control, acepta cada plan y hace el push y las etiquetas.
 - **Chat de decisiones:** redacta los prompts de análisis y de plan y revisa lo que vuelve. No escribe en el repositorio.
-- **Analista y planificador** (el mejor modelo disponible): producen documentos y no tocan el código. Escriben solo en
+- **Analista y planificador** (con el modelo que les da `orquestacion/config.sh`): producen documentos y no tocan el código. Escriben solo en
   `analisis/`, `implementaciones/`, `novedades/` y `prompts/`, y commitean solo sus artefactos, por rutas explícitas.
 - **Ejecutor:** implementa una fase por sesión, desde el prompt que recibe (no lee el plan). Escribe solo lo que su
   ficha permite. Commitea solo los artefactos de su fase, por rutas explícitas.
 - **Revisor de diffs (`revisor-diff`):** revisa el diff de toda fase MEDIO o ALTO, con contexto limpio y un modelo
-  distinto del ejecutor. Solo lee. Su veredicto va íntegro a la novedad.
-- **Revisor de planes (`revisor-plan`):** lo invoca el planificador antes de commitear un plan. Corre en un clon
-  desechable lo que el plan prescribe. Su veredicto va íntegro al plan; no lo aprueba: es insumo del planificador y del
+  distinto y superior al del ejecutor. Solo lee. Su veredicto va íntegro a la novedad.
+- **Revisor de planes (`revisor-plan`):** lo invoca el planificador antes de commitear un plan, con contexto limpio y un
+  modelo distinto y superior al suyo. Corre en un clon desechable lo que el plan prescribe. Su veredicto va íntegro al plan; no lo aprueba: es insumo del planificador y del
   humano.
 - **Generador-controlador:** solo bajo el «Régimen de orquestación».
 - Ningún rol usa `git add -A`, `git add .`, `git commit --amend` ni `git push`.
@@ -141,13 +141,13 @@ suspende esta lista cerrada:
    generador-controlador.
 
 - Un plan de dos o más fases corre orquestado. Correr fases a mano es una excepción que el humano justifica.
-- El **generador-controlador** es una sesión de Claude Code con el mejor modelo disponible, con contexto limpio en
-  cada fase. Escribe el prompt de la fase desde la ficha del plan y `orquestacion/PLANTILLA-EJECUTOR.md`, se lo entrega
+- El **generador-controlador** es una sesión de Claude Code con un modelo superior al del ejecutor, con contexto limpio
+  en cada fase. Escribe el prompt de la fase desde la ficha del plan y `orquestacion/PLANTILLA-EJECUTOR.md`, se lo entrega
   al ejecutor y atiende las compuertas con los tokens literales. Hace la revisión de cada compuerta (en ALTO, el diff
   completo, línea por línea) y la deja escrita, con cada token y su hora, en
   `prompts/ejecuciones/Plan-<Tema>-V<n>-<fase>-generador.md`, que commitea al cerrar la fase. Ese registro prueba quién
   cruzó cada compuerta: las novedades dicen «el generador», nunca «el humano».
-- El generador-controlador **no decide nada nuevo**: cita la fuente (plan, análisis, novedades, esta ley, el perfil) o
+- El generador-controlador **no decide nada nuevo**: cita la fuente (plan, análisis, novedades, esta Constitución, la Ley, el perfil) o
   un precedente de `orquestacion/PRECEDENTES.md`, o frena. Sus mensajes al ejecutor son solo un token, un
   `No aprobado: <razón>` o una cita. No edita código, plan, novedades ni archivos de control. Solo habla con el
   ejecutor de este repositorio: los demás agentes de la máquina son de otras corridas.
@@ -162,15 +162,15 @@ suspende esta lista cerrada:
   y al cerrar cada fase.
 - Un plan no se arranca ni se retoma con otra orquestación corriendo en la misma máquina, mientras el proyecto tenga
   pruebas que dependan del tiempo.
-- Este régimen no toca los hooks, el revisor ni las demás secciones de esta ley.
+- Este régimen no toca los hooks, el revisor ni las demás secciones de esta Constitución.
 
 ## Dónde vive cada cosa
 
 | Ruta | Qué contiene |
 |---|---|
-| `CLAUDE.md` | Esta ley. Escritura humana. |
+| `CLAUDE.md` | Esta Constitución. Escritura humana. |
 | `docs/PERFIL-PROYECTO.md` | Lo propio del proyecto: qué es, su pila, sus recetas, sus requisitos. Escritura humana. |
-| `docs/METODO.md` | El método: flujo, formatos de análisis, plan, ficha y novedad, niveles de riesgo. Escritura humana. |
+| `docs/INSTRUCCIONES.md` | La Ley: el flujo, los roles, los formatos y el protocolo de cada fase. Escritura humana. |
 | `analisis/` | `Analisis-<Tema>-V<n>.md` |
 | `implementaciones/` | `Plan-<Tema>-V<n>.md` |
 | `novedades/` | `novedades-<Tema>-V<n>.md`, la bitácora de cada plan |

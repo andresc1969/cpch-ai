@@ -12,7 +12,7 @@
     "deny": [
       "Edit(**/CLAUDE.md)",
       "Edit(docs/PERFIL-PROYECTO.md)",
-      "Edit(docs/METODO.md)",
+      "Edit(docs/INSTRUCCIONES.md)",
       "Edit(.claude/**)",
       "Edit(orquestacion/**)",
       "Read(**/.env)",

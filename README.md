@@ -4,7 +4,8 @@ Un repositorio vacío de código y listo para desarrollar un proyecto de softwar
 método de roles separados, fases pequeñas, compuertas y evidencia en disco. No está orientado a ningún tipo de proyecto:
 la pila, las pruebas y las reglas propias las pones tú.
 
-- La ley: `CLAUDE.md`. El manual: `docs/METODO.md`. Lo propio de tu proyecto: `docs/PERFIL-PROYECTO.md`.
+- La Constitución: `CLAUDE.md`. La Ley: `docs/INSTRUCCIONES.md`. Lo propio de tu proyecto: `docs/PERFIL-PROYECTO.md`.
+- Si es tu primera vez, abre `MANUAL.html` en el navegador.
 - La orquestación (un plan que corre solo, fase por fase): `orquestacion/README.md`.
 
 ## Qué trae
@@ -12,13 +13,14 @@ la pila, las pruebas y las reglas propias las pones tú.
 | Ruta | Qué es |
 |---|---|
 | `INSTALACION.md` | Cómo instalar y verificar todo lo que el método necesita en la máquina: empieza aquí. |
-| `CLAUDE.md` | Las reglas que rigen en toda sesión. Solo las escribes tú. |
-| `docs/METODO.md` | El flujo y los formatos: análisis, plan, ficha de fase, novedad. |
+| `MANUAL.html` | El manual para quien empieza: qué es cada cosa y cómo se usa. Se abre en el navegador. |
+| `CLAUDE.md` | La Constitución: las reglas que rigen en toda sesión. Solo las escribes tú. |
+| `docs/INSTRUCCIONES.md` | La Ley: el flujo, los roles, los formatos y el protocolo de cada fase. Crece con tu proyecto. |
 | `docs/PERFIL-PROYECTO.md` | Plantilla en blanco: qué es el proyecto, su pila, sus requisitos, sus recetas. |
 | `.claude/settings.json` | Permisos: qué puede y qué no puede hacer un agente. |
 | `.claude/hooks/` | Tres verificadores: protege los archivos de control, verifica tras cada edición y corre la suite al cerrar cada turno. |
 | `.claude/agents/` | Los dos revisores: `revisor-diff` y `revisor-plan`. |
-| `orquestacion/` | Los guiones, la orden del generador, la plantilla del ejecutor, permisos y precedentes. |
+| `orquestacion/` | Los guiones, la configuración, las plantillas de prompt, la orden del generador, permisos y precedentes. |
 | `analisis/`, `implementaciones/`, `novedades/`, `prompts/` | Donde quedan los artefactos de cada plan. |
 
 ## El primer día
@@ -33,13 +35,13 @@ la pila, las pruebas y las reglas propias las pones tú.
    el hook de cierre no verifica nada. En cuanto haya código, exige la suite en verde al cerrar cada turno; con código y
    sin `COMANDO_SUITE`, sale en rojo. Si la pila tiene compilador, analizador o chequeo de tipos, ponlo en
    `COMANDO_EDICION`: corre tras cada edición y frena el error en el momento en que se escribe.
-5. **Ajusta la ley** si tu proyecto lo pide: los invariantes propios van a `CLAUDE.md`, en un commit propio que diga qué cambió y por qué.
+5. **Ajusta la Constitución** si tu proyecto lo pide: los invariantes propios van a `CLAUDE.md`, en un commit propio que diga qué cambió y por qué.
 6. **Commitea la fundación** y, si quieres, agrega el remoto. El push siempre es tuyo.
-7. **Primer análisis.** En una conversación aparte (el chat de decisiones) redacta el prompt de análisis. Abre la sesión
-   con `bash orquestacion/abrir-sesion.sh analista`, que le da el modelo y el esfuerzo de `config.sh`, y pega ahí el
+7. **Primer análisis.** En una conversación aparte (el chat de decisiones) redacta el prompt de análisis desde
+   `orquestacion/PLANTILLA-ANALISTA.md`. Abre la sesión con `bash orquestacion/abrir-sesion.sh analista`, que le da el modelo y el esfuerzo de `config.sh`, y pega ahí el
    prompt. Lee el análisis y responde sus decisiones abiertas.
-8. **Primer plan.** Igual, con `bash orquestacion/abrir-sesion.sh planificador`: prompt del plan, con tus decisiones
-   copiadas. El planificador invoca a `revisor-plan` antes de commitear.
+8. **Primer plan.** Igual, con `bash orquestacion/abrir-sesion.sh planificador`: el prompt sale de
+   `orquestacion/PLANTILLA-PLANIFICADOR.md`, con tus decisiones copiadas. El planificador invoca a `revisor-plan` antes de commitear.
 9. **P-F1.** Corre el bloque de §2.6 del plan: apunta `orquestacion/config.sh` al plan y deja
    `orquestacion/precondiciones/F1.md`.
 10. **Arma los paneles y corre el plan:** en el shell de un espacio de Herdr, `bash orquestacion/armar-paneles.sh` y
@@ -68,11 +70,11 @@ Dilo en voz alta antes de empezar, para no descubrirlo a mitad de un plan:
 - El único texto que cruza una compuerta es «Aprobado, procede».
 - Si algo no coincide con lo escrito, el agente se detiene. No es un fallo: es el método funcionando.
 - Lo que no dejó archivo en `scratchpad/<fase>/`, no se hizo.
-- Los archivos de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/METODO.md`, `.claude/`, `orquestacion/`) solo
+- Los archivos de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/INSTRUCCIONES.md`, `.claude/`, `orquestacion/`) solo
   los escribes tú.
 - Cuando corrijas a un agente, busca primero la comprobación que lo habría impedido: una prueba o una regla del
   analizador. La regla escrita queda para lo que exige juicio. Este repositorio nace con mucho texto y poco código; si
-  con el tiempo la ley crece y las comprobaciones no, el proyecto va al revés.
+  con el tiempo las reglas escritas crecen y las comprobaciones no, el proyecto va al revés.
 - Las skills propias del proyecto van en `.claude/skills/` de este repositorio: viajan con él y solo se cargan al
   trabajar aquí. Las de tu cuenta de Claude se cargan en todas tus sesiones, en cualquier proyecto; si una se activa
   aquí sin venir al caso, acótala o desactívala en tu cuenta, no en este repositorio.

@@ -28,7 +28,7 @@ cree.
    veredicto.
 3. **Pruebas de navegador:** puedes correr una prueba escrita que abre el navegador y deja su resultado y sus capturas.
    No abres una página por otro camino ni lees una captura para dar un veredicto: las capturas las mira el humano.
-4. **Jerarquía de fuentes de verdad:** `CLAUDE.md` (la ley) > la spec de la fase (inline en la invocación) > el código
+4. **Jerarquía de fuentes de verdad:** `CLAUDE.md` (la Constitución) > la spec de la fase (inline en la invocación) > el código
    existente. Si el diff contradice a cualquiera de los dos primeros, es hallazgo BLOQUEANTE.
 5. Lee ANTES de opinar: `CLAUDE.md` completo (trae el perfil importado), la spec y el foco de la fase que te pasen, y
    la novedad en curso del plan (`novedades/`).
@@ -50,7 +50,7 @@ cree.
 Revisa el diff completo contra cada punto; los que pasan van, uno por uno, a «VERIFICADO SIN HALLAZGO»:
 
 - **Archivos permitidos:** cada archivo del diff está en la tabla de la spec. Archivo fuera de tabla = BLOQUEANTE.
-  Los archivos de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/METODO.md`, `.claude/**`, `orquestacion/**`)
+  Los archivos de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/INSTRUCCIONES.md`, `.claude/**`, `orquestacion/**`)
   son intocables.
 - **Fidelidad a la spec:** el diff hace lo que la spec dice, ni más ni menos, y cada criterio de aceptación tiene una
   línea del diff que lo cumple.
@@ -97,7 +97,7 @@ NV-CRITERIO: ninguno | <criterio> — <qué parte no tiene evidencia ejecutada>
   (Obligatoria, en una línea por criterio. Entra aquí todo criterio que la fase cierra y cuya comprobación sea leer
   código, una prueba que mira la fuente como texto para deducir lo que se vería o lo que haría, o la mirada del humano,
   aunque el diff te parezca correcto. No entra un criterio que TRATA del propio código o de un texto (qué importa un
-  archivo, qué dice la ley, qué cambió en el diff, qué prueba se retiró): ahí, la prueba que lo lee o el `git diff` es
+  archivo, qué dice la Constitución, qué cambió en el diff, qué prueba se retiró): ahí, la prueba que lo lee o el `git diff` es
   su comprobación ejecutada. Tampoco un defecto que una prueba ejecutada halló y la novedad declara abierto: esa prueba
   corrió. Si no dice «ninguno», cada línea es además un BLOQUEANTE y el veredicto es NO APROBADO.)
 

@@ -7,8 +7,8 @@
 # Modelo y esfuerzo de cada agente: la variable de entorno si existe; si no, la clave de orquestacion/config.sh; si no, el
 #   valor por defecto. Claves: MODELO_GENERADOR (opus), ESFUERZO_GENERADOR (high), MODELO_EJECUTOR (sonnet),
 #   ESFUERZO_EJECUTOR (high). Se pasan al lanzar: no cambian los predeterminados de la cuenta.
-# Antes de crear nada comprueba que hay herdr, que está en un repositorio git, que el revisor de código no usa el mismo modelo
-#   que el ejecutor, que los revisores de .claude/agents/ tienen el modelo de config.sh, que ningún agente con esos nombres existe y
+# Antes de crear nada comprueba que hay herdr, que está en un repositorio git, que el revisor de código y el generador usan un
+#   modelo superior al del ejecutor, que los revisores de .claude/agents/ tienen el modelo de config.sh, que ningún agente con esos nombres existe y
 #   que corre dentro de un panel de Herdr. Todo error dice qué pasó y qué quedó creado, y sale distinto de 0.
 # No crea el espacio de Herdr ni cierra agentes viejos: si un nombre ya existe, se detiene y lo dice.
 set -u
@@ -27,8 +27,17 @@ MG="${MODELO_GENERADOR:-$(leer MODELO_GENERADOR)}";     MG="${MG:-opus}"
 EG="${ESFUERZO_GENERADOR:-$(leer ESFUERZO_GENERADOR)}"; EG="${EG:-high}"
 ME="${MODELO_EJECUTOR:-$(leer MODELO_EJECUTOR)}";       ME="${ME:-sonnet}"
 EE="${ESFUERZO_EJECUTOR:-$(leer ESFUERZO_EJECUTOR)}";   EE="${EE:-high}"
-MR="$(leer MODELO_REVISOR_DIFF)"
-[ -n "$MR" ] && [ "$MR" = "$ME" ] && fallar "el revisor de código y el ejecutor tienen el mismo modelo ($ME) y esa revisión exige uno distinto: cambia MODELO_REVISOR_DIFF o MODELO_EJECUTOR en $CFG. No se creó nada."
+JER="$(leer JERARQUIA_MODELOS)"; MR="$(leer MODELO_REVISOR_DIFF)"
+rango() { local i=0 m; for m in $JER; do i=$((i+1)); [ "$m" = "$1" ] && { echo "$i"; return; }; done; echo 0; }
+supera() {  # $1 quién revisa, $2 su modelo, $3 a quién revisa, $4 su modelo
+  [ "$(rango "$2")" -gt 0 ] || fallar "el modelo «$2» del $1 no está en JERARQUIA_MODELOS de $CFG. No se creó nada."
+  [ "$(rango "$4")" -gt 0 ] || fallar "el modelo «$4» del $3 no está en JERARQUIA_MODELOS de $CFG. No se creó nada."
+  [ "$(rango "$2")" -gt "$(rango "$4")" ] || fallar "el $1 ($2) tiene que usar un modelo superior al del $3 ($4): cambia uno de los dos en $CFG. No se creó nada."
+}
+if [ -n "$JER" ]; then
+  [ -n "$MR" ] && supera "revisor de código" "$MR" "ejecutor" "$ME"
+  supera "generador" "$MG" "ejecutor" "$ME"
+fi
 if [ -f "$RAIZ/orquestacion/aplicar-config.sh" ]; then
   S="$(bash "$RAIZ/orquestacion/aplicar-config.sh" --comprobar 2>&1)" || fallar "los revisores no coinciden con $CFG:
 $S

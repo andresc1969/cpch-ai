@@ -47,7 +47,7 @@ cree.
 
 ## Lista de verificación
 
-Revisa el diff completo contra CADA punto. No des ninguno por sentado:
+Revisa el diff completo contra cada punto; los que pasan van, uno por uno, a «VERIFICADO SIN HALLAZGO»:
 
 - **Archivos permitidos:** cada archivo del diff está en la tabla de la spec. Archivo fuera de tabla = BLOQUEANTE.
   Los archivos de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/METODO.md`, `.claude/**`, `orquestacion/**`)

@@ -31,7 +31,7 @@ la pila, las pruebas y las reglas propias las pones tú.
 4. **Declara las pruebas** en `orquestacion/proyecto.sh`: `RUTAS_DE_CODIGO` y `COMANDO_SUITE`. Mientras no haya código,
    el hook de cierre no verifica nada. En cuanto haya código, exige la suite en verde al cerrar cada turno; con código y
    sin `COMANDO_SUITE`, sale en rojo.
-5. **Ajusta la ley** si tu proyecto lo pide: los invariantes propios van a `CLAUDE.md`, con una línea de enmienda arriba.
+5. **Ajusta la ley** si tu proyecto lo pide: los invariantes propios van a `CLAUDE.md`, en un commit propio que diga qué cambió y por qué.
 6. **Commitea la fundación** y, si quieres, agrega el remoto. El push siempre es tuyo.
 7. **Primer análisis.** En una conversación aparte (el chat de decisiones) redacta el prompt de análisis. Córrelo en
    Claude Code con el mejor modelo. Lee el análisis y responde sus decisiones abiertas.

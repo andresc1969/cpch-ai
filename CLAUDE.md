@@ -3,8 +3,8 @@
 > **Escritura humana exclusivamente.** Ningún modelo modifica este archivo. Si algo aquí parece equivocado: se reporta
 > y se detiene; la corrección la hace el humano, fuera de la fase.
 >
-> Fundado desde el repositorio de inicio del método. Cada enmienda se anota aquí arriba, con su fecha, qué sección
-> cambió y en qué se basa.
+> Fundado desde el repositorio de inicio del método. Cada enmienda va en su propio commit, cuyo mensaje dice qué
+> sección cambió y en qué se basa. Este texto dice solo la regla vigente.
 
 Datos y recetas del proyecto (se importan en cada sesión): @docs/PERFIL-PROYECTO.md
 

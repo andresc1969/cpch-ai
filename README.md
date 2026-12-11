@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-cpch-claro.png">
+  <img src="docs/logo-cpch.png" alt="CPCH" width="200">
+</picture>
+
 # Repositorio de inicio
 
 Un repositorio vacío de código y listo para desarrollar un proyecto de software con agentes de Claude Code, bajo un

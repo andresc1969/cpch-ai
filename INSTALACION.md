@@ -140,7 +140,7 @@ ok()  { printf '  OK     %-12s %s\n' "$1" "$2"; }
 mal() { printf '  FALTA  %-12s %s\n' "$1" "$2"; falta=$((falta+1)); }
 opc() { printf '  (opc)  %-12s %s\n' "$1" "$2"; }
 echo "Base:"
-for b in git bash python3 awk grep sed xargs flock sha256sum stat mktemp nproc comm pgrep; do
+for b in git bash python3 awk grep sed xargs flock sha256sum stat mktemp nproc comm pgrep timeout realpath tee; do
   if command -v "$b" >/dev/null 2>&1; then ok "$b" "$(command -v "$b")"; else mal "$b" "paso 2"; fi
 done
 if python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)' 2>/dev/null; then ok "python3" "$(python3 --version 2>&1)"; else mal "python3" "hace falta 3.10 o superior"; fi

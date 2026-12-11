@@ -11,10 +11,10 @@ la pila, las pruebas y las reglas propias las pones tú.
 
 | Ruta | Qué es |
 |---|---|
+| `INSTALACION.md` | Cómo instalar y verificar todo lo que el método necesita en la máquina: empieza aquí. |
 | `CLAUDE.md` | Las reglas que rigen en toda sesión. Solo las escribes tú. |
 | `docs/METODO.md` | El flujo y los formatos: análisis, plan, ficha de fase, novedad. |
 | `docs/PERFIL-PROYECTO.md` | Plantilla en blanco: qué es el proyecto, su pila, sus requisitos, sus recetas. |
-| `docs/INSTALACION.md` | Cómo descargar, instalar y verificar lo que el método necesita en la máquina. |
 | `.claude/settings.json` | Permisos: qué puede y qué no puede hacer un agente. |
 | `.claude/hooks/` | Tres verificadores: protege los archivos de control, verifica tras cada edición y corre la suite al cerrar cada turno. |
 | `.claude/agents/` | Los dos revisores: `revisor-diff` y `revisor-plan`. |
@@ -26,7 +26,7 @@ la pila, las pruebas y las reglas propias las pones tú.
 1. **Dale nombre.** Copia o clona este repositorio con el nombre de tu proyecto. Si otro repositorio de la máquina usa
    los mismos nombres de agente, cámbialos en `orquestacion/config.sh` (`AGENTE_GENERADOR`, `AGENTE_EJECUTOR`).
 2. **Completa el perfil** (`docs/PERFIL-PROYECTO.md`): qué es, la pila, la estructura y los requisitos.
-3. **Instala los requisitos** tú mismo, con `docs/INSTALACION.md`, y comprueba todo con el bloque de su paso 7. Si el
+3. **Instala los requisitos** tú mismo, con `INSTALACION.md`, y comprueba todo con el bloque de su paso 7. Si el
    proyecto tiene pantallas, aquí entran el navegador de pruebas y su biblioteca. Ningún agente instala nada.
 4. **Declara las pruebas** en `orquestacion/proyecto.sh`: `RUTAS_DE_CODIGO` y `COMANDO_SUITE`. Mientras no haya código,
    el hook de cierre no verifica nada. En cuanto haya código, exige la suite en verde al cerrar cada turno; con código y

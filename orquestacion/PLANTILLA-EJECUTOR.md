@@ -92,8 +92,11 @@ resultado y sus capturas. Leer el código no cierra un criterio.
 
 ## Entrega
 En este orden:
-  1. Corre la verificación funcional completa y la suite entera; guarda las
-     salidas crudas en `scratchpad/[N]/`.
+  1. Corre la verificación funcional completa y guarda sus salidas crudas en
+     `scratchpad/[N]/`. La suite entera, solo con
+     `bash .claude/hooks/verificar-cierre.sh --guardar scratchpad/[N]/suite.txt`:
+     guarda su salida y deja en verde la caché del cierre de turno, que así no
+     la repite sobre el mismo código.
   2. Escribe la novedad en `novedades/[archivo]` antes del commit, con
      resultados reales, no esperados, y la lista de la evidencia con su sha256.
      [MEDIO/ALTO: el veredicto íntegro del revisor, con su primera línea

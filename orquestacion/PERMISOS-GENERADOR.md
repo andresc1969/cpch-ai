@@ -27,7 +27,8 @@ herramienta: no se rodea con otra forma que haga lo mismo. Si la fase no puede s
   lea un archivo de «Nunca» ni escriba fuera de `scratchpad/<fase>/`.
 - Las órdenes de §2.3 del plan en curso, tal cual, y las verificaciones de la ficha, que escriben solo en
   `scratchpad/<fase>/` o en la carpeta de temporales de la fase.
-- La suite del proyecto (`COMANDO_SUITE` de `orquestacion/proyecto.sh`) y las pruebas escritas de navegador.
+- La suite del proyecto (`COMANDO_SUITE` de `orquestacion/proyecto.sh`), también por
+  `bash .claude/hooks/verificar-cierre.sh --guardar scratchpad/<fase>/suite.txt`, y las pruebas escritas de navegador.
 - Registrar el prompt de la fase por copia mecánica (`PRECEDENTES.md` P-3), solo con estas formas, vistas enteras:
   `cat <TMP>/<fase>-prompt.md >> prompts/ejecuciones/Plan-<Tema>-<Versión>-<fase>-prompt.md`,
   `tail -n <líneas> <ese registro> | sha256sum`, y `wc -l` o `sha256sum` del original. `<TMP>`, `<Tema>` y `<Versión>`,

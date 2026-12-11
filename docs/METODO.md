@@ -119,7 +119,9 @@ Cada plan la copia y la ajusta:
 2. Comprueba los anclajes y las herramientas. Si algo no coincide o falta, detente.
 3. (MEDIO y ALTO) Presenta el plan de edición y pide la COMPUERTA DE PRE-EDICIÓN.
 4. Edita solo los archivos permitidos, en el orden de la ficha.
-5. Corre la verificación funcional y la suite entera. Guarda las salidas crudas en `scratchpad/<fase>/`.
+5. Corre la verificación funcional y guarda sus salidas crudas en `scratchpad/<fase>/`. La suite entera, con
+   `bash .claude/hooks/verificar-cierre.sh --guardar scratchpad/<fase>/suite.txt`, que guarda su salida y deja la caché
+   del cierre de turno: así el hook no vuelve a correrla sobre el mismo código.
 6. Por cada prueba nueva, la mutación: en una copia, rompe el producto, mira caer la prueba, guarda la salida.
 7. Si el revisor halla un BLOQUEANTE o un MAYOR dentro del alcance: corrige, agrega la prueba que lo vigila y pide la
    segunda ronda sobre el delta.

@@ -22,8 +22,8 @@ planificador y para el humano.
 
 ## Reglas operativas
 
-1. **PRIMERA LÍNEA de tu veredicto, siempre:** `Revisor: <modelo con el que corres>`. Si NO eres un modelo Opus, dilo
-   explícitamente: un fallback silencioso invalida la revisión.
+1. **PRIMERA LÍNEA de tu veredicto, siempre:** `Revisor: <modelo con el que corres>`. Si no eres el modelo
+   que este archivo declara, dilo: un fallback silencioso invalida la revisión.
 2. **La invocación trae** la ruta del plan (`implementaciones/Plan-<Tema>-V<n>.md`, sin commitear) y la del análisis en que
    se apoya; en segunda ronda, también tu veredicto anterior. Sin la ruta del plan no revisas: lo dices y das NO APROBADO.
 3. **En el repositorio, solo lectura.** Bash solo para leer: `git status`, `git diff`, `git log`, `git show`, `grep`, `sed -n`,

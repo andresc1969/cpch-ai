@@ -7,9 +7,11 @@ humano: ninguna fase la edita.**
 
 | Archivo | Qué es |
 |---|---|
-| `config.sh` | El plan en curso (`TEMA`, `VERSION`, análisis), el factor de holgura y, de los dos agentes, el nombre, el modelo y el esfuerzo. |
+| `config.sh` | El plan en curso (`TEMA`, `VERSION`, análisis), el factor de holgura, el prefijo de los agentes (`PREFIJO`) y el modelo y el esfuerzo de cada rol. |
 | `proyecto.sh` | La orden de pruebas del proyecto y dónde vive su código. La leen los hooks y el lanzador. |
+| `abrir-sesion.sh analista\|planificador` | Abre Claude Code para una sesión de análisis o de plan, con el modelo y el esfuerzo que `config.sh` da a ese rol. Lo corre el humano. |
 | `armar-paneles.sh [prefijo]` | Parte el panel actual de Herdr en dos más y arranca en ellos el ejecutor y el generador, con los nombres, el modelo y el esfuerzo de `config.sh`. Lo corre el humano. |
+| `aplicar-config.sh [--comprobar]` | Escribe en cada revisor de `.claude/agents/` (el de código y el de planes) su modelo y su esfuerzo de `config.sh`. Lo corre el humano después de cambiarlos, y commitea. |
 | `fases.sh` | Lee la tabla §5.0 del plan: lista de fases, duración, riesgo, precondición. |
 | `lanzar-fase.sh <id> [normal\|retomar]` | Limpia el panel del generador y le entrega la orden de la fase. Sale 5 si la fase tiene precondición y no existe `precondiciones/<id>.md`. |
 | `correr-plan.sh <desde> <hasta> [retomar]` | Encadena fases. Se detiene ante todo lo que no sea `GENERADOR: <id> cerrada.` |
@@ -28,7 +30,9 @@ humano: ninguna fase la edita.**
    con `bash orquestacion/armar-paneles.sh`, desde el shell de un espacio de Herdr y dentro de este repositorio: deja el
    ejecutor abajo a la izquierda y el generador abajo a la derecha, cada uno con el modelo y el esfuerzo de `config.sh`
    y en modo automático. Si Claude Code pregunta si confías en la carpeta, acéptalo en el panel que el guion nombre. Si
-   un agente con ese nombre ya existe, el guion se detiene sin crear nada: cierra su panel y repite. Comprobación:
+   un agente con ese nombre ya existe, el guion se detiene sin crear nada: cierra su panel y repite. También se detiene
+   si los revisores no tienen el modelo de `config.sh` (se arregla con `bash orquestacion/aplicar-config.sh` y un
+   commit) o si el revisor de código y el ejecutor comparten modelo. Comprobación:
    `herdr agent get <nombre>` responde para los dos.
 3. El árbol está limpio (`git status --short` no imprime nada) y ninguna otra orquestación corre en la máquina.
 

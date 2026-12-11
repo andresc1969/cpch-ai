@@ -49,12 +49,15 @@ for linea in open("orquestacion/config.sh", encoding="utf-8"):
         k, v = linea.split("=", 1); cfg[k.strip()] = os.path.expandvars(v.strip().split("#")[0].strip().strip('"'))
 for k in ("PLAN","NOVEDADES","ANALISIS","REGISTRO_PREFIJO","TMP","TEMPORALES"):
     cfg[k] = cfg[k].replace("${TEMA}", cfg["TEMA"]).replace("${VERSION}", cfg["VERSION"])
+for k in ("AGENTE_GENERADOR","AGENTE_EJECUTOR"):
+    cfg[k] = cfg[k].replace("${PREFIJO}", cfg.get("PREFIJO", ""))
 s = open("orquestacion/ORDEN-GENERADOR.md", encoding="utf-8").read()
 rep = {"{{N}}": n, "{{LIMITE}}": limite, "{{INICIO}}": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
        "{{PLAN}}": cfg["PLAN"], "{{NOVEDADES}}": cfg["NOVEDADES"], "{{ANALISIS}}": cfg["ANALISIS"],
        "{{PLANTILLA}}": cfg["PLANTILLA"], "{{TEMA}}": cfg["TEMA"], "{{VERSION}}": cfg["VERSION"],
        "{{REGISTRO}}": f'{cfg["REGISTRO_PREFIJO"]}-{n}-generador.md', "{{TMP}}": cfg["TMP"],
-       "{{EJECUTOR}}": cfg["AGENTE_EJECUTOR"], "{{RAMA}}": cfg["RAMA"], "{{TEMPORALES}}": f'{cfg["TEMPORALES"]}/{n}', "{{PRECONDICION}}": pretexto, "{{MODO}}": modotxt}
+       "{{EJECUTOR}}": cfg["AGENTE_EJECUTOR"], "{{RAMA}}": cfg["RAMA"], "{{TEMPORALES}}": f'{cfg["TEMPORALES"]}/{n}', "{{PRECONDICION}}": pretexto, "{{MODO}}": modotxt,
+       "{{ESFUERZO}}": cfg.get("ESFUERZO_EJECUTOR", "high")}
 for k, v in rep.items(): s = s.replace(k, v)
 import re
 resto = sorted(set(re.findall(r"\{\{[A-Z]+\}\}", s)))

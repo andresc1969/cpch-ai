@@ -12,11 +12,23 @@ FACTOR_HOLGURA=12         # límite de inactividad = duración declarada × fact
 MINUTOS_POR_DEFECTO=10
 TMP="/tmp/orq-${TEMA}"
 TEMPORALES="/tmp/orq-${TEMA}-temporales"     # copias desechables por fase: las crea y vacía lanzar-fase.sh; el modelo nunca borra
-AGENTE_GENERADOR="init-generador"     # nombre del agente en Herdr; cámbialo si otro repositorio de la máquina usa el mismo
-AGENTE_EJECUTOR="init-ejecutor"
-MODELO_GENERADOR="opus"       # modelo y esfuerzo con que armar-paneles.sh arranca cada agente; una variable de entorno con el mismo nombre manda
+PREFIJO="init"     # prefijo de los agentes de este repositorio en Herdr. Cámbialo en cada repositorio: dos de la misma máquina no pueden compartirlo
+AGENTE_GENERADOR="${PREFIJO}-generador"
+AGENTE_EJECUTOR="${PREFIJO}-ejecutor"
+# Modelo y esfuerzo de cada rol. Analista y planificador: los usa abrir-sesion.sh al abrir su sesión. Generador y ejecutor: los usa
+# armar-paneles.sh al arrancarlos. En los cuatro, una variable de entorno con el mismo nombre manda. Revisores (el de código es revisor-diff; el de planes, revisor-plan): aplicar-config.sh los escribe en
+# .claude/agents/. El modelo del revisor de código tiene que ser distinto del modelo del ejecutor.
+MODELO_ANALISTA="opus"
+ESFUERZO_ANALISTA="high"
+MODELO_PLANIFICADOR="opus"
+ESFUERZO_PLANIFICADOR="high"
+MODELO_GENERADOR="opus"
 ESFUERZO_GENERADOR="high"
 MODELO_EJECUTOR="sonnet"
 ESFUERZO_EJECUTOR="high"
+MODELO_REVISOR_DIFF="opus"
+ESFUERZO_REVISOR_DIFF="high"
+MODELO_REVISOR_PLAN="opus"
+ESFUERZO_REVISOR_PLAN="high"
 RAMA="main"
 PATRON_FASE="F[0-9]+"     # forma de los ids en la tabla §5.0 del plan (fases.sh)

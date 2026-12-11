@@ -2,13 +2,14 @@
 # armar-paneles.sh — arma los dos paneles inferiores del espacio de Herdr en el que se corre y arranca en ellos el ejecutor
 # (abajo a la izquierda) y el generador (abajo a la derecha), con su modelo, su esfuerzo, modo automático y Remote Control.
 # Lo corre el humano, desde el shell del espacio (el panel de arriba), dentro del repositorio:
-#   bash orquestacion/armar-paneles.sh            nombres de orquestacion/config.sh (AGENTE_EJECUTOR, AGENTE_GENERADOR)
+#   bash orquestacion/armar-paneles.sh            nombres de orquestacion/config.sh (salen de PREFIJO)
 #   bash orquestacion/armar-paneles.sh <prefijo>  nombres <prefijo>-ejecutor y <prefijo>-generador
 # Modelo y esfuerzo de cada agente: la variable de entorno si existe; si no, la clave de orquestacion/config.sh; si no, el
 #   valor por defecto. Claves: MODELO_GENERADOR (opus), ESFUERZO_GENERADOR (high), MODELO_EJECUTOR (sonnet),
 #   ESFUERZO_EJECUTOR (high). Se pasan al lanzar: no cambian los predeterminados de la cuenta.
-# Antes de crear nada comprueba que hay herdr, que está en un repositorio git, que ningún agente con esos nombres existe y que
-#   corre dentro de un panel de Herdr. Todo error dice qué pasó y qué quedó creado, y sale distinto de 0.
+# Antes de crear nada comprueba que hay herdr, que está en un repositorio git, que el revisor de código no usa el mismo modelo
+#   que el ejecutor, que los revisores de .claude/agents/ tienen el modelo de config.sh, que ningún agente con esos nombres existe y
+#   que corre dentro de un panel de Herdr. Todo error dice qué pasó y qué quedó creado, y sale distinto de 0.
 # No crea el espacio de Herdr ni cierra agentes viejos: si un nombre ya existe, se detiene y lo dice.
 set -u
 H="${HERDR:-herdr}"
@@ -18,13 +19,21 @@ id_pane() { grep -o '"pane_id":"[^"]*"' | cut -d'"' -f4; }
 command -v "$H" >/dev/null 2>&1 || fallar "no encuentro herdr"
 RAIZ="$(git rev-parse --show-toplevel 2>/dev/null)" || fallar "no estás dentro de un repositorio git"
 CFG="$RAIZ/orquestacion/config.sh"
-leer() { [ -f "$CFG" ] && sed -n "s/^$1=\"\([^\"]*\)\".*/\1/p" "$CFG" | head -1; }
+# config.sh trae solo asignaciones: se carga en un subshell para que valores como "${PREFIJO}-ejecutor" lleguen resueltos.
+leer() { [ -f "$CFG" ] && ( unset "$1"; . "$CFG" >/dev/null 2>&1; printf '%s' "${!1:-}" ); }
 if [ $# -ge 1 ]; then EJE="$1-ejecutor"; GEN="$1-generador"; else EJE="$(leer AGENTE_EJECUTOR)"; GEN="$(leer AGENTE_GENERADOR)"; fi
-[ -n "$EJE" ] && [ -n "$GEN" ] || fallar "sin nombres de agente: pasa un prefijo (bash orquestacion/armar-paneles.sh miproyecto) o define AGENTE_EJECUTOR y AGENTE_GENERADOR en $CFG"
+[ -n "$EJE" ] && [ -n "$GEN" ] || fallar "sin nombres de agente: pasa un prefijo (bash orquestacion/armar-paneles.sh miproyecto) o define AGENTE_EJECUTOR y AGENTE_GENERADOR o PREFIJO en $CFG"
 MG="${MODELO_GENERADOR:-$(leer MODELO_GENERADOR)}";     MG="${MG:-opus}"
 EG="${ESFUERZO_GENERADOR:-$(leer ESFUERZO_GENERADOR)}"; EG="${EG:-high}"
 ME="${MODELO_EJECUTOR:-$(leer MODELO_EJECUTOR)}";       ME="${ME:-sonnet}"
 EE="${ESFUERZO_EJECUTOR:-$(leer ESFUERZO_EJECUTOR)}";   EE="${EE:-high}"
+MR="$(leer MODELO_REVISOR_DIFF)"
+[ -n "$MR" ] && [ "$MR" = "$ME" ] && fallar "el revisor de código y el ejecutor tienen el mismo modelo ($ME) y esa revisión exige uno distinto: cambia MODELO_REVISOR_DIFF o MODELO_EJECUTOR en $CFG. No se creó nada."
+if [ -f "$RAIZ/orquestacion/aplicar-config.sh" ]; then
+  S="$(bash "$RAIZ/orquestacion/aplicar-config.sh" --comprobar 2>&1)" || fallar "los revisores no coinciden con $CFG:
+$S
+Corre «bash orquestacion/aplicar-config.sh», commitea y repite. No se creó nada."
+fi
 
 LISTA="$("$H" agent list 2>&1)" || fallar "herdr agent list falló: $LISTA"
 for n in "$EJE" "$GEN"; do

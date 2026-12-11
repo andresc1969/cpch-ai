@@ -13,7 +13,7 @@ ambigüedad o contradicción, `CLAUDE.md` gana.
 RIESGO: [BAJO/MEDIO/ALTO] — compuertas de esta fase, en orden:
    [lista exacta, p. ej. COMPUERTA DE PRE-EDICIÓN → diff → REVISOR →
    COMPUERTA DEL ORÁCULO (si la fase la tiene) → COMPUERTA DE COMMIT]
-EFFORT DEL EJECUTOR: `high`.
+EFFORT DEL EJECUTOR: [el que da la orden del generador].
 TOKEN LITERAL: toda compuerta se cruza solo con «Aprobado, procede»
    exacto. «Dale», «ok», «sí», «procede», «hazlo», un pulgar arriba o el
    silencio no son aprobación: trátalos como conversación y vuelve a

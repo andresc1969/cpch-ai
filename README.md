@@ -23,8 +23,9 @@ la pila, las pruebas y las reglas propias las pones tú.
 
 ## El primer día
 
-1. **Dale nombre.** Copia o clona este repositorio con el nombre de tu proyecto. Si otro repositorio de la máquina usa
-   los mismos nombres de agente, cámbialos en `orquestacion/config.sh` (`AGENTE_GENERADOR`, `AGENTE_EJECUTOR`).
+1. **Dale nombre.** Copia o clona este repositorio con el nombre de tu proyecto y pon su prefijo en `PREFIJO`, en
+   `orquestacion/config.sh`: de él salen los nombres de sus agentes, y dos repositorios de la misma máquina no pueden
+   compartirlo. En ese archivo están también el modelo y el esfuerzo de cada rol.
 2. **Completa el perfil** (`docs/PERFIL-PROYECTO.md`): qué es, la pila, la estructura y los requisitos.
 3. **Instala los requisitos** tú mismo, con `INSTALACION.md`, y comprueba todo con el bloque de su paso 7. Si el
    proyecto tiene pantallas, aquí entran el navegador de pruebas y su biblioteca. Ningún agente instala nada.
@@ -34,10 +35,11 @@ la pila, las pruebas y las reglas propias las pones tú.
    `COMANDO_EDICION`: corre tras cada edición y frena el error en el momento en que se escribe.
 5. **Ajusta la ley** si tu proyecto lo pide: los invariantes propios van a `CLAUDE.md`, en un commit propio que diga qué cambió y por qué.
 6. **Commitea la fundación** y, si quieres, agrega el remoto. El push siempre es tuyo.
-7. **Primer análisis.** En una conversación aparte (el chat de decisiones) redacta el prompt de análisis. Córrelo en
-   Claude Code con el mejor modelo. Lee el análisis y responde sus decisiones abiertas.
-8. **Primer plan.** Igual: prompt del plan, con tus decisiones copiadas. El planificador invoca a `revisor-plan` antes
-   de commitear.
+7. **Primer análisis.** En una conversación aparte (el chat de decisiones) redacta el prompt de análisis. Abre la sesión
+   con `bash orquestacion/abrir-sesion.sh analista`, que le da el modelo y el esfuerzo de `config.sh`, y pega ahí el
+   prompt. Lee el análisis y responde sus decisiones abiertas.
+8. **Primer plan.** Igual, con `bash orquestacion/abrir-sesion.sh planificador`: prompt del plan, con tus decisiones
+   copiadas. El planificador invoca a `revisor-plan` antes de commitear.
 9. **P-F1.** Corre el bloque de §2.6 del plan: apunta `orquestacion/config.sh` al plan y deja
    `orquestacion/precondiciones/F1.md`.
 10. **Arma los paneles y corre el plan:** en el shell de un espacio de Herdr, `bash orquestacion/armar-paneles.sh` y

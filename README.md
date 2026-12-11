@@ -30,7 +30,8 @@ la pila, las pruebas y las reglas propias las pones tú.
    proyecto tiene pantallas, aquí entran el navegador de pruebas y su biblioteca. Ningún agente instala nada.
 4. **Declara las pruebas** en `orquestacion/proyecto.sh`: `RUTAS_DE_CODIGO` y `COMANDO_SUITE`. Mientras no haya código,
    el hook de cierre no verifica nada. En cuanto haya código, exige la suite en verde al cerrar cada turno; con código y
-   sin `COMANDO_SUITE`, sale en rojo.
+   sin `COMANDO_SUITE`, sale en rojo. Si la pila tiene compilador, analizador o chequeo de tipos, ponlo en
+   `COMANDO_EDICION`: corre tras cada edición y frena el error en el momento en que se escribe.
 5. **Ajusta la ley** si tu proyecto lo pide: los invariantes propios van a `CLAUDE.md`, en un commit propio que diga qué cambió y por qué.
 6. **Commitea la fundación** y, si quieres, agrega el remoto. El push siempre es tuyo.
 7. **Primer análisis.** En una conversación aparte (el chat de decisiones) redacta el prompt de análisis. Córrelo en
@@ -42,8 +43,8 @@ la pila, las pruebas y las reglas propias las pones tú.
 10. **Corre el plan:** `bash orquestacion/correr-plan.sh F1 <última>` (antes, lee `orquestacion/README.md`).
 11. **Acepta.** Recorre §9 del plan con la evidencia en la mano. Mira tú las capturas. Escribe la aceptación y haz push.
 
-Consejo para el primer plan: que su primera fase deje el esqueleto que arranca, una prueba que pasa y la orden de la
-suite. Todo lo demás se apoya en eso.
+Consejo para el primer plan: que su primera fase deje el esqueleto que arranca, una prueba que pasa, la orden de la
+suite y, si la pila lo tiene, el analizador configurado. Todo lo demás se apoya en eso.
 
 ## Lo que todavía no trae
 
@@ -65,6 +66,9 @@ Dilo en voz alta antes de empezar, para no descubrirlo a mitad de un plan:
 - Lo que no dejó archivo en `scratchpad/<fase>/`, no se hizo.
 - Los archivos de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/METODO.md`, `.claude/`, `orquestacion/`) solo
   los escribes tú.
+- Cuando corrijas a un agente, busca primero la comprobación que lo habría impedido: una prueba o una regla del
+  analizador. La regla escrita queda para lo que exige juicio. Este repositorio nace con mucho texto y poco código; si
+  con el tiempo la ley crece y las comprobaciones no, el proyecto va al revés.
 - Las skills propias del proyecto van en `.claude/skills/` de este repositorio: viajan con él y solo se cargan al
   trabajar aquí. Las de tu cuenta de Claude se cargan en todas tus sesiones, en cualquier proyecto; si una se activa
   aquí sin venir al caso, acótala o desactívala en tu cuenta, no en este repositorio.

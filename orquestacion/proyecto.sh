@@ -7,7 +7,9 @@ RUTAS_DE_CODIGO=""
 # COMANDO_SUITE: la orden que corre la suite entera, desde la raíz del repositorio. Tiene que salir 0 solo si TODO pasó,
 #   imprimir algo, y fallar (no saltarse nada) si le falta una herramienta. Con código y sin esta orden, el cierre sale rojo.
 COMANDO_SUITE=""
-# COMANDO_EDICION: opcional. Una verificación rápida tras cada edición; recibe la ruta editada en la variable ARCHIVO.
+# COMANDO_EDICION: una verificación rápida tras cada edición; recibe la ruta editada en la variable ARCHIVO. Vacía, no hace
+#   nada. Si la pila tiene compilador, analizador o chequeo de tipos, va aquí: lo que una regla suya prohíbe no depende de
+#   que alguien lea un texto.
 #   Ejemplo: 'case "$ARCHIVO" in *.py) python3 -c "import sys; compile(open(sys.argv[1]).read(), sys.argv[1], \"exec\")" "$ARCHIVO";; esac'
 COMANDO_EDICION=""
 # COMANDO_EVIDENCIA: opcional. La orden que comprueba, al cerrar la última fase de un plan, que cada criterio tiene su evidencia

@@ -52,6 +52,16 @@ nunca toca.
 (por completar) — Las reglas técnicas que no se rompen aquí (por ejemplo: con qué tipo se representa el dinero, quién
 puede escribir en qué base). Si una protege del costo de un error, va también a `CLAUDE.md`.
 
-## P8. Estado
+## P8. Mapa de pantallas
+
+(por completar, si el proyecto tiene pantallas) — Una fila por pantalla o zona, con el nombre que usan por igual el
+humano, los planes y las pruebas: así nadie adivina a qué se refiere «el panel de la izquierda». Una fase que agrega o
+renombra una pantalla lo dice en su novedad, para que el humano actualice el mapa.
+
+| Nombre | Cómo se llega | Qué hace ahí el usuario | Guion de navegador que la prueba |
+|---|---|---|---|
+| (por completar) | | | |
+
+## P9. Estado
 
 (por completar) — Qué planes se han cerrado y cuál está en curso. Una línea por plan.

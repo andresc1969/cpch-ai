@@ -90,8 +90,11 @@ pruebas en `orquestacion/proyecto.sh` y los requisitos del entorno. Mientras eso
 - Commits atómicos por fase: revertir una fase no afecta a las anteriores.
 - Nada destructivo por iniciativa de un modelo: borrar datos, volúmenes, ramas o historia es decisión explícita del
   humano.
-- **Toda corrección se vuelve regla.** Lo que una fase corrige y el plan no previó se legisla: aquí si protege del
-  costo del error, en el perfil si es un dato o una receta, o como precedente si es una decisión de procedimiento.
+- **Toda corrección deja algo que la vigila.** Lo que una fase corrige y el plan no previó se convierte primero en una
+  comprobación que corre sola: una prueba, o una regla del compilador o del analizador que corre la suite o la
+  verificación tras cada edición. Una comprobación falla cada vez; un texto depende de que alguien lo lea. Solo lo que
+  exige juicio se legisla: aquí si protege del costo del error, en el perfil si es un dato o una receta, o como
+  precedente si es una decisión de procedimiento.
 
 ## Evidencia y entrega
 

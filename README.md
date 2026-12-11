@@ -65,3 +65,6 @@ Dilo en voz alta antes de empezar, para no descubrirlo a mitad de un plan:
 - Lo que no dejó archivo en `scratchpad/<fase>/`, no se hizo.
 - Los archivos de control (`CLAUDE.md`, `docs/PERFIL-PROYECTO.md`, `docs/METODO.md`, `.claude/`, `orquestacion/`) solo
   los escribes tú.
+- Las skills propias del proyecto van en `.claude/skills/` de este repositorio: viajan con él y solo se cargan al
+  trabajar aquí. Las de tu cuenta de Claude se cargan en todas tus sesiones, en cualquier proyecto; si una se activa
+  aquí sin venir al caso, acótala o desactívala en tu cuenta, no en este repositorio.

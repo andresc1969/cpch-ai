@@ -40,7 +40,8 @@ la pila, las pruebas y las reglas propias las pones tú.
    de commitear.
 9. **P-F1.** Corre el bloque de §2.6 del plan: apunta `orquestacion/config.sh` al plan y deja
    `orquestacion/precondiciones/F1.md`.
-10. **Corre el plan:** `bash orquestacion/correr-plan.sh F1 <última>` (antes, lee `orquestacion/README.md`).
+10. **Arma los paneles y corre el plan:** en el shell de un espacio de Herdr, `bash orquestacion/armar-paneles.sh` y
+    después `bash orquestacion/correr-plan.sh F1 <última>` (antes, lee `orquestacion/README.md`).
 11. **Acepta.** Recorre §9 del plan con la evidencia en la mano. Mira tú las capturas. Escribe la aceptación y haz push.
 
 Consejo para el primer plan: que su primera fase deje el esqueleto que arranca, una prueba que pasa, la orden de la
@@ -54,7 +55,8 @@ Dilo en voz alta antes de empezar, para no descubrirlo a mitad de un plan:
 - **No trae un corredor de pruebas ni un comprobador de evidencia.** `COMANDO_SUITE` y `COMANDO_EVIDENCIA` son los de tu
   proyecto. Sin `COMANDO_EVIDENCIA`, al cerrar la última fase el lanzador te recuerda que compruebes a mano la tabla
   «criterio → orden → archivo».
-- **No arma los paneles.** Los dos agentes de Herdr los creas tú (`orquestacion/README.md`, «Antes de correr»).
+- **No crea el espacio de Herdr.** `orquestacion/armar-paneles.sh` arma los dos paneles y sus agentes, pero se corre
+  desde el shell de un espacio que abres tú.
 - **Corre un plan a la vez**, y solo si ninguna otra orquestación corre en la máquina.
 - **No se actualiza solo.** Es una copia: las mejoras posteriores del método hay que traerlas a mano.
 - **La orquestación es para Linux o WSL** con bash, y necesita Herdr.

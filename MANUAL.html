@@ -264,7 +264,7 @@ cd mi-proyecto</code></pre>
 <li><strong>Prepara la primera fase</strong>
 <p>Corre el bloque que el plan trae en su sección §2.6: apunta <code>orquestacion/config.sh</code> al plan y deja escrito <code>orquestacion/precondiciones/F1.md</code>.</p></li>
 <li><strong>Arma los paneles y corre el plan</strong>
-<p>Desde el shell de un espacio de Herdr, dentro del repositorio:</p>
+<p>Desde el shell de un espacio de Herdr, dentro del repositorio. Si todavía no tienes el espacio, <a href="#correr">Correr un plan</a> dice cómo crearlo.</p>
 <pre><code>bash orquestacion/armar-paneles.sh
 bash orquestacion/correr-plan.sh F1 &lt;última fase&gt;</code></pre></li>
 <li><strong>Acepta</strong>
@@ -674,9 +674,13 @@ Si dudas de una versión o de una orden, dilo y dime cómo confirmarla.</code></
 <p><code>TEMA</code>, <code>VERSION</code> y <code>ANALISIS</code>, en <code>orquestacion/config.sh</code>. Esta orden tiene que imprimir las fases en orden:</p>
 <pre><code>bash orquestacion/fases.sh lista</code></pre></li>
 <li><strong>Los dos agentes existen</strong>
-<p>Desde el shell de un espacio de Herdr, dentro del repositorio:</p>
-<pre><code>bash orquestacion/armar-paneles.sh</code></pre>
-<p>Parte el panel en dos más y arranca el ejecutor abajo a la izquierda y el generador abajo a la derecha, cada uno con su modelo y en modo automático. Si Claude Code pregunta si confías en la carpeta, acéptalo en el panel que el guion nombre.</p></li>
+<p>Cada repositorio trabaja en su propio espacio de Herdr. Para crearlo, abre Herdr con la orden <code>herdr</code> y, en el cuadro de arriba a la izquierda, el que dice <em>spaces</em>, haz clic en <em>new</em>. El espacio nace con un solo panel: un shell.</p>
+<p>En ese shell, entra a la carpeta del repositorio y arma los paneles:</p>
+<pre><code>cd &lt;carpeta de tu repositorio&gt;
+bash orquestacion/armar-paneles.sh</code></pre>
+<p>Parte el panel en dos más y arranca el ejecutor abajo a la izquierda y el generador abajo a la derecha, cada uno con su modelo y en modo automático. Si Claude Code pregunta si confías en la carpeta, acéptalo en el panel que el guion nombre.</p>
+<p>Al terminar, el espacio tiene tres paneles: arriba tu shell, desde donde corres el plan, y abajo los dos agentes. El espacio y sus agentes aparecen en las listas de la izquierda.</p>
+<div class="nota"><p>Esto se hace una vez por espacio, no una vez por plan. Si reinicias la computadora y los paneles de abajo ya no responden, cierra el espacio viejo, crea uno nuevo y arma otra vez: el guion se detiene si encuentra agentes con los mismos nombres.</p></div></li>
 <li><strong>El árbol está limpio</strong>
 <p><code>git status --short</code> no imprime nada, y ninguna otra orquestación corre en la máquina.</p></li>
 </ol>

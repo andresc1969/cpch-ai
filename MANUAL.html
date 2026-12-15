@@ -241,7 +241,10 @@ PLAYWRIGHT_SKIP_BROWSER_GC=1 python3 -m playwright install --only-shell chromium
 <p class="entrada">Del repositorio recién copiado a tu primer plan corriendo, en once pasos.</p>
 <ol class="pasos">
 <li><strong>Dale nombre</strong>
-<p>Copia o clona el repositorio con el nombre de tu proyecto. En <code>orquestacion/config.sh</code>, cambia <code>PREFIJO</code>: de él salen los nombres de los agentes, y dos repositorios de la misma máquina no pueden compartirlo.</p></li>
+<p>Clona el repositorio con el nombre de tu proyecto. No hace falta cuenta de GitHub.</p>
+<pre><code>git clone https://github.com/andresc1969/cpch-ai.git mi-proyecto
+cd mi-proyecto</code></pre>
+<p>En <code>orquestacion/config.sh</code>, cambia <code>PREFIJO</code>: de él salen los nombres de los agentes, y dos repositorios de la misma máquina no pueden compartirlo.</p></li>
 <li><strong>Completa el perfil</strong>
 <p>En <code>docs/PERFIL-PROYECTO.md</code>: qué construyes, el stack, la estructura y los requisitos. Donde diga «(por completar)», ningún agente inventa el dato: te lo pregunta.</p></li>
 <li><strong>Instala los requisitos</strong>
@@ -268,6 +271,17 @@ bash orquestacion/correr-plan.sh F1 &lt;última fase&gt;</code></pre></li>
 <p>Recorre la sección §9 del plan con la evidencia en la mano. Las capturas las miras tú. Escribe la aceptación y haz el push.</p></li>
 </ol>
 <div class="nota"><p><strong>Consejo para el primer plan:</strong> que su primera fase deje el esqueleto que arranca, una prueba que pasa, la orden de la suite y, si el stack lo tiene, el analizador configurado. Todo lo demás se apoya en eso.</p></div>
+
+<h2>Traer las actualizaciones</h2>
+<p>El método se sigue corrigiendo después de que lo descargas. Para traer a tu proyecto lo que se haya publicado, desde la raíz del repositorio:</p>
+<pre><code>git status --short
+git pull --no-rebase https://github.com/andresc1969/cpch-ai.git main</code></pre>
+<p>La primera orden no debe mostrar nada: git no actualiza encima de cambios sin commitear. La segunda mezcla lo nuevo con lo tuyo, y tampoco pide cuenta de GitHub.</p>
+<ul>
+<li><strong>Hazlo tú, no un agente.</strong> Una actualización puede cambiar la Constitución, la Ley, los hooks y los guiones, que son archivos de control. Y nunca con un plan corriendo.</li>
+<li><strong>Si git avisa de un conflicto,</strong> tú y la actualización cambiaron las mismas líneas, casi siempre en <code>CLAUDE.md</code>, el perfil o <code>orquestacion/config.sh</code>. Abre el archivo, decide qué queda y commitea.</li>
+<li><strong>Después, mira qué llegó</strong> con <code>git log --oneline</code>, antes de abrir la siguiente fase.</li>
+</ul>
 </section>
 
 <section class="pagina" id="constitucion-y-ley">

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de adopción</title>
+<style>
+:root{
+  --papel:#ffffff; --tinta:#1f2328; --suave:#5b6670; --linea:#e2e5e9; --fondo:#f5f6f7;
+  --sello:#1c6b4f; --sello-suave:#e6f2ec; --freno:#8a5200; --freno-suave:#fbf0d9; --codigo:#f2f4f5;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+  --barra:56px; --ancho-indice:268px; --ancho-toc:232px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --papel:#15181b; --tinta:#e7e9ea; --suave:#9ba5ae; --linea:#2b3137; --fondo:#1b1f23;
+    --sello:#66c7a2; --sello-suave:#1d3229; --freno:#e6b45c; --freno-suave:#33290f; --codigo:#1f2428; }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--barra) + 16px)}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--sello);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sello);outline-offset:2px;border-radius:4px}
+
+.barra{position:sticky;top:0;z-index:5;height:var(--barra);display:flex;align-items:center;gap:16px;padding:0 20px;
+  background:var(--papel);border-bottom:1px solid var(--linea)}
+.barra .titulo{display:flex;align-items:center;font:600 1.2rem/1 var(--serif);color:var(--tinta);text-decoration:none;margin-right:auto}
+.barra .titulo img{height:30px;width:auto;margin-right:12px;flex:none}
+@media (prefers-color-scheme:dark){ .barra .titulo img{filter:invert(1)} }
+.barra .titulo small{font:400 .85rem var(--sans);color:var(--suave)}
+.barra a.archivo{font-size:.9rem;color:var(--suave);text-decoration:none}
+.barra a.archivo:hover{color:var(--tinta)}
+.abrir-indice{display:none;font:inherit;font-size:.9rem;padding:6px 12px;border:1px solid var(--linea);border-radius:8px;
+  background:var(--papel);color:var(--tinta);cursor:pointer}
+
+.marco{display:grid;grid-template-columns:var(--ancho-indice) minmax(0,1fr) var(--ancho-toc);align-items:start}
+nav.indice{position:sticky;top:var(--barra);height:calc(100vh - var(--barra));overflow:auto;padding:20px 12px 40px;
+  border-right:1px solid var(--linea)}
+nav.indice h2{font:600 .95rem var(--sans);margin:22px 8px 6px}
+nav.indice h2:first-child{margin-top:0}
+nav.indice a{display:block;padding:6px 10px;border-radius:8px;color:var(--suave);text-decoration:none;font-size:.95rem}
+nav.indice a:hover{color:var(--tinta)}
+nav.indice a.activo{background:var(--fondo);color:var(--tinta);font-weight:600}
+
+main{padding:36px 48px 80px;min-width:0}
+.hoja{max-width:740px;margin:0 auto}
+.migas{font-size:.9rem;color:var(--suave);margin:0 0 10px;min-height:1.4em}
+.migas span+span::before{content:"›";margin:0 8px}
+h1{font:600 2rem/1.2 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
+.entrada{font-size:1.1rem;color:var(--suave);margin:0 0 28px}
+section.pagina h2{font:600 1.45rem/1.25 var(--serif);margin:44px 0 12px}
+section.pagina h3{font:600 1.05rem/1.3 var(--sans);margin:28px 0 8px}
+section.pagina p{margin:0 0 14px}
+section.pagina ul,section.pagina ol{padding-left:22px;margin:0 0 16px}
+section.pagina li{margin:4px 0}
+.js section.pagina{display:none}
+.js section.pagina.activa{display:block}
+section.pagina + section.pagina{margin-top:72px;padding-top:40px;border-top:1px solid var(--linea)}
+.js section.pagina + section.pagina{margin-top:0;padding-top:0;border-top:0}
+
+code{font:.875em var(--mono);background:var(--codigo);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre{position:relative;margin:0 0 18px;padding:14px 16px;background:var(--codigo);border:1px solid var(--linea);border-radius:10px;
+  overflow:auto;font:.85rem/1.55 var(--mono)}
+pre code{background:none;padding:0;font:inherit;overflow-wrap:normal}
+pre.prompt{white-space:pre-wrap}
+.copiar{position:absolute;top:8px;right:8px;font:.78rem var(--sans);padding:4px 10px;border:1px solid var(--linea);border-radius:6px;
+  background:var(--papel);color:var(--suave);cursor:pointer}
+.copiar:hover{color:var(--tinta)}
+
+table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--linea)}
+th{font-weight:600;color:var(--suave);border-bottom-color:var(--suave)}
+.tabla{overflow-x:auto}
+
+ol.pasos{list-style:none;padding:0;counter-reset:paso}
+ol.pasos > li{counter-increment:paso;position:relative;padding:0 0 22px 46px;margin:0}
+ol.pasos > li::before{content:counter(paso);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+  background:var(--fondo);border:1px solid var(--linea);display:grid;place-items:center;font:600 .85rem var(--sans);color:var(--suave)}
+ol.pasos > li > strong:first-child{display:block;font:600 1.1rem/1.5 var(--serif);margin-bottom:4px}
+ol.pasos > li > :last-child{margin-bottom:0}
+
+.nota,.aviso{margin:0 0 18px;padding:12px 16px;border-radius:10px;border-left:4px solid var(--sello);background:var(--sello-suave)}
+.aviso{border-left-color:var(--freno);background:var(--freno-suave)}
+.nota > :last-child,.aviso > :last-child{margin-bottom:0}
+
+/* El flujo: cada caja es un paso; las de fondo lleno son del humano */
+ol.flujo{list-style:none;padding:0;margin:8px 0 10px;display:flex;flex-wrap:wrap;gap:10px 26px}
+ol.flujo li{position:relative;margin:0;padding:10px 14px;min-width:128px;border:1.5px solid var(--linea);border-radius:10px;background:var(--papel)}
+ol.flujo li b{display:block;font:600 1rem/1.3 var(--serif)}
+ol.flujo li span{font-size:.82rem;color:var(--suave)}
+ol.flujo li.humano{border-color:var(--sello);background:var(--sello-suave)}
+ol.flujo li:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;width:8px;height:8px;
+  border-top:2px solid var(--suave);border-right:2px solid var(--suave);transform:translateY(-50%) rotate(45deg)}
+.leyenda{font-size:.85rem;color:var(--suave);margin:0 0 22px}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--linea);vertical-align:-1px;margin:0 6px 0 0}
+.leyenda i.h{border-color:var(--sello);background:var(--sello-suave);margin-left:14px}
+
+.pie{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:20px;border-top:1px solid var(--linea)}
+.pie a{text-decoration:none;font-weight:600}
+.pie small{display:block;font-weight:400;color:var(--suave)}
+.pie .sig{text-align:right;margin-left:auto}
+
+aside.toc{position:sticky;top:var(--barra);max-height:calc(100vh - var(--barra));overflow:auto;padding:36px 20px 40px 0;font-size:.9rem}
+aside.toc p{font-weight:600;margin:0 0 8px;padding-left:12px}
+aside.toc a{display:block;padding:5px 12px;border-left:2px solid var(--linea);color:var(--suave);text-decoration:none}
+aside.toc a:hover{color:var(--tinta)}
+aside.toc a.aqui{border-left-color:var(--tinta);color:var(--tinta)}
+
+@media (max-width:1180px){ .marco{grid-template-columns:var(--ancho-indice) minmax(0,1fr)} aside.toc{display:none} }
+@media (max-width:820px){
+  .marco{grid-template-columns:minmax(0,1fr)} main{padding:24px 18px 60px}
+  .abrir-indice{display:inline-block} .barra a.archivo{display:none}
+  nav.indice{display:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--linea)}
+  nav.indice.abierto{display:block}
+  h1{font-size:1.65rem}
+}
+@media print{
+  .barra,nav.indice,aside.toc,.pie,.copiar,.migas{display:none!important} .marco{display:block}
+  .js section.pagina{display:block!important;page-break-before:always} main{padding:0}
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="titulo" href="#para-quien"><img src="data:image/png;base64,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" alt="CPCH" width="72" height="30"><small>Adopción</small></a>
+  <a class="archivo" href="MANUAL.html">Manual principal</a>
+  <a class="archivo" href="INSTALACION.md">INSTALACION.md</a>
+  <a class="archivo" href="README.md">README.md</a>
+  <button class="abrir-indice" type="button" aria-expanded="false" aria-controls="indice">Índice</button>
+</header>
+<div class="marco">
+<nav class="indice" id="indice" aria-label="Índice del manual">
+  <h2>Primeros pasos</h2>
+  <a href="#para-quien">Para quién es</a>
+  <a href="#antes">Antes de empezar</a>
+  <h2>La adopción</h2>
+  <a href="#traer">1. Traer el método</a>
+  <a href="#copiar">2. Copiar lo que no choca</a>
+  <a href="#mezclar">3. Mezclar lo que choca</a>
+  <a href="#configurar">4. Configurar</a>
+  <a href="#verificar">5. Verificar y commitear</a>
+  <h2>Si ya usabas el método</h2>
+  <a href="#version-anterior">Desde una versión anterior</a>
+  <h2>Después</h2>
+  <a href="#primer-plan">El primer plan</a>
+  <a href="#actualizar">Traer las actualizaciones</a>
+  <h2>Referencia</h2>
+  <a href="#de-quien">De quién es cada archivo</a>
+  <a href="#problemas">Problemas frecuentes</a>
+</nav>
+<main>
+<div class="hoja">
+<p class="migas" id="migas"></p>
+
+<section class="pagina" id="para-quien">
+<h1>Adoptar el método en un repositorio que ya existe</h1>
+<p class="entrada">Tienes un proyecto con código e historia y quieres seguir trabajándolo con el método. Este manual te lleva de ahí a tu primer plan orquestado, sin tocar tu código.</p>
+
+<h2>Para quién es</h2>
+<p>Hay dos puntos de partida, y el camino es casi el mismo:</p>
+<ul>
+<li><strong>Tu repositorio nunca usó el método.</strong> Tiene código, quizá pruebas, quizá un <code>CLAUDE.md</code> propio. Sigue los cinco pasos de «La adopción».</li>
+<li><strong>Tu repositorio usa una versión anterior del método.</strong> Ya tiene Constitución, orquestación, planes y bitácoras, pero con otra forma. Lee primero <a href="#version-anterior">Desde una versión anterior</a>: cambia qué se conserva en los pasos 2 y 3.</li>
+</ul>
+<p>Si empiezas un proyecto desde cero, este no es tu manual: usa el <a href="MANUAL.html">manual del repositorio de inicio</a>. Ese mismo manual explica los conceptos (roles, compuertas, evidencia, frenos); aquí se dan por sabidos.</p>
+
+<h2>Qué vas a hacer</h2>
+<ol class="flujo">
+<li class="humano"><b>Traer</b><span>una copia del método, aparte</span></li>
+<li class="humano"><b>Copiar</b><span>lo que tu repositorio no tiene</span></li>
+<li class="humano"><b>Mezclar</b><span>los tres archivos que chocan</span></li>
+<li class="humano"><b>Configurar</b><span>prefijo, pruebas y perfil</span></li>
+<li class="humano"><b>Verificar</b><span>y commitear la adopción</span></li>
+</ol>
+<p class="leyenda">Los cinco pasos son tuyos: ningún agente adopta el método por ti.</p>
+
+<h2>Qué cambia y qué no</h2>
+<div class="tabla"><table>
+<tr><th>No cambia</th><th>Cambia</th></tr>
+<tr><td>Tu código, tus pruebas y tu historial de git.</td><td>Aparecen carpetas nuevas: <code>orquestacion/</code>, <code>analisis/</code>, <code>implementaciones/</code>, <code>novedades/</code>, <code>prompts/</code>.</td></tr>
+<tr><td>Tu <code>README.md</code> y tu licencia.</td><td><code>CLAUDE.md</code> pasa a ser la Constitución del método, con tus reglas dentro.</td></tr>
+<tr><td>Tu forma de construir y desplegar.</td><td>Tres hooks vigilan cada sesión de Claude Code. Uno corre todas tus pruebas al cerrar cada turno.</td></tr>
+</table></div>
+<div class="aviso"><p><strong>Lo que más pesa en un repositorio con historia es el tercer hook.</strong> Desde la adopción, ninguna sesión cierra un turno si tu suite de pruebas no está en verde. Si hoy tu suite falla, o no tienes, eso es lo primero que vas a resolver. Está en el <a href="#configurar">paso 4</a>.</p></div>
+</section>
+
+<section class="pagina" id="antes">
+<h1>Antes de empezar</h1>
+<p class="entrada">Cinco condiciones. Si alguna no se cumple, resuélvela primero.</p>
+<ol class="pasos">
+<li><strong>La máquina tiene todo instalado</strong>
+<p>Git, Claude Code, Herdr y, si tu proyecto tiene pantallas, el navegador de pruebas. Las órdenes y el bloque que lo comprueba están en <a href="INSTALACION.md">INSTALACION.md</a>. Esa guía viene con el método: la tendrás a mano después del paso 1.</p></li>
+<li><strong>El árbol está limpio</strong>
+<pre><code>git status --short</code></pre>
+<p>No debe mostrar nada. Commitea o aparta lo que tengas a medias.</p></li>
+<li><strong>Nada corre sobre el repositorio</strong>
+<p>Ninguna sesión de Claude Code abierta en él y, si ya usabas el método, ningún plan a medias. Un plan empezado se termina con las reglas con las que empezó.</p></li>
+<li><strong>Trabajas en una rama aparte</strong>
+<pre><code>git switch -c adopcion-metodo</code></pre>
+<p>Si algo sale mal, vuelves a tu rama y borras esta. Nada de lo que sigue toca tu rama principal hasta que tú la mezcles.</p></li>
+<li><strong>Lo haces tú</strong>
+<p>La adopción escribe archivos de control: la Constitución, los permisos, los hooks y los guiones. Son los archivos con los que se vigila a los agentes, así que no los escribe un agente. Puedes pedirle a Claude, en una conversación aparte, que te proponga un texto; quien lo lee, lo pega y lo commitea eres tú.</p></li>
+</ol>
+</section>
+
+<section class="pagina" id="traer">
+<h1>1. Traer el método</h1>
+<p class="entrada">Una copia del método en una carpeta aparte, fuera de tu repositorio. De ahí se copia; nunca se mezclan los historiales.</p>
+
+<h2>Clonar aparte</h2>
+<pre><code>git clone https://github.com/andresc1969/cpch-ai.git /tmp/cpch-ai</code></pre>
+<p>No hace falta cuenta de GitHub. Si prefieres otra carpeta, cambia <code>M=/tmp/cpch-ai</code> en la primera línea de cada bloque de este manual.</p>
+<div class="nota"><p>En <code>/tmp</code> la copia desaparece al reiniciar. Para adoptar basta. Si quieres conservarla para <a href="#actualizar">traer las actualizaciones</a>, clónala en una carpeta tuya.</p></div>
+
+<h2>Mirar qué choca</h2>
+<p>Desde la raíz de <strong>tu</strong> repositorio. Solo mira: no escribe nada.</p>
+<pre><code>M=/tmp/cpch-ai
+(cd "$M" &amp;&amp; git ls-files) | while IFS= read -r f; do
+  case "$f" in LICENSE|README.md|docs/logo-*|*/.gitkeep) continue ;; esac
+  if   [ ! -e "$f" ];        then echo "NUEVO   $f"
+  elif cmp -s "$M/$f" "$f";  then echo "IGUAL   $f"
+  else                            echo "CHOCA   $f"
+  fi
+done | sort</code></pre>
+<p>Cada línea lleva una de tres palabras:</p>
+<div class="tabla"><table>
+<tr><th>Dice</th><th>Significa</th><th>Qué pasa después</th></tr>
+<tr><td><code>NUEVO</code></td><td>Tu repositorio no tiene ese archivo.</td><td>Se copia en el paso 2.</td></tr>
+<tr><td><code>IGUAL</code></td><td>Ya lo tienes, idéntico.</td><td>Nada.</td></tr>
+<tr><td><code>CHOCA</code></td><td>Tienes un archivo con ese nombre y otro contenido.</td><td>Se mezcla a mano en el paso 3.</td></tr>
+</table></div>
+<p>En un repositorio que nunca usó el método, lo normal es que choquen tres como mucho: <code>CLAUDE.md</code>, <code>.claude/settings.json</code> y <code>.gitignore</code>. Si chocan más, sobre todo dentro de <code>orquestacion/</code> o <code>.claude/</code>, tu repositorio ya traía una versión anterior: ve a <a href="#version-anterior">Desde una versión anterior</a> antes de seguir.</p>
+<p>El bloque deja fuera, a propósito, el <code>README.md</code>, la licencia y el logo del método: esos son los tuyos.</p>
+</section>
+
+<section class="pagina" id="copiar">
+<h1>2. Copiar lo que no choca</h1>
+<p class="entrada">Un bloque copia todo lo que tu repositorio no tiene. No sobrescribe nada.</p>
+<pre><code>M=/tmp/cpch-ai
+(cd "$M" &amp;&amp; git ls-files) | while IFS= read -r f; do
+  case "$f" in LICENSE|README.md|docs/logo-*) continue ;; esac
+  [ -e "$f" ] &amp;&amp; continue
+  mkdir -p "$(dirname "$f")" &amp;&amp; cp -p "$M/$f" "$f" &amp;&amp; echo "copiado  $f"
+done</code></pre>
+<p>Imprime una línea por archivo copiado. Lo que ya existía queda intacto, aunque sea distinto: eso es del paso 3.</p>
+
+<h2>Qué llegó</h2>
+<div class="tabla"><table>
+<tr><th>Ruta</th><th>Qué es</th></tr>
+<tr><td><code>orquestacion/</code></td><td>Los guiones, la configuración, las plantillas de prompt, la orden del generador, los permisos y los precedentes.</td></tr>
+<tr><td><code>.claude/hooks/</code></td><td>Los tres verificadores. Todavía no están conectados: los conecta <code>.claude/settings.json</code> en el paso 3.</td></tr>
+<tr><td><code>.claude/agents/</code></td><td>Los dos revisores.</td></tr>
+<tr><td><code>docs/INSTRUCCIONES.md</code></td><td>La Ley: cómo se trabaja.</td></tr>
+<tr><td><code>docs/PERFIL-PROYECTO.md</code></td><td>El perfil, en blanco. Lo llenas en el paso 4.</td></tr>
+<tr><td><code>analisis/</code>, <code>implementaciones/</code>, <code>novedades/</code>, <code>prompts/</code></td><td>Las carpetas donde quedarán los documentos de cada plan.</td></tr>
+<tr><td><code>INSTALACION.md</code>, <code>MANUAL.html</code></td><td>Las guías.</td></tr>
+</table></div>
+<div class="aviso"><p><strong>Si tu repositorio ya usaba alguno de esos nombres para otra cosa</strong> (una carpeta <code>analisis/</code> con otro contenido, un <code>docs/INSTRUCCIONES.md</code> propio), el bloque no lo tocó. Decide ahora: o lo mueves a otro nombre, o lo dejas y aceptas que los documentos del método convivan con los tuyos en esa carpeta. Los guiones buscan los planes en <code>implementaciones/</code> y las bitácoras en <code>novedades/</code>.</p></div>
+</section>
+
+<section class="pagina" id="mezclar">
+<h1>3. Mezclar lo que choca</h1>
+<p class="entrada">Tres archivos donde lo tuyo y lo del método tienen que quedar juntos. Aquí decides tú, línea por línea.</p>
+
+<h2>CLAUDE.md</h2>
+<p>Si no tenías <code>CLAUDE.md</code>, el paso 2 ya lo copió: pasa al siguiente archivo.</p>
+<p>Si tenías uno, la Constitución del método es la base y tus reglas entran en ella. No al revés: los guiones, los revisores y la orden del generador citan sus secciones por nombre.</p>
+<ol>
+<li>Guarda el tuyo a la vista y pon el del método en su lugar:
+<pre><code>cp CLAUDE.md /tmp/CLAUDE-anterior.md
+cp /tmp/cpch-ai/CLAUDE.md CLAUDE.md</code></pre></li>
+<li>Abre los dos y reparte cada cosa de tu archivo anterior:
+<div class="tabla"><table>
+<tr><th>Lo que tenías</th><th>Dónde va ahora</th></tr>
+<tr><td>Una regla que protege de un error costoso: datos reales, dinero, seguridad, lo que no se puede deshacer.</td><td><code>CLAUDE.md</code>, en una sección propia al final de las del método.</td></tr>
+<tr><td>Datos del proyecto: qué es, el stack, cómo se levanta, cómo se prueba, puertos, entornos.</td><td><code>docs/PERFIL-PROYECTO.md</code> (paso 4).</td></tr>
+<tr><td>Cómo se trabaja: convenciones de commits, de ramas, de revisión.</td><td><code>docs/INSTRUCCIONES.md</code>, si no contradice lo que ya dice. Si lo contradice, decide cuál vale y deja una sola.</td></tr>
+<tr><td>Una regla que el método ya trae con otras palabras.</td><td>A ningún lado: se queda la del método.</td></tr>
+</table></div></li>
+<li>Cambia la sección «Qué es este repositorio» para que hable de tu proyecto. Su segundo párrafo remite a los pasos del primer día de un repositorio nuevo: quítalo o cámbialo por una línea que diga que el repositorio adoptó el método.</li>
+<li>Comprueba que sigue arriba la línea que importa el perfil: <code>@docs/PERFIL-PROYECTO.md</code>.</li>
+</ol>
+<div class="nota"><p><strong>Antes de pasar una regla, pregúntate si puede ser una comprobación.</strong> Una regla escrita depende de que el agente la lea y la recuerde. Una prueba o una regla del analizador no. Lo que pueda vigilar una máquina va a <code>COMANDO_EDICION</code> o a la suite, no a la Constitución.</p></div>
+
+<h2>.claude/settings.json</h2>
+<p>Si no lo tenías, el paso 2 ya lo copió. Si lo tenías, este bloque escribe una propuesta que une los dos, sin tocar el tuyo:</p>
+<pre><code>M=/tmp/cpch-ai
+python3 - "$M/.claude/settings.json" .claude/settings.json &lt;&lt;'PY'
+import json, sys
+metodo = json.load(open(sys.argv[1], encoding="utf-8"))
+tuyo = json.load(open(sys.argv[2], encoding="utf-8"))
+env = tuyo.setdefault("env", {})
+for clave, valor in metodo.get("env", {}).items():
+    env.setdefault(clave, valor)
+permisos = tuyo.setdefault("permissions", {})
+for lista in ("allow", "deny"):
+    actual = permisos.setdefault(lista, [])
+    actual += [r for r in metodo.get("permissions", {}).get(lista, []) if r not in actual]
+hooks = tuyo.setdefault("hooks", {})
+for evento, grupos in metodo.get("hooks", {}).items():
+    actual = hooks.setdefault(evento, [])
+    actual += [g for g in grupos if g not in actual]
+with open(".claude/settings.propuesto.json", "w", encoding="utf-8") as f:
+    json.dump(tuyo, f, indent=2, ensure_ascii=False)
+    f.write("\n")
+print("escrito: .claude/settings.propuesto.json")
+pregunta = permisos.get("ask", [])
+if pregunta:
+    print("REVISA: tienes reglas «ask»; en una corrida bloquean el panel. Pásalas a «deny» o a «allow»:")
+    for r in pregunta:
+        print("   ", r)
+ambas = [r for r in permisos["allow"] if r in permisos["deny"]]
+if ambas:
+    print("REVISA: estas reglas quedaron en «allow» y en «deny»; gana «deny»:")
+    for r in ambas:
+        print("   ", r)
+PY</code></pre>
+<p>La propuesta conserva todo lo tuyo y le suma del método: la variable <code>PYTHONDONTWRITEBYTECODE</code>, las órdenes permitidas, las órdenes negadas y los tres hooks. Si tenías hooks propios, quedan junto a los nuevos.</p>
+<p>Mira la diferencia y, si estás de acuerdo, ponla en su lugar:</p>
+<pre><code>diff .claude/settings.json .claude/settings.propuesto.json
+mv .claude/settings.propuesto.json .claude/settings.json</code></pre>
+<p>Dos avisos que el bloque puede imprimir, y qué hacer con cada uno:</p>
+<ul>
+<li><strong>Tienes reglas «ask».</strong> Una regla así abre un diálogo y deja al agente esperando. En una corrida orquestada no hay nadie mirando ese panel, y la fase se queda parada. Pasa cada una a <code>deny</code> (si un agente no debe correrla nunca) o a <code>allow</code>.</li>
+<li><strong>Una regla quedó en «allow» y en «deny».</strong> Gana <code>deny</code>. Si tú permitías algo que el método niega (instalar, descargar, borrar en masa, <code>git push</code>), léelo dos veces antes de quitarlo de <code>deny</code>: el método da por hecho que eso lo haces tú.</li>
+</ul>
+<p>Si tienes un <code>.claude/settings.local.json</code>, revísalo con el mismo criterio. Es de tu máquina y no se versiona, pero sus reglas también rigen.</p>
+
+<h2>.gitignore</h2>
+<p>Este bloque agrega al tuyo las líneas del método que le falten, sin quitar ninguna:</p>
+<pre><code>M=/tmp/cpch-ai
+touch .gitignore
+while IFS= read -r linea; do
+  case "$linea" in ''|'#'*) continue ;; esac
+  grep -qxF -- "$linea" .gitignore || { echo "$linea" &gt;&gt; .gitignore; echo "agregado  $linea"; }
+done &lt; "$M/.gitignore"
+git ls-files | grep -E '^scratchpad/|(^|/)\.env($|\.)|\.pem$|\.key$|(^|/)settings\.local\.json$' &amp;&amp; echo "REVISA: lo de arriba está versionado y no debería"</code></pre>
+<p>Lo que agrega: la carpeta de evidencia (<code>scratchpad/</code>), los permisos locales, los secretos (<code>.env</code>, llaves) y residuos de herramientas.</p>
+<div class="aviso"><p>Si el bloque termina con <strong>«REVISA: lo de arriba está versionado y no debería»</strong>, tu repositorio tiene commiteado un archivo de secretos o de evidencia. Ignorarlo no lo saca del historial. Sacarlo, y cambiar las credenciales que haya expuesto, es una decisión tuya que conviene tomar antes de seguir.</p></div>
+</section>
+
+<section class="pagina" id="configurar">
+<h1>4. Configurar</h1>
+<p class="entrada">Cuatro cosas que solo tú sabes de tu proyecto. La segunda es la que más trabajo puede dar.</p>
+<ol class="pasos">
+<li><strong>El prefijo y la rama</strong>
+<p>En <code>orquestacion/config.sh</code>:</p>
+<ul>
+<li><code>PREFIJO</code>: un nombre corto para los agentes de este repositorio. Dos repositorios de la misma máquina no pueden compartirlo.</li>
+<li><code>RAMA</code>: el nombre de tu rama principal, si no es <code>main</code>.</li>
+</ul>
+<p>El modelo y el esfuerzo de cada rol también están ahí. Si los cambias, corre <code>bash orquestacion/aplicar-config.sh</code>.</p></li>
+
+<li><strong>Las pruebas</strong>
+<p>En <code>orquestacion/proyecto.sh</code>:</p>
+<ul>
+<li><code>RUTAS_DE_CODIGO</code>: las carpetas donde viven tu código y tus pruebas, separadas por espacios.</li>
+<li><code>COMANDO_SUITE</code>: la orden que corre <em>todas</em> tus pruebas desde la raíz. Tiene que salir 0 solo si todo pasó, y fallar si le falta una herramienta en vez de saltarse pruebas.</li>
+<li><code>COMANDO_EDICION</code>: si tu stack tiene compilador, chequeo de tipos o analizador, la orden que lo corre sobre el archivo recién editado.</li>
+</ul>
+<p>Ahora corre la suite tal como la va a correr el hook:</p>
+<pre><code>bash .claude/hooks/verificar-cierre.sh --guardar /tmp/suite-adopcion.txt; echo "salió $?"</code></pre>
+<p>Tiene que decir <code>salió 0</code>. Si no, mira en qué caso estás:</p>
+<div class="tabla"><table>
+<tr><th>Lo que pasa</th><th>Qué haces</th></tr>
+<tr><td>Algunas pruebas fallan hoy.</td><td>Arréglalas o retíralas antes de adoptar. El método no tiene un modo «en rojo conocido»: con la suite en rojo ningún turno cierra y ninguna fase se commitea.</td></tr>
+<tr><td>No tienes pruebas.</td><td>Escribe al menos una que arranque el proyecto y compruebe algo real, y decláralo en <code>COMANDO_SUITE</code>. Que tu primer plan sea el que construye la red de pruebas (ver <a href="#primer-plan">El primer plan</a>).</td></tr>
+<tr><td>Pasa a veces y a veces no.</td><td>Una prueba inestable va a frenar fases que no tienen nada que ver con ella. Encuentra cuál es y arréglala ahora, o sácala de la suite y anótala como pendiente.</td></tr>
+<tr><td>Tarda mucho.</td><td>El hook la corre al cerrar cada turno en que el código cambió, con un tope de 30 minutos. Si tu suite se acerca a eso, sepárala: lo rápido en <code>COMANDO_SUITE</code>, y lo lento como orden de cada plan.</td></tr>
+<tr><td>Necesita una base de datos, un servicio o credenciales.</td><td>Tiene que poder correr sola en tu máquina, contra datos de prueba. Lo que necesite, anótalo en el perfil, en «Requisitos» y en «Entornos y datos».</td></tr>
+</table></div></li>
+
+<li><strong>El perfil</strong>
+<p>Llena <code>docs/PERFIL-PROYECTO.md</code>. En un proyecto nuevo se puede ir llenando; en uno con historia conviene dejarlo completo desde el primer día, porque es lo primero que lee cada agente. Presta atención a tres secciones:</p>
+<ul>
+<li><strong>Estructura del repositorio:</strong> dónde está cada cosa hoy, no dónde te gustaría que estuviera.</li>
+<li><strong>Entornos y datos:</strong> qué entornos existen, cuáles tienen datos reales y qué no toca nunca un agente. En un proyecto en producción, esta sección es la que evita el accidente.</li>
+<li><strong>Invariantes:</strong> las reglas técnicas que tu código ya respeta y que un recién llegado rompería sin saberlo.</li>
+</ul>
+<p>Donde quede un «(por completar)», ningún agente inventa el dato: se detiene y te lo pregunta.</p></li>
+
+<li><strong>Los documentos que ya tienes</strong>
+<p>Arquitectura, modelo de datos, guía de estilo, decisiones pasadas: si existen, no los muevas. Anótalos en la tabla «Dónde vive cada cosa» de <code>CLAUDE.md</code> y en el perfil, con su ruta, para que los análisis y los planes los citen. Si no existen, generarlos es un buen trabajo para el primer análisis.</p></li>
+</ol>
+</section>
+
+<section class="pagina" id="verificar">
+<h1>5. Verificar y commitear</h1>
+<p class="entrada">Un bloque comprueba la adopción entera. Después, un commit y la mezcla con tu rama.</p>
+
+<h2>Verificar</h2>
+<p>Desde la raíz de tu repositorio. Solo mira: no cambia nada.</p>
+<pre><code>bash &lt;&lt;'VERIFICAR'
+falta=0
+ok()  { printf '  OK     %s\n' "$1"; }
+mal() { printf '  FALTA  %s\n' "$1"; falta=$((falta+1)); }
+[ -f orquestacion/config.sh ] &amp;&amp; [ -f orquestacion/proyecto.sh ] || { echo "corre esto desde la raíz del repositorio adoptado"; exit 1; }
+echo "Archivos:"
+for f in CLAUDE.md docs/INSTRUCCIONES.md docs/PERFIL-PROYECTO.md .claude/settings.json \
+         .claude/hooks/proteger-control.sh .claude/hooks/verificar-edicion.sh .claude/hooks/verificar-cierre.sh \
+         .claude/agents/revisor-diff.md .claude/agents/revisor-plan.md orquestacion/ORDEN-GENERADOR.md \
+         orquestacion/PLANTILLA-EJECUTOR.md orquestacion/PRECEDENTES.md orquestacion/PERMISOS-GENERADOR.md; do
+  [ -f "$f" ] &amp;&amp; ok "$f" || mal "$f no existe"
+done
+for d in analisis implementaciones novedades prompts/analisis prompts/planes prompts/ejecuciones orquestacion/precondiciones; do
+  [ -d "$d" ] || mal "falta la carpeta $d"
+done
+for f in .claude/hooks/*.sh orquestacion/*.sh; do bash -n "$f" 2&gt;/dev/null || mal "$f tiene un error de sintaxis"; done
+echo "Constitución y permisos:"
+grep -q '@docs/PERFIL-PROYECTO.md' CLAUDE.md &amp;&amp; ok "CLAUDE.md importa el perfil" || mal "CLAUDE.md no importa @docs/PERFIL-PROYECTO.md"
+grep -q 'Aprobado, procede' CLAUDE.md &amp;&amp; ok "CLAUDE.md trae el token de las compuertas" || mal "CLAUDE.md no trae las reglas del método"
+python3 - &lt;&lt;'PY' &amp;&amp; ok "settings.json conecta los tres hooks y no tiene reglas «ask»" || mal ".claude/settings.json: ver la línea de arriba"
+import json, sys
+d = json.load(open(".claude/settings.json", encoding="utf-8"))
+texto = json.dumps(d.get("hooks", {}))
+faltan = [h for h in ("proteger-control.sh", "verificar-edicion.sh", "verificar-cierre.sh") if h not in texto]
+if faltan: print("         no conecta:", ", ".join(faltan)); sys.exit(1)
+if d.get("permissions", {}).get("ask"): print("         quedan reglas «ask»"); sys.exit(1)
+if "Bash(git push*)" not in d.get("permissions", {}).get("deny", []): print("         «deny» no trae las reglas del método"); sys.exit(1)
+PY
+echo "Hooks:"
+r="$(pwd)"
+printf '{"tool_input":{"file_path":"%s/CLAUDE.md"}}' "$r" | CLAUDE_PROJECT_DIR="$r" bash .claude/hooks/proteger-control.sh &gt;/dev/null 2&gt;&amp;1
+[ $? -eq 2 ] &amp;&amp; ok "el hook bloquea la edición de CLAUDE.md" || mal "el hook no bloquea la edición de CLAUDE.md"
+printf '{"tool_input":{"file_path":"%s/archivo-cualquiera.txt"}}' "$r" | CLAUDE_PROJECT_DIR="$r" bash .claude/hooks/proteger-control.sh &gt;/dev/null 2&gt;&amp;1
+[ $? -eq 0 ] &amp;&amp; ok "el hook deja editar lo demás" || mal "el hook bloquea archivos que no son de control"
+echo "Configuración:"
+. orquestacion/config.sh; . orquestacion/proyecto.sh
+[ -n "${PREFIJO:-}" ] &amp;&amp; [ "$PREFIJO" != "init" ] &amp;&amp; ok "PREFIJO=$PREFIJO" || mal "PREFIJO sigue siendo «init»: cámbialo en orquestacion/config.sh"
+git show-ref --verify --quiet "refs/heads/${RAMA:-}" &amp;&amp; ok "RAMA=$RAMA existe" || mal "RAMA=«${RAMA:-}» no es una rama de este repositorio"
+bash orquestacion/aplicar-config.sh --comprobar &gt;/dev/null 2&gt;&amp;1 &amp;&amp; ok "los revisores coinciden con config.sh" || mal "corre: bash orquestacion/aplicar-config.sh"
+if [ -n "${RUTAS_DE_CODIGO:-}" ] &amp;&amp; [ -n "$(git ls-files -- $RUTAS_DE_CODIGO | head -1)" ]; then ok "RUTAS_DE_CODIGO=«$RUTAS_DE_CODIGO» tiene archivos"; else mal "RUTAS_DE_CODIGO está vacía o no apunta a tu código"; fi
+[ -n "${COMANDO_SUITE:-}" ] &amp;&amp; ok "COMANDO_SUITE declarada" || mal "COMANDO_SUITE está vacía: con código, el cierre de turno saldrá en rojo"
+[ -n "${COMANDO_EDICION:-}" ] &amp;&amp; ok "COMANDO_EDICION declarada" || echo "  (opc)  COMANDO_EDICION vacía: ponla si tu stack tiene compilador o analizador"
+n="$(grep -c '(por completar)' docs/PERFIL-PROYECTO.md)"
+[ "$n" -eq 0 ] &amp;&amp; ok "el perfil está completo" || mal "al perfil le quedan $n «(por completar)»"
+echo
+if [ "$falta" -eq 0 ]; then echo "ADOPCIÓN COMPLETA: falta solo la suite en verde (siguiente paso)"; else echo "FALTAN $falta"; fi
+VERIFICAR</code></pre>
+<p>La última línea dice <code>ADOPCIÓN COMPLETA</code> o <code>FALTAN &lt;n&gt;</code>. Cada <code>FALTA</code> dice qué corregir. Comprueba, entre otras cosas, que el hook de control de verdad bloquea la edición de <code>CLAUDE.md</code>: le manda un evento de prueba y mira la respuesta.</p>
+<p>Si en el paso 4 no dejaste la suite en verde, hazlo ahora. Es la única comprobación que este bloque no repite.</p>
+
+<h2>Commitear</h2>
+<p>Mira qué va a entrar y agrégalo por rutas, no todo de golpe:</p>
+<pre><code>git status --short
+git add CLAUDE.md .gitignore .claude/settings.json .claude/hooks .claude/agents \
+        orquestacion docs/INSTRUCCIONES.md docs/PERFIL-PROYECTO.md \
+        analisis implementaciones novedades prompts INSTALACION.md MANUAL.html
+git status --short
+git commit -m "Adopta el método: Constitución, Ley, hooks, revisores y orquestación"</code></pre>
+<p>Antes del <code>commit</code>, el segundo <code>git status</code> tiene que mostrar en verde solo lo que esperas. Si moviste o cambiaste otros archivos durante la adopción, agrégalos también por su ruta.</p>
+
+<h2>Probar con una sesión real</h2>
+<p>Abre Claude Code en el repositorio y pídele dos cosas:</p>
+<ol>
+<li>Que agregue una línea a <code>CLAUDE.md</code>. Tiene que negarse o quedar bloqueado por el hook.</li>
+<li>Que te diga, sin tocar nada, qué es el proyecto y cómo se corren sus pruebas. Tiene que responder con lo que escribiste en el perfil.</li>
+</ol>
+<p>Si las dos salen bien, mezcla la rama con la tuya:</p>
+<pre><code>git switch &lt;tu rama principal&gt;
+git merge adopcion-metodo</code></pre>
+<p>El push, como siempre, es tuyo.</p>
+</section>
+
+<section class="pagina" id="version-anterior">
+<h1>Desde una versión anterior del método</h1>
+<p class="entrada">Tu repositorio ya tiene Constitución, orquestación y bitácoras, con otra forma. La regla: lo mecánico se reemplaza, lo que decidiste se conserva y la historia no se reescribe.</p>
+
+<h2>Primero, cierra lo que esté abierto</h2>
+<p>Un plan a medias se termina con las reglas con las que empezó. No adoptes la versión nueva entre dos fases: el plan, sus fichas y sus prompts están escritos para los guiones viejos.</p>
+
+<h2>Qué se reemplaza y qué se conserva</h2>
+<div class="tabla"><table>
+<tr><th>Lo que tienes</th><th>Qué haces</th></tr>
+<tr><td>Guiones de <code>orquestacion/</code> (<code>correr-plan.sh</code>, <code>lanzar-fase.sh</code>, <code>esperar.sh</code>, <code>fases.sh</code>) y la orden del generador</td><td><strong>Se reemplazan</strong> por los nuevos. Si les hiciste cambios propios, anótalos antes: se pierden.</td></tr>
+<tr><td>Los hooks y los revisores de <code>.claude/</code></td><td><strong>Se reemplazan.</strong> Si tus hooks corrían comprobaciones propias del proyecto (compilar, tipos, un analizador), esas órdenes pasan a <code>COMANDO_EDICION</code> y <code>COMANDO_SUITE</code> de <code>orquestacion/proyecto.sh</code>. Los hooks nuevos no traen nada de ningún stack.</td></tr>
+<tr><td><code>orquestacion/config.sh</code></td><td><strong>Se toma el nuevo</strong> y se le pasan tus valores. Los nombres de los agentes ya no se escriben enteros: salen de <code>PREFIJO</code>. Para conservar los que usabas, pon como prefijo lo que iba antes de <code>-generador</code>.</td></tr>
+<tr><td><code>orquestacion/PRECEDENTES.md</code></td><td><strong>Se toma el nuevo, y tus precedentes se agregan al final.</strong> Los quince primeros números son ahora los del método. Renumera los tuyos desde P-16 y deja en cada uno su número anterior entre paréntesis, porque tus registros viejos lo citan. Si uno tuyo dice lo mismo que uno de los quince, no lo copies.</td></tr>
+<tr><td><code>orquestacion/PERMISOS-GENERADOR.md</code></td><td><strong>Se toma el nuevo</strong> y se agregan las reglas propias de tu proyecto que sigan vigentes. Las que aprobaban borrar o instalar ya no aplican: ahora eso está negado sin diálogo.</td></tr>
+<tr><td><code>orquestacion/precondiciones/</code></td><td><strong>Se conserva.</strong> Son los dictámenes de tus planes cerrados: historia.</td></tr>
+<tr><td>La plantilla del prompt de ejecución, si vivía en otra ruta</td><td>La vigente es <code>orquestacion/PLANTILLA-EJECUTOR.md</code>. La anterior se queda donde está como historia, o se borra.</td></tr>
+<tr><td><code>CLAUDE.md</code></td><td>Como en el <a href="#mezclar">paso 3</a>. Además: la sección que describía el régimen de orquestación con los nombres de tus agentes se quita, porque la Constitución nueva ya la trae en forma general.</td></tr>
+<tr><td>Tu documento de instrucciones o de método</td><td>La Ley nueva es <code>docs/INSTRUCCIONES.md</code>. Si ya tenías un archivo con ese nombre, guárdalo aparte, pon el nuevo y pásale solo lo que sea propio de tu proyecto y siga vigente. Los datos y las recetas van al perfil.</td></tr>
+<tr><td>Análisis, planes, bitácoras y prompts de planes cerrados</td><td><strong>No se tocan.</strong> Tienen el formato de su época y citan secciones y precedentes con los números de entonces. Son historia y siguen sirviendo de fuente.</td></tr>
+<tr><td>Reglas <code>ask</code> en los permisos</td><td>Pasan a <code>deny</code> o a <code>allow</code> (<a href="#mezclar">paso 3</a>).</td></tr>
+</table></div>
+
+<h2>Cómo cambia el recorrido</h2>
+<ol>
+<li><strong>Antes del paso 2,</strong> anota tus valores de <code>config.sh</code> y copia aparte los archivos que vas a mezclar:
+<pre><code>mkdir -p /tmp/metodo-anterior
+cp -p CLAUDE.md orquestacion/config.sh orquestacion/PRECEDENTES.md orquestacion/PERMISOS-GENERADOR.md /tmp/metodo-anterior/ 2&gt;/dev/null
+cp -p docs/INSTRUCCIONES.md .claude/settings.json /tmp/metodo-anterior/ 2&gt;/dev/null
+ls /tmp/metodo-anterior</code></pre></li>
+<li><strong>Corre el paso 2</strong> (copia lo que no existe).</li>
+<li><strong>Reemplaza lo mecánico</strong> con los dos bloques de <a href="#actualizar">Traer las actualizaciones</a>: el primero lista lo que difiere y el segundo lo copia encima.</li>
+<li><strong>Toma los cuatro archivos nuevos que se mezclan</strong> y pásales lo tuyo desde <code>/tmp/metodo-anterior</code>, con la tabla de arriba:
+<pre><code>M=/tmp/cpch-ai
+cp -p "$M/orquestacion/config.sh" "$M/orquestacion/proyecto.sh" "$M/orquestacion/PRECEDENTES.md" "$M/orquestacion/PERMISOS-GENERADOR.md" orquestacion/
+cp -p "$M/orquestacion/PLANTILLA-ANALISTA.md" "$M/orquestacion/PLANTILLA-PLANIFICADOR.md" "$M/orquestacion/PLANTILLA-EJECUTOR.md" orquestacion/</code></pre></li>
+<li><strong>Sigue con los pasos 3, 4 y 5.</strong></li>
+</ol>
+<div class="aviso"><p><strong>Los planes nuevos se escriben con el formato nuevo.</strong> La tabla de fases tiene columnas fijas que los guiones leen (<code>docs/INSTRUCCIONES.md</code>, «La tabla §5.0»). Un plan viejo no corre con los guiones nuevos, y no hace falta que corra: ya cerró.</p></div>
+</section>
+
+<section class="pagina" id="primer-plan">
+<h1>El primer plan en un repositorio con historia</h1>
+<p class="entrada">A partir de aquí el flujo es el de siempre: análisis, decisiones, plan, fases, aceptación. Lo que sigue es lo que cambia por no empezar de cero.</p>
+
+<h2>Empieza por algo pequeño y real</h2>
+<p>Que el primer plan sea corto, de tres a cinco fases, sobre algo que de verdad necesitas. Sirve para comprobar, con poco en juego, que tu suite, tu perfil y tus permisos están bien puestos. Los frenos de ese primer plan casi siempre señalan un dato que falta en el perfil o una orden que falta en los permisos: corrígelo ahí, no en el plan.</p>
+
+<h2>Si te faltan pruebas, que el primer plan las ponga</h2>
+<p>El método cierra cada criterio con algo que corrió. En un código sin pruebas, cada fase tendría que construir su propia red antes de cambiar nada. Es mejor un plan dedicado: una prueba de punta a punta por cada flujo que no se puede romper, antes de tocar el comportamiento.</p>
+
+<h2>El análisis lee lo que hay</h2>
+<p>En un repositorio nuevo el análisis parte de una hoja en blanco. Aquí parte del código. Pídele al analista, en el prompt, que:</p>
+<ul>
+<li>cite cada hecho con su archivo y su línea, y separe lo que comprobó de lo que supone;</li>
+<li>diga qué pruebas cubren hoy la zona que se va a tocar, y cuáles faltan;</li>
+<li>liste lo que no miró.</li>
+</ul>
+<p>Si no tienes documentos de arquitectura o de modelo de datos, un primer análisis que los produzca es tiempo bien gastado: todos los planes siguientes los citan. El <a href="MANUAL.html#documentos">manual principal</a> dice cuáles conviene tener.</p>
+
+<h2>El riesgo se declara más alto</h2>
+<p>En un sistema que ya tiene usuarios o datos reales, una fase que toca datos, dinero o permisos es de riesgo ALTO, con su oráculo. No lo bajes por costumbre: el default del método es ALTO y se baja a conciencia.</p>
+
+<h2>Lo que haces igual que en uno nuevo</h2>
+<pre><code>bash orquestacion/abrir-sesion.sh analista
+bash orquestacion/abrir-sesion.sh planificador
+bash orquestacion/armar-paneles.sh
+bash orquestacion/correr-plan.sh F1 &lt;última fase&gt;</code></pre>
+<p>Los detalles de cada orden, y qué hacer cuando el proceso frena, están en el <a href="MANUAL.html#correr">manual principal</a> y en <code>orquestacion/README.md</code>.</p>
+</section>
+
+<section class="pagina" id="actualizar">
+<h1>Traer las actualizaciones</h1>
+<p class="entrada">El método se sigue corrigiendo. En un repositorio adoptado, las actualizaciones se traen copiando, no con <code>git pull</code>.</p>
+
+<h2>Por qué no con git pull</h2>
+<p>El manual principal actualiza con <code>git pull</code> porque un repositorio creado desde el de inicio comparte su historial. El tuyo no: tiene su propia historia, y git se niega a mezclar dos historiales sin relación. Forzarlo metería en tu proyecto todos los commits del método. Por eso aquí se copia.</p>
+
+<h2>Ver qué cambió</h2>
+<p>Con el árbol limpio y ningún plan corriendo. Desde la raíz de tu repositorio:</p>
+<pre><code>M=/tmp/cpch-ai
+git -C "$M" pull --ff-only
+for f in .claude/hooks/proteger-control.sh .claude/hooks/verificar-edicion.sh .claude/hooks/verificar-cierre.sh \
+         .claude/agents/revisor-diff.md .claude/agents/revisor-plan.md \
+         orquestacion/ORDEN-GENERADOR.md orquestacion/README.md orquestacion/precondiciones/LEEME.md \
+         orquestacion/abrir-sesion.sh orquestacion/aplicar-config.sh orquestacion/armar-paneles.sh \
+         orquestacion/correr-plan.sh orquestacion/esperar.sh orquestacion/fases.sh orquestacion/lanzar-fase.sh \
+         INSTALACION.md MANUAL.html MANUAL-ADOPCION.html; do
+  [ -f "$M/$f" ] || continue
+  cmp -s "$M/$f" "$f" || echo "$f"
+done &gt; /tmp/metodo-cambios.txt
+cat /tmp/metodo-cambios.txt</code></pre>
+<p>La primera orden pone al día tu copia del método. Si la borraste, clónala otra vez como en el <a href="#traer">paso 1</a> y quita esa línea. El bloque lista los archivos mecánicos del método que difieren de los tuyos, y no cambia nada. Mira cada diferencia antes de aceptarla:</p>
+<pre><code>diff orquestacion/fases.sh /tmp/cpch-ai/orquestacion/fases.sh</code></pre>
+
+<h2>Copiar</h2>
+<pre><code>M=/tmp/cpch-ai
+while IFS= read -r f; do
+  mkdir -p "$(dirname "$f")" &amp;&amp; cp -p "$M/$f" "$f" &amp;&amp; echo "actualizado  $f"
+done &lt; /tmp/metodo-cambios.txt
+bash orquestacion/aplicar-config.sh
+git status --short</code></pre>
+<p>Copia encima los archivos de la lista y vuelve a escribir en los revisores el modelo y el esfuerzo de tu <code>config.sh</code>, que la copia acaba de pisar. Corre la suite, commitea por rutas y mira qué llegó antes de abrir la siguiente fase.</p>
+
+<h2>Lo que este bloque no toca</h2>
+<p>Los archivos que tienen cosas tuyas dentro. Para esos, compara a mano de vez en cuando y trae lo que te sirva:</p>
+<pre><code>M=/tmp/cpch-ai
+for f in CLAUDE.md docs/INSTRUCCIONES.md .claude/settings.json orquestacion/config.sh orquestacion/proyecto.sh \
+         orquestacion/PRECEDENTES.md orquestacion/PERMISOS-GENERADOR.md orquestacion/PLANTILLA-ANALISTA.md \
+         orquestacion/PLANTILLA-PLANIFICADOR.md orquestacion/PLANTILLA-EJECUTOR.md; do
+  cmp -s "$M/$f" "$f" || echo "difiere: $f"
+done</code></pre>
+<p>Que difieran es lo normal: tienen tu proyecto dentro. Lo que buscas es una clave nueva en <code>config.sh</code>, un precedente nuevo o una regla nueva en la Constitución. Los guiones nuevos pueden necesitar una clave que tu <code>config.sh</code> no tiene: si después de actualizar un guion se queja de que le falta una, está ahí.</p>
+<div class="aviso"><p><strong>Hazlo tú, no un agente,</strong> y nunca con un plan corriendo. Una actualización cambia hooks y guiones, que son archivos de control.</p></div>
+</section>
+
+<section class="pagina" id="de-quien">
+<h1>De quién es cada archivo</h1>
+<p class="entrada">Después de adoptar, cada archivo es del método, tuyo o de los dos. De eso depende cómo se actualiza.</p>
+<div class="tabla"><table>
+<tr><th>Archivo</th><th>De quién</th><th>Al actualizar</th></tr>
+<tr><td><code>.claude/hooks/*.sh</code></td><td>Del método</td><td>Se copia encima.</td></tr>
+<tr><td><code>.claude/agents/revisor-*.md</code></td><td>Del método</td><td>Se copia encima y se corre <code>aplicar-config.sh</code>.</td></tr>
+<tr><td>Guiones de <code>orquestacion/</code> (<code>*.sh</code>, salvo los dos de abajo)</td><td>Del método</td><td>Se copia encima.</td></tr>
+<tr><td><code>orquestacion/ORDEN-GENERADOR.md</code>, <code>orquestacion/README.md</code></td><td>Del método</td><td>Se copia encima.</td></tr>
+<tr><td><code>INSTALACION.md</code>, <code>MANUAL.html</code> y este manual</td><td>Del método</td><td>Se copia encima.</td></tr>
+<tr><td><code>orquestacion/config.sh</code>, <code>orquestacion/proyecto.sh</code></td><td>Tuyo, con la forma del método</td><td>Se compara: puede haber claves nuevas.</td></tr>
+<tr><td><code>CLAUDE.md</code>, <code>docs/INSTRUCCIONES.md</code></td><td>De los dos</td><td>Se compara y se trae a mano lo nuevo.</td></tr>
+<tr><td><code>.claude/settings.json</code></td><td>De los dos</td><td>Se compara: puede haber órdenes negadas nuevas.</td></tr>
+<tr><td><code>orquestacion/PRECEDENTES.md</code>, <code>orquestacion/PERMISOS-GENERADOR.md</code></td><td>De los dos</td><td>Se compara. Los tuyos siguen al final.</td></tr>
+<tr><td>Las tres plantillas de prompt</td><td>De los dos</td><td>Se compara. El método las ajusta cuando cambian los modelos.</td></tr>
+<tr><td><code>docs/PERFIL-PROYECTO.md</code></td><td>Tuyo</td><td>No se toca.</td></tr>
+<tr><td><code>orquestacion/precondiciones/</code></td><td>Tuyo</td><td>No se toca.</td></tr>
+<tr><td><code>analisis/</code>, <code>implementaciones/</code>, <code>novedades/</code>, <code>prompts/</code></td><td>Tuyo</td><td>No se toca.</td></tr>
+<tr><td><code>README.md</code>, la licencia, tu código y tus pruebas</td><td>Tuyo</td><td>No se toca.</td></tr>
+</table></div>
+</section>
+
+<section class="pagina" id="problemas">
+<h1>Problemas frecuentes</h1>
+<p class="entrada">Lo que suele pasar en la primera semana, y dónde se arregla.</p>
+<div class="tabla"><table>
+<tr><th>Lo que ves</th><th>Por qué</th><th>Qué haces</th></tr>
+<tr><td>Una sesión no puede cerrar su turno: «el cierre de turno NO está en verde».</td><td>La suite falló, o hay código y <code>COMANDO_SUITE</code> está vacía.</td><td>Corre <code>bash .claude/hooks/verificar-cierre.sh --guardar /tmp/suite.txt</code> y lee la salida. Se arregla la prueba o el código, no el hook.</td></tr>
+<tr><td>Cada turno tarda minutos en cerrar.</td><td>La suite corre entera cada vez que el código cambió.</td><td>Deja en <code>COMANDO_SUITE</code> lo rápido. Lo lento pasa a ser una orden de cada plan.</td></tr>
+<tr><td>Un agente dice que no puede editar un archivo tuyo de <code>docs/</code>.</td><td>Es <code>docs/INSTRUCCIONES.md</code> o <code>docs/PERFIL-PROYECTO.md</code>: son archivos de control.</td><td>Edítalo tú. El resto de <code>docs/</code> no está protegido.</td></tr>
+<tr><td>Una orden que antes funcionaba ahora sale negada.</td><td>Está en <code>deny</code> de <code>.claude/settings.json</code>: instalar, descargar, borrar en masa, cambiar el historial.</td><td>Si es algo que solo debes hacer tú, hazlo tú. Si de verdad un agente la necesita, quítala tú de <code>deny</code> en un commit propio que diga por qué.</td></tr>
+<tr><td><code>armar-paneles.sh</code> dice que ya existe un agente con ese nombre.</td><td>Otro repositorio de la máquina usa el mismo <code>PREFIJO</code>, o quedó un panel viejo abierto.</td><td>Cambia el prefijo o cierra el panel viejo.</td></tr>
+<tr><td><code>armar-paneles.sh</code> dice que los revisores no coinciden.</td><td>Cambiaste un modelo en <code>config.sh</code>, o una actualización pisó los revisores.</td><td><code>bash orquestacion/aplicar-config.sh</code> y commitea.</td></tr>
+<tr><td><code>fases.sh lista</code> no imprime nada.</td><td><code>TEMA</code> y <code>VERSION</code> no apuntan al plan, o la tabla de fases no tiene las columnas que los guiones leen.</td><td>Revisa <code>orquestacion/config.sh</code> y la tabla §5.0 del plan contra <code>docs/INSTRUCCIONES.md</code>.</td></tr>
+<tr><td>El generador frena varias veces por lo mismo.</td><td>Falta un dato en el perfil, un permiso o un precedente.</td><td>Decide una vez y escríbelo donde corresponde, para que no vuelva a frenar. El <a href="MANUAL.html#frenos">manual principal</a> dice cómo.</td></tr>
+<tr><td>Un agente cita un documento viejo que ya no vale.</td><td>Sigue en el repositorio y nada dice que caducó.</td><td>Márcalo arriba como histórico, o sácalo de las rutas que el perfil nombra.</td></tr>
+</table></div>
+<p>Para deshacer la adopción antes de mezclarla: vuelve a tu rama y borra <code>adopcion-metodo</code>. Después de mezclarla: <code>git revert</code> del commit de adopción.</p>
+</section>
+
+<div class="pie" id="pie"></div>
+</div>
+</main>
+<aside class="toc" id="toc" aria-label="En esta página"></aside>
+</div>
+<script>
+(function () {
+  var paginas = [].slice.call(document.querySelectorAll('section.pagina'));
+  var enlaces = [].slice.call(document.querySelectorAll('nav.indice a'));
+  var indice = document.getElementById('indice');
+  var boton = document.querySelector('.abrir-indice');
+  var toc = document.getElementById('toc');
+  var titulosActuales = [];
+  document.documentElement.classList.add('js');
+
+  function slug(t) {
+    return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  paginas.forEach(function (p) {
+    [].forEach.call(p.querySelectorAll('h2'), function (h) { if (!h.id) { h.id = p.id + '-' + slug(h.textContent); } });
+  });
+
+  function grupoDe(enlace) {
+    var n = enlace.previousElementSibling;
+    while (n && n.tagName !== 'H2') { n = n.previousElementSibling; }
+    return n ? n.textContent : '';
+  }
+  function crear(etiqueta, texto, attrs) {
+    var e = document.createElement(etiqueta);
+    if (texto) { e.textContent = texto; }
+    for (var k in (attrs || {})) { e.setAttribute(k, attrs[k]); }
+    return e;
+  }
+
+  function mostrar() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var destino = id ? document.getElementById(id) : null;
+    var pagina = destino ? destino.closest('section.pagina') : null;
+    if (!pagina) { pagina = paginas[0]; destino = null; }
+    var pos = paginas.indexOf(pagina);
+
+    paginas.forEach(function (p) { p.classList.toggle('activa', p === pagina); });
+    var actual = null;
+    enlaces.forEach(function (a) {
+      var es = a.getAttribute('href') === '#' + pagina.id;
+      a.classList.toggle('activo', es);
+      if (es) { a.setAttribute('aria-current', 'page'); actual = a; } else { a.removeAttribute('aria-current'); }
+    });
+    var titulo = pagina.querySelector('h1').textContent;
+    document.title = titulo + ' — Manual de adopción';
+
+    var migas = document.getElementById('migas');
+    migas.textContent = '';
+    if (actual) { migas.appendChild(crear('span', grupoDe(actual))); migas.appendChild(crear('span', actual.textContent)); }
+
+    toc.textContent = '';
+    titulosActuales = [].slice.call(pagina.querySelectorAll('h2'));
+    if (titulosActuales.length) {
+      toc.appendChild(crear('p', 'En esta página'));
+      titulosActuales.forEach(function (h) { toc.appendChild(crear('a', h.textContent, { href: '#' + h.id })); });
+    }
+
+    var pie = document.getElementById('pie');
+    pie.textContent = '';
+    [[pos - 1, 'Anterior', 'ant'], [pos + 1, 'Siguiente', 'sig']].forEach(function (d) {
+      var p = paginas[d[0]];
+      if (!p) { return; }
+      var a = crear('a', '', { href: '#' + p.id, 'class': d[2] });
+      a.appendChild(crear('small', d[1]));
+      a.appendChild(document.createTextNode(p.querySelector('h1').textContent));
+      pie.appendChild(a);
+    });
+
+    indice.classList.remove('abierto');
+    boton.setAttribute('aria-expanded', 'false');
+    if (destino && destino !== pagina) { destino.scrollIntoView(); } else { window.scrollTo(0, 0); }
+    marcar();
+  }
+
+  function marcar() {
+    var aqui = null;
+    titulosActuales.forEach(function (h) { if (h.getBoundingClientRect().top < 140) { aqui = h; } });
+    [].forEach.call(toc.querySelectorAll('a'), function (a) {
+      a.classList.toggle('aqui', !!aqui && a.getAttribute('href') === '#' + aqui.id);
+    });
+  }
+
+  [].forEach.call(document.querySelectorAll('pre'), function (pre) {
+    var b = crear('button', 'Copiar', { type: 'button', 'class': 'copiar' });
+    b.addEventListener('click', function () {
+      var texto = pre.querySelector('code').textContent;
+      var listo = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(listo, function () { b.textContent = 'No se pudo copiar'; });
+      } else {
+        var t = crear('textarea'); t.value = texto; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); listo(); } catch (e) { b.textContent = 'No se pudo copiar'; }
+        document.body.removeChild(t);
+      }
+    });
+    pre.appendChild(b);
+  });
+
+  boton.addEventListener('click', function () {
+    var abierto = indice.classList.toggle('abierto');
+    boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  });
+  window.addEventListener('hashchange', mostrar);
+  window.addEventListener('scroll', marcar, { passive: true });
+  mostrar();
+})();
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@ la pila, las pruebas y las reglas propias las pones tú.
 
 - La Constitución: `CLAUDE.md`. La Ley: `docs/INSTRUCCIONES.md`. Lo propio de tu proyecto: `docs/PERFIL-PROYECTO.md`.
 - Si es tu primera vez, abre `MANUAL.html` en el navegador.
+- Si tu proyecto ya existe, abre `MANUAL-ADOPCION.html`: cómo llevar el método a un repositorio con código e historia.
 - La orquestación (un plan que corre solo, fase por fase): `orquestacion/README.md`.
 
 ## Qué trae
@@ -19,6 +20,7 @@ la pila, las pruebas y las reglas propias las pones tú.
 |---|---|
 | `INSTALACION.md` | Cómo instalar y verificar todo lo que el método necesita en la máquina: empieza aquí. |
 | `MANUAL.html` | El manual para quien empieza: qué es cada cosa y cómo se usa. Se abre en el navegador. |
+| `MANUAL-ADOPCION.html` | El manual para adoptar el método en un repositorio que ya existe. Se abre en el navegador. |
 | `CLAUDE.md` | La Constitución: las reglas que rigen en toda sesión. Solo las escribes tú. |
 | `docs/INSTRUCCIONES.md` | La Ley: el flujo, los roles, los formatos y el protocolo de cada fase. Crece con tu proyecto. |
 | `docs/PERFIL-PROYECTO.md` | Plantilla en blanco: qué es el proyecto, su pila, sus requisitos, sus recetas. |
